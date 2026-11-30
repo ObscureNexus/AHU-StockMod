@@ -77,7 +77,7 @@ class BuildMixin:
         for i in self.deb:
             if i["id"] in self.sel: removed[i["partition"]] += 1
         exp = self.c.experimental
-        pa = [n for k, n in (("launcher3qs", "Recents grid"), ("overview_scale_overlay", "Overview scaling"), ("split_screen_overlay", "Split-screen gate"), ("systemui_overlay", "SystemUI size"), ("recents_spacing_overlay", "Recents spacing"), ("statusbar_extras", "Status-bar extras"), ("settings_dev_tile", "Dev tile"), ("vulcan_launcher", "Vulcan launcher"), ("hct_werkzeuge", "HCT Tools"), ("root_su_visible", "Root for apps")) if self.pat[k]["enabled"]]
+        pa = [n for k, n in (("launcher3qs", "Recents grid"), ("overview_scale_overlay", "Overview scaling"), ("split_screen_overlay", "Split-screen gate"), ("systemui_overlay", "SystemUI size"), ("recents_spacing_overlay", "Recents spacing"), ("navbar_overlay", "Navigation bar size"), ("volume_overlay", "Volume dialog size"), ("audio_volume", "Media volume steps"), ("statusbar_extras", "Status-bar extras"), ("settings_dev_tile", "Dev tile"), ("vulcan_launcher", "Vulcan launcher"), ("hct_werkzeuge", "HCT Tools"), ("root_su_visible", "Root for apps")) if self.pat[k]["enabled"]]
         apps = [a["name"] for a in self.pat["user_apps"]["apps"].values() if a["on"]] if self.pat["user_apps"]["enabled"] else []
         self.section(0, "PROFILE")
         for j, (k, v, a) in enumerate((("Name", "%s   ([n] rename · [w] save)" % self.name, P["bold"]),

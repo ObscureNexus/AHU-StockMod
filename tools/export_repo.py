@@ -16,7 +16,7 @@ ALLOW = [
     (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
          "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt", "docs/*.md"], ""),
     (W / "werkzeug", ["src/**/*.java", "res/**/*.xml", "AndroidManifest.xml", "*.py", "LICENSE", "LICENSE.md", "manual-en/*.md"], "werkzeug/"),
-    (W / "mod", ["make_split_overlay.py", "make_systemui_overlay.py", "make_recents_overlay.py", "patch_statusbar.py", "patch_l3qs.py", "patch_settings.py", "netspeed/*.java"], "mod/"),
+    (W / "mod", ["make_split_overlay.py", "make_systemui_overlay.py", "make_recents_overlay.py", "make_navvol_overlay.py", "patch_statusbar.py", "patch_l3qs.py", "patch_settings.py", "netspeed/*.java"], "mod/"),
     (W / "qcm6125-hctgs-research", ["tools/*.py", "tools/*.sh", "LICENSE", "README.md"], "qcm6125-hctgs-research/"),
     (W / "HCT-Analysis", ["*.md"], "docs/hct-analysis/"),   # HANDOFF_* are internal notes: dropped by EXCLUDE
 ]

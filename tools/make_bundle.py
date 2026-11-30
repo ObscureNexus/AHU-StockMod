@@ -16,7 +16,7 @@ assets = {  # path in archive (relative to QCM6125/)
 }
 for f in sorted((R / "host-tools/linux-x86/lib64").iterdir()): assets[f"host-tools/linux-x86/lib64/{f.name}"] = None
 for t in ("build_lf2_derived_payload", "verify_derived_payload", "build_ota_zip", "analyze_ota_payload"): assets[f"qcm6125-hctgs-research/tools/{t}.py"] = None
-for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "statusbar_extras"):
+for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "volume_overlay", "statusbar_extras"):
     for v in pat[k]["variants"].values(): assets[v] = None
     for alt in pat[k].get("by_sha", {}).values():
         for n, v in alt.items():

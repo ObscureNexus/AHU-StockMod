@@ -36,8 +36,9 @@ def sources(c):
         p = R / rel
         if not p.is_file(): raise SystemExit(f"Missing: {rel} ({k})")
         s[k] = p
-    for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "statusbar_extras"):
-        if PAT[k]["enabled"]: need(k, PAT[k]["variants"][PAT[k]["choice"]])
+    for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "volume_overlay", "statusbar_extras"):
+        if PAT.get(k, {}).get("enabled"): need(k, PAT[k]["variants"][PAT[k]["choice"]])
+    if PAT.get("audio_volume", {}).get("enabled"): s["audio_volume"] = dict(PAT["audio_volume"]["variants"][PAT["audio_volume"]["choice"]])
     for k in ("settings_dev_tile", "vulcan_launcher", "hct_werkzeuge"):
         if PAT[k]["enabled"]: need(k, PAT[k]["apk"])
     if PAT["user_apps"]["enabled"]:
@@ -140,13 +141,20 @@ def replace_file(cmds, src, dst, mode="0100600"):
     """Replace an existing file by new content keeping owner root and the system_file label."""
     _WRITES.append((dst, str(src)))
     cmds += [f"rm {dst}", f"write {src} {dst}", f"sif {dst} uid 0", f"sif {dst} gid 0", f"sif {dst} mode {mode}", f"ea_set {dst} security.selinux {LBL}"]
-def set_device_version(c, img, cmds):
-    """Hybrid build: the new system keeps the unit's device version (ro.build.device.version), otherwise the HCT updater would refuse later packages of the unit's own firmware."""
-    text = run("debugfs", "-R", "cat /system/build.prop", img)
-    new, n = re.subn(r"(?m)^ro\.build\.device\.version=.*$", "ro.build.device.version=" + c.fw["device_version"], text)
-    if n != 1: raise SystemExit("ro.build.device.version not found exactly once in /system/build.prop")
-    f = c.staging / "build.prop.new"; c.staging.mkdir(parents=True, exist_ok=True); f.write_text(new, encoding="utf8"); replace_file(cmds, stage_root(c) / "build.prop.new", "/system/build.prop")
-    print(f"  hybrid: ro.build.device.version -> {c.fw['device_version']}")
+def edit_system_props(c, img, cmds, extra):
+    """One rewrite of /system/build.prop: hybrid build keeps the unit's device version (otherwise the HCT updater would refuse later packages of the unit's own firmware); `extra` = properties to set (audio steps)."""
+    text = run("debugfs", "-R", "cat /system/build.prop", img); notes = []
+    if c.hybrid:
+        text, n = re.subn(r"(?m)^ro\.build\.device\.version=.*$", "ro.build.device.version=" + c.fw["device_version"], text)
+        if n != 1: raise SystemExit("ro.build.device.version not found exactly once in /system/build.prop")
+        notes.append(f"hybrid: ro.build.device.version -> {c.fw['device_version']}")
+    for k, v in extra.items():
+        text, n = re.subn(r"(?m)^" + re.escape(k) + r"=.*$", lambda m: f"{k}={v}", text)
+        if n > 1: raise SystemExit(f"{k} appears {n} times in /system/build.prop")
+        if n == 0: text = text.rstrip("\n") + f"\n{k}={v}\n"
+        notes.append(f"{k}={v}")
+    f = c.staging / "build.prop.new"; c.staging.mkdir(parents=True, exist_ok=True); f.write_text(text, encoding="utf8"); replace_file(cmds, stage_root(c) / "build.prop.new", "/system/build.prop")
+    for n in notes: print("  " + n)
 def replace_apk(cmds, img, d, apk, src):
     cmds.append(f"rm {d}/{apk}")
     for n, isdir in ls(img, d + "/oat"):
@@ -189,7 +197,7 @@ def build_fs(c, name, S):
         rmtree_cmds(img, p, cmds); removed.append(p)
     xbin = name == "system" and PAT.get("root_su_visible", {}).get("enabled")
     if xbin: cmds.append("sif /system/xbin mode 040755")        # apps must be able to enter /system/xbin to find Magisk's su
-    if name == "system" and c.hybrid: set_device_version(c, img, cmds)
+    if name == "system" and (c.hybrid or "audio_volume" in S): edit_system_props(c, img, cmds, S.get("audio_volume", {}))
     if name == "system_ext":
         if "launcher3qs" in S: replace_apk(cmds, img, "/priv-app/Launcher3QuickStep", "Launcher3QuickStep.apk", stage(c, S["launcher3qs"], "L3QS.apk"))
         if "statusbar_extras" in S: replace_apk(cmds, img, "/priv-app/HCTSystemUIMsm13", "HCTSystemUIMsm13.apk", statusbar_apk(c, img, S["statusbar_extras"]))
@@ -212,6 +220,8 @@ def build_fs(c, name, S):
         if "split_screen_overlay" in S: add_file(cmds, stage(c, S["split_screen_overlay"], "HctSplitScreen.apk"), "/overlay/HctSplitScreen.apk")
         if "systemui_overlay" in S: add_file(cmds, stage(c, S["systemui_overlay"], "HctSystemUI.apk"), "/overlay/HctSystemUI.apk")
         if "recents_spacing_overlay" in S: add_file(cmds, stage(c, S["recents_spacing_overlay"], "HctRecents.apk"), "/overlay/HctRecents.apk")
+        if "navbar_overlay" in S: add_file(cmds, stage(c, S["navbar_overlay"], "HctNavBar.apk"), "/overlay/HctNavBar.apk")
+        if "volume_overlay" in S: add_file(cmds, stage(c, S["volume_overlay"], "HctVolume.apk"), "/overlay/HctVolume.apk")
     (W / f"{name}.cmds").write_text("\n".join(cmds) + "\n")
     out = run("debugfs", "-w", "-f", W / f"{name}.cmds", img)
     errs = [l for l in out.splitlines() if l.strip() and not l.startswith(("debugfs:", "debugfs 1.", "Allocated inode"))]   # everything except the echoed commands

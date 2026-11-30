@@ -53,6 +53,37 @@
   },
   "_note": "Static overlay for Launcher3QuickStep (target com.android.launcher3q): spacing and sizes in Recents. 'roomy' = more air and bigger touch targets (row/side margin 24dp, task margin 16dp, page spacing 32dp, action bar and close-all icon 64dp); 'tight' = more room for the cards. Off by default: not tested on a device."
  },
+ "navbar_overlay": {
+  "enabled": false,
+  "choice": "large",
+  "variants": {
+   "large": "mod/HctNavBar-large.apk"
+  },
+  "_note": "Static SystemUI overlay (target com.android.systemui): wider navigation keys (120dp) and bigger icons (44dp) in the navigation bar. Resource names taken from the HCT SystemUI. Off by default: not tested on a device."
+ },
+ "volume_overlay": {
+  "enabled": false,
+  "choice": "compact",
+  "variants": {
+   "compact": "mod/HctVolume-compact.apk"
+  },
+  "_note": "Static SystemUI overlay (target com.android.systemui): smaller volume dialog (panel 48dp wide, slider 120dp high, row gap 4dp). Does not change which dialog appears. Off by default: not tested on a device."
+ },
+ "audio_volume": {
+  "enabled": false,
+  "choice": "steps_30",
+  "variants": {
+   "steps_30": {
+    "ro.config.media_vol_steps": "30",
+    "ro.config.media_vol_default": "15"
+   },
+   "steps_45": {
+    "ro.config.media_vol_steps": "45",
+    "ro.config.media_vol_default": "22"
+   }
+  },
+  "_note": "Build properties in /system/build.prop: more media-volume steps (AudioService reads ro.config.media_vol_steps) and the matching default level. How the HCT audio/MCU path maps the finer steps is unknown. Off by default: not tested on a device."
+ },
  "statusbar_extras": {
   "enabled": false,
   "choice": "netspeed",
@@ -64,33 +95,33 @@
    "date_time_netspeed": "mod/SystemUI-statusbar-date_time_netspeed.zip"
   },
   "_note": "Status-bar additions in the HCT SystemUI (class Clock): the clock with the weekday ('day_time', e.g. Sat 14:05) or weekday and date ('date_time', e.g. Sat, Nov 29, 14:05), and/or a network-traffic readout (down/up per second, e.g. v123K ^4.0K) right of the clock ('netspeed'). The variant files hold the patched dex files (classes2.dex, and classes3.dex with the traffic view); at build time they are put into the stock SystemUI APK of the image (all other entries stay byte-identical) and the APK is signed with the platform key. Off by default: not tested on a device.",
-   "by_sha": {
-     "25e074356ce5a1044aacf44290db48ec123b0cd6c48759bd80e0b0e9145a586f": {
-        "_for": "XTRONS LF2 V1 20260430",
-        "day_time": "mod/SystemUI-statusbar-xtrons_v1-day_time.zip",
-        "date_time": "mod/SystemUI-statusbar-xtrons_v1-date_time.zip",
-        "netspeed": "mod/SystemUI-statusbar-xtrons_v1-netspeed.zip",
-        "day_time_netspeed": "mod/SystemUI-statusbar-xtrons_v1-day_time_netspeed.zip",
-        "date_time_netspeed": "mod/SystemUI-statusbar-xtrons_v1-date_time_netspeed.zip"
-     },
-     "56a6e63a001fffe8b2855721a149e0ee6102bf6fe0f99486d7755ed3251c9f1b": {
-        "_for": "Dasaita zst27 20260811 (V1 and V2.1)",
-        "day_time": "mod/SystemUI-statusbar-dasaita_v1-day_time.zip",
-        "date_time": "mod/SystemUI-statusbar-dasaita_v1-date_time.zip",
-        "netspeed": "mod/SystemUI-statusbar-dasaita_v1-netspeed.zip",
-        "day_time_netspeed": "mod/SystemUI-statusbar-dasaita_v1-day_time_netspeed.zip",
-        "date_time_netspeed": "mod/SystemUI-statusbar-dasaita_v1-date_time_netspeed.zip"
-     },
-     "a451388e53eb6bde7bcf9204b60d924179cbbc6ab9097e36182104521cf7b0f3": {
-        "_for": "M.I.C. Android 13 (V1, V1 without CarPlay, V2, V2.1)",
-        "day_time": "mod/SystemUI-statusbar-mic_v2-day_time.zip",
-        "date_time": "mod/SystemUI-statusbar-mic_v2-date_time.zip",
-        "netspeed": "mod/SystemUI-statusbar-mic_v2-netspeed.zip",
-        "day_time_netspeed": "mod/SystemUI-statusbar-mic_v2-day_time_netspeed.zip",
-        "date_time_netspeed": "mod/SystemUI-statusbar-mic_v2-date_time_netspeed.zip"
-     }
+  "by_sha": {
+   "25e074356ce5a1044aacf44290db48ec123b0cd6c48759bd80e0b0e9145a586f": {
+    "_for": "XTRONS LF2 V1 20260430",
+    "day_time": "mod/SystemUI-statusbar-xtrons_v1-day_time.zip",
+    "date_time": "mod/SystemUI-statusbar-xtrons_v1-date_time.zip",
+    "netspeed": "mod/SystemUI-statusbar-xtrons_v1-netspeed.zip",
+    "day_time_netspeed": "mod/SystemUI-statusbar-xtrons_v1-day_time_netspeed.zip",
+    "date_time_netspeed": "mod/SystemUI-statusbar-xtrons_v1-date_time_netspeed.zip"
+   },
+   "56a6e63a001fffe8b2855721a149e0ee6102bf6fe0f99486d7755ed3251c9f1b": {
+    "_for": "Dasaita zst27 20260811 (V1 and V2.1)",
+    "day_time": "mod/SystemUI-statusbar-dasaita_v1-day_time.zip",
+    "date_time": "mod/SystemUI-statusbar-dasaita_v1-date_time.zip",
+    "netspeed": "mod/SystemUI-statusbar-dasaita_v1-netspeed.zip",
+    "day_time_netspeed": "mod/SystemUI-statusbar-dasaita_v1-day_time_netspeed.zip",
+    "date_time_netspeed": "mod/SystemUI-statusbar-dasaita_v1-date_time_netspeed.zip"
+   },
+   "a451388e53eb6bde7bcf9204b60d924179cbbc6ab9097e36182104521cf7b0f3": {
+    "_for": "M.I.C. Android 13 (V1, V1 without CarPlay, V2, V2.1)",
+    "day_time": "mod/SystemUI-statusbar-mic_v2-day_time.zip",
+    "date_time": "mod/SystemUI-statusbar-mic_v2-date_time.zip",
+    "netspeed": "mod/SystemUI-statusbar-mic_v2-netspeed.zip",
+    "day_time_netspeed": "mod/SystemUI-statusbar-mic_v2-day_time_netspeed.zip",
+    "date_time_netspeed": "mod/SystemUI-statusbar-mic_v2-date_time_netspeed.zip"
+   }
   },
- "stock_apk": {
+  "stock_apk": {
    "partition": "system_ext",
    "path": "/priv-app/HCTSystemUIMsm13/HCTSystemUIMsm13.apk",
    "sha256": "c0698dfa2cd1c646a8d9f1aaaef92a38252c633a4cb4c3576bbc58b11f28eee1"

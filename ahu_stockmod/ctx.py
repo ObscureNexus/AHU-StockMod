@@ -80,6 +80,8 @@ class Ctx:
         self.pipe = _load(pipeline or c / "pipeline.json")
         self.deb = _load(debloat or c / "debloat.json")
         self.pat = _load(patches or c / "patches.json")
+        for k, v in _load(c / "patches.json").items():       # profiles saved by an older version lack newer switches: take them from the defaults (off)
+            self.pat.setdefault(k, v)
         self.prof = _load(profile or c / "profile.json")
         self.stock = (Path(stock).resolve() if stock else (STOCKBASE if FROZEN else FWBASE / self.pipe["stock_dir"]))
         self.E = self.stock / "extracted-images"
