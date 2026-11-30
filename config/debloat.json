@@ -1,0 +1,1486 @@
+{
+ "_doc": "One entry per app folder in the stock image. 'remove': true => the builder removes it. 'stage' only groups items (A safe, B telephony/SIM/diag, C HCT hardware layer, D core/other, E other currently removed). Entries missing from the image are listed in 'missing'.",
+ "items": [
+  {
+   "id": "product:app/CallFeaturesSetting",
+   "partition": "product",
+   "dir": "app",
+   "name": "CallFeaturesSetting",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/Chrome",
+   "partition": "product",
+   "dir": "app",
+   "name": "Chrome",
+   "stage": "E",
+   "remove": true
+  },
+  {
+   "id": "product:app/ConfURIDialer",
+   "partition": "product",
+   "dir": "app",
+   "name": "ConfURIDialer",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/ConferenceDialer",
+   "partition": "product",
+   "dir": "app",
+   "name": "ConferenceDialer",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/Gmail2",
+   "partition": "product",
+   "dir": "app",
+   "name": "Gmail2",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/GoogleLocationHistory",
+   "partition": "product",
+   "dir": "app",
+   "name": "GoogleLocationHistory",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/HCTCalendar13",
+   "partition": "product",
+   "dir": "app",
+   "name": "HCTCalendar13",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/HCTDeskClock13",
+   "partition": "product",
+   "dir": "app",
+   "name": "HCTDeskClock13",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/HCTGallery13",
+   "partition": "product",
+   "dir": "app",
+   "name": "HCTGallery13",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/LatinImeGoogle",
+   "partition": "product",
+   "dir": "app",
+   "name": "LatinImeGoogle",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:app/Maps",
+   "partition": "product",
+   "dir": "app",
+   "name": "Maps",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/ModuleMetadata",
+   "partition": "product",
+   "dir": "app",
+   "name": "ModuleMetadata",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:app/PhotoTable",
+   "partition": "product",
+   "dir": "app",
+   "name": "PhotoTable",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "product:app/PowerOffAlarm",
+   "partition": "product",
+   "dir": "app",
+   "name": "PowerOffAlarm",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:app/RideModeAudio",
+   "partition": "product",
+   "dir": "app",
+   "name": "RideModeAudio",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/SpeechServicesByGoogle",
+   "partition": "product",
+   "dir": "app",
+   "name": "SpeechServicesByGoogle",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:app/TrichromeLibrary",
+   "partition": "product",
+   "dir": "app",
+   "name": "TrichromeLibrary",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:app/WebViewGoogle",
+   "partition": "product",
+   "dir": "app",
+   "name": "WebViewGoogle",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:app/remoteSimLockAuthentication",
+   "partition": "product",
+   "dir": "app",
+   "name": "remoteSimLockAuthentication",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/remotesimlockservice",
+   "partition": "product",
+   "dir": "app",
+   "name": "remotesimlockservice",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/uimgbaservice",
+   "partition": "product",
+   "dir": "app",
+   "name": "uimgbaservice",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/uimlpaservice",
+   "partition": "product",
+   "dir": "app",
+   "name": "uimlpaservice",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/uimremoteclient",
+   "partition": "product",
+   "dir": "app",
+   "name": "uimremoteclient",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/uimremoteserver",
+   "partition": "product",
+   "dir": "app",
+   "name": "uimremoteserver",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:app/xdivert",
+   "partition": "product",
+   "dir": "app",
+   "name": "xdivert",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:priv-app/ConfigUpdater",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "ConfigUpdater",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:priv-app/Contacts",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "Contacts",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:priv-app/GmsCore",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "GmsCore",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:priv-app/GoogleOneTimeInitializer",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "GoogleOneTimeInitializer",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:priv-app/GooglePartnerSetup",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "GooglePartnerSetup",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:priv-app/ImsServiceEntitlement",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "ImsServiceEntitlement",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "product:priv-app/Phonesky",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "Phonesky",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:priv-app/QtiSoundRecorder",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "QtiSoundRecorder",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "product:priv-app/SettingsIntelligence",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "SettingsIntelligence",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "product:priv-app/Velvet",
+   "partition": "product",
+   "dir": "priv-app",
+   "name": "Velvet",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/Bluetooth",
+   "partition": "system",
+   "dir": "app",
+   "name": "Bluetooth",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/BluetoothMidiService",
+   "partition": "system",
+   "dir": "app",
+   "name": "BluetoothMidiService",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system:app/BookmarkProvider",
+   "partition": "system",
+   "dir": "app",
+   "name": "BookmarkProvider",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/CameraExtensionsProxy",
+   "partition": "system",
+   "dir": "app",
+   "name": "CameraExtensionsProxy",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/CaptivePortalLogin",
+   "partition": "system",
+   "dir": "app",
+   "name": "CaptivePortalLogin",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/CarrierDefaultApp",
+   "partition": "system",
+   "dir": "app",
+   "name": "CarrierDefaultApp",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system:app/CertInstaller",
+   "partition": "system",
+   "dir": "app",
+   "name": "CertInstaller",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/CompanionDeviceManager",
+   "partition": "system",
+   "dir": "app",
+   "name": "CompanionDeviceManager",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/EasterEgg",
+   "partition": "system",
+   "dir": "app",
+   "name": "EasterEgg",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/ExtShared",
+   "partition": "system",
+   "dir": "app",
+   "name": "ExtShared",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTApkInstall",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTApkInstall",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTAudioPreview",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTAudioPreview",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTAutoTest",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTAutoTest",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/HCTAvin",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTAvin",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTBackView",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTBackView",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTCarCD",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTCarCD",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTCarTouch",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTCarTouch",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTCivicusbipod",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTCivicusbipod",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTControlInfo",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTControlInfo",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTControlSettings",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTControlSettings",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTCursorToggle",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTCursorToggle",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTDVR_IR",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTDVR_IR",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTDvd",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTDvd",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTExactCalculator13",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTExactCalculator13",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/HCTFactorySettings",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTFactorySettings",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTFan",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTFan",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTFileBrowser",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTFileBrowser",
+   "stage": "C",
+   "remove": true
+  },
+  {
+   "id": "system:app/HCTFrontView",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTFrontView",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTNaviSettings",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTNaviSettings",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTScreenClock",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTScreenClock",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTSync",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTSync",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTTpms",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTTpms",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTTv",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTTv",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTUSBCamera",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTUSBCamera",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTUpdateService",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTUpdateService",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTUsbIpod",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTUsbIpod",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HCTWheelStudy",
+   "partition": "system",
+   "dir": "app",
+   "name": "HCTWheelStudy",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/HTMLViewer",
+   "partition": "system",
+   "dir": "app",
+   "name": "HTMLViewer",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/KeyChain",
+   "partition": "system",
+   "dir": "app",
+   "name": "KeyChain",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/LF2BlueTooth",
+   "partition": "system",
+   "dir": "app",
+   "name": "LF2BlueTooth",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/LF2BtMusic",
+   "partition": "system",
+   "dir": "app",
+   "name": "LF2BtMusic",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/LF2Radio",
+   "partition": "system",
+   "dir": "app",
+   "name": "LF2Radio",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/LF3Music",
+   "partition": "system",
+   "dir": "app",
+   "name": "LF3Music",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/LFAmpSetup",
+   "partition": "system",
+   "dir": "app",
+   "name": "LFAmpSetup",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/LFMovieMsm",
+   "partition": "system",
+   "dir": "app",
+   "name": "LFMovieMsm",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:app/PacProcessor",
+   "partition": "system",
+   "dir": "app",
+   "name": "PacProcessor",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/PartnerBookmarksProvider",
+   "partition": "system",
+   "dir": "app",
+   "name": "PartnerBookmarksProvider",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/PrintRecommendationService",
+   "partition": "system",
+   "dir": "app",
+   "name": "PrintRecommendationService",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/PrintSpooler",
+   "partition": "system",
+   "dir": "app",
+   "name": "PrintSpooler",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/Protips",
+   "partition": "system",
+   "dir": "app",
+   "name": "Protips",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/SecureElement",
+   "partition": "system",
+   "dir": "app",
+   "name": "SecureElement",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:app/Stk",
+   "partition": "system",
+   "dir": "app",
+   "name": "Stk",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system:app/Traceur",
+   "partition": "system",
+   "dir": "app",
+   "name": "Traceur",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:app/WallpaperBackup",
+   "partition": "system",
+   "dir": "app",
+   "name": "WallpaperBackup",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/BackupRestoreConfirmation",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "BackupRestoreConfirmation",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/BlockedNumberProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "BlockedNumberProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/BuiltInPrintService",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "BuiltInPrintService",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/CalendarProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "CalendarProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/CallLogBackup",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "CallLogBackup",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/CellBroadcastLegacyApp",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "CellBroadcastLegacyApp",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/ContactsProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "ContactsProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/DocumentsUI",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "DocumentsUI",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/DownloadProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "DownloadProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/DynamicSystemInstallationService",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "DynamicSystemInstallationService",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/ExtServices",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "ExtServices",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/ExternalStorageProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "ExternalStorageProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/FibocomLogTool",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "FibocomLogTool",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/FusedLocation",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "FusedLocation",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/HCTBlueToothManager",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "HCTBlueToothManager",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/HCTCanBus",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "HCTCanBus",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/HCTManagerService",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "HCTManagerService",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/HiCarViewLite",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "HiCarViewLite",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/InputDevices",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "InputDevices",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/LiveWallpapersPicker",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "LiveWallpapersPicker",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/LocalTransport",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "LocalTransport",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/ManagedProvisioning",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "ManagedProvisioning",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/MediaProviderLegacy",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "MediaProviderLegacy",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/MmsService",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "MmsService",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/MusicFX",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "MusicFX",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/NetworkStack",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "NetworkStack",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/NetworkStackNext",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "NetworkStackNext",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/ONS",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "ONS",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/PackageInstaller",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "PackageInstaller",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/PermissionController",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "PermissionController",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/ProxyHandler",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "ProxyHandler",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/SettingsProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "SettingsProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/SharedStorageBackup",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "SharedStorageBackup",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system:priv-app/Shell",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "Shell",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/SoundPicker",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "SoundPicker",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/TeleService",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "TeleService",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/Telecom",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "Telecom",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/TelephonyProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "TelephonyProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/UserDictionaryProvider",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "UserDictionaryProvider",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system:priv-app/VpnDialogs",
+   "partition": "system",
+   "dir": "priv-app",
+   "name": "VpnDialogs",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/BluetoothDsDaService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "BluetoothDsDaService",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/DeviceInfo",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "DeviceInfo",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/DeviceStatisticsService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "DeviceStatisticsService",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/DynamicDDSService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "DynamicDDSService",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/FM2",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "FM2",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/ImsRcsService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "ImsRcsService",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/MStatsSystemService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "MStatsSystemService",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/NQNfcNci",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "NQNfcNci",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/Nfc_st",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "Nfc_st",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/QTIDiagServices",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "QTIDiagServices",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/QdcmFF",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "QdcmFF",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/QesdkSysService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "QesdkSysService",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/Qmmi",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "Qmmi",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/QtiTelephony",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "QtiTelephony",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/QtiTelephonyService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "QtiTelephonyService",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/WAPPushManager",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "WAPPushManager",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/aptxacu",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "aptxacu",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/aptxui",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "aptxui",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/atfwd",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "atfwd",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/colorservice",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "colorservice",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/com.qualcomm.qti.services.secureui",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "com.qualcomm.qti.services.secureui",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/datastatusnotification",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "datastatusnotification",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/embms",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "embms",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/imssettings",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "imssettings",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:app/uceShimService",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "uceShimService",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:app/workloadclassifier",
+   "partition": "system_ext",
+   "dir": "app",
+   "name": "workloadclassifier",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:bundled_persist-app/WWEasyConnect.HT25.7.0-917fe9466-202402181723.release",
+   "partition": "system_ext",
+   "dir": "bundled_persist-app",
+   "name": "WWEasyConnect.HT25.7.0-917fe9466-202402181723.release",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:bundled_persist-app/YouTube",
+   "partition": "system_ext",
+   "dir": "bundled_persist-app",
+   "name": "YouTube",
+   "stage": "E",
+   "remove": true
+  },
+  {
+   "id": "system_ext:bundled_persist-app/zlink5-hengchangtong-release-v5.6.1-74ee5e637_jg",
+   "partition": "system_ext",
+   "dir": "bundled_persist-app",
+   "name": "zlink5-hengchangtong-release-v5.6.1-74ee5e637_jg",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/CarrierConfig",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "CarrierConfig",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/EmergencyInfo",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "EmergencyInfo",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/GoogleServicesFramework",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "GoogleServicesFramework",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/HCTProvision13",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "HCTProvision13",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/HCTSettingsMsm13",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "HCTSettingsMsm13",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/HCTSystemUIMsm13",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "HCTSystemUIMsm13",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/LF2Launcher3",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "LF2Launcher3",
+   "stage": "C",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/Launcher3QuickStep",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "Launcher3QuickStep",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/QAS_DVC_MSP",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "QAS_DVC_MSP",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/QtiDialer",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "QtiDialer",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/QtiWifiService",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "QtiWifiService",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/QualcommVoiceActivation",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "QualcommVoiceActivation",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/RemoteProvisioner",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "RemoteProvisioner",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/StorageManager",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "StorageManager",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/WallpaperCropper",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "WallpaperCropper",
+   "stage": "A",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/WfdService",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "WfdService",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/aptxals",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "aptxals",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/com.qualcomm.location",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "com.qualcomm.location",
+   "stage": "C",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/dcf",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "dcf",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/dpmserviceapp",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "dpmserviceapp",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/ims",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "ims",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/qcrilmsgtunnel",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "qcrilmsgtunnel",
+   "stage": "D",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/seccamservice",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "seccamservice",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/xrcbservice",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "xrcbservice",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/xrvdservice",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "xrvdservice",
+   "stage": "B",
+   "remove": true
+  },
+  {
+   "id": "system_ext:priv-app/xtra_t_app",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "xtra_t_app",
+   "stage": "B",
+   "remove": false
+  },
+  {
+   "id": "system_ext:priv-app/xtra_t_app_setup",
+   "partition": "system_ext",
+   "dir": "priv-app",
+   "name": "xtra_t_app_setup",
+   "stage": "B",
+   "remove": false
+  }
+ ],
+ "missing": []
+}

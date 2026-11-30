@@ -1,0 +1,341 @@
+{
+ "_source": "Universal Android Debloater Next Generation, uad_lists.json (GPL-3.0, https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation). Descriptions are written for typical phones; on the K706 head unit they are a reference, not a verdict.",
+ "packages": {
+  "com.spotify.music": {
+   "list": "Misc",
+   "removal": "Recommended",
+   "description": "Spotify app (https://play.google.com/store/apps/details?id=com.spotify.music)",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.sprd.engineermode": {
+   "list": "Oem",
+   "removal": "Recommended",
+   "description": "Testing Hardware Components",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.sprd.validationtools": {
+   "list": "Oem",
+   "removal": "Recommended",
+   "description": "Hidden testing hardware and it has a lot of secret codes.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.managedprovisioning": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Work Setup/Work profile setup Manages Android user account profiles. The typical use-case is setting up a corporate profile that is controlled by the employer on an employee's personal device, to keep personal and work data separate. https://support.google.com/work/android/answer/6191949? https://developers.google.com/android/work/requirements/work-profile Needed for sandbox's apps like Shelter/Island.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.traceur": {
+   "list": "Aosp",
+   "removal": "Recommended",
+   "description": "System Tracing Recording device activity over a short period of time is known as system tracing. System tracing produces a trace file that can be used to generate a system report. Not useful if you're not a developer. https://developer.android.com/topic/performance/tracing",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.wallpaper.livepicker": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Enables you to pick a live wallpaper. Removing it will break some weather applications (especially ones with widgets) and wallpaper applications like Muzei.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.printservice.recommendation": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Recommends 3rd-party print services apps in the PlayStore. Printing will probably still works without (by using the default print service).",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.wallpapercropper": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Wallpaper cropper.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.cts.priv.ctsshim": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Compatibility Test Service. Verifies certain upgrade scenarios. Disabling could mess with OTA updates. A shim is basically a compatibility layer for an API, that makes sure anything that uses the API does so correctly. https://android.googlesource.com/platform/frameworks/base/+/51e458e/packages/CtsShim https://en.wikipedia.org/wiki/Shim_(computing)",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.dreams.basic": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Daydream (not Google Daydream VR) is an interactive screensaver mode built into Android. With it turned on, it activates and shows the screensaver of your choice when you dock or charge your device. Can display the time, weather, quotes, photos, news, tweets, or anything else Daydream app developers can think of. https://developer.android.com/reference/android/service/dreams/DreamService",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.htmlviewer": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Allows apps to load URLs into the WebView, which allows web content to be displayed directly in the app. WARNING: Removing this causes a bootloop on some MIUI 12.5.4+ phones.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.dynsystem": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Dynamic System Updates Runs on boot, but doesn't seem to run in the background beyond that. Treble gives the ability to boot an AOSP Generic System Image (GSI) on any supported device. Dynamic System Updates allows to boot into a Generic System Image (GSI) without interfering with the current installation. That means the bootloader doesn’t need to be unlocked and the user data doesn’t need to be wiped. https://developer.android.com/topic/dsu",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.bookmarkprovider": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Only exists for compatibility reasons to prevent apps querying it from getting null cursors they do not expect and crash. Disabling this on LDPlayer emulator crashes the default browser (`com.android.browser`).",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.providers.partnerbookmarks": {
+   "list": "Aosp",
+   "removal": "Recommended",
+   "description": "Provides bookmarks about partners of Google in Chrome.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.wallpaperbackup": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Wallpaper Backup Backs up and restores wallpaper and metadata related to it. This agent has its own package because it does full backup as opposed to SystemBackupAgent which does key/value backup. This class stages wallpaper files for backup by copying them into its own directory because of the following reasons: Non-system users don't have permission to read the directory that the system stores the wallpaper files in BackupAgent enforces that backed up files must live inside the package's getFilesDir() There are 3 files to back up: The \"wallpaper info\" file which contains metadata like the crop applied to the wallpaper or the live wallpaper component name. The \"system\" wallpaper file. An optional \"lock\" wallpaper, which is shown on the lockscreen instead of the system wallpaper if set. On restore, the metadata file is parsed and WallpaperManager APIs are used to set the wallpaper. Note that if there's a live wallpaper, the live wallpaper package name will be part of the metadata file and the wallpaper will be applied when the package it's installed. https://android.googlesource.com/platform/frameworks/base/+/master/packages/WallpaperBackup/src/com/android/wallpaperbackup/WallpaperBackupAgent.java",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.cts.ctsshim": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Compatibility Test Suite Used by manufacturer to test your copy of the device for performance. It just exists and doesn't run in background. More info: https://source.android.com/docs/compatibility/cts",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.phone": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "AOSP Dialer Removing this package breaks the software update/download and install screen on Samsung. WARNING: for me, it breaks the phone app completely with call routing enabled. Not sure about other cases.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.server.telecom": {
+   "list": "Aosp",
+   "removal": "Unsafe",
+   "description": "Manages calls via your network provider or SIM and controls the phone modem?",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.ims": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Carrier Services (https://play.google.com/store/apps/details?id=com.google.android.ims) Runs in the background. Play store description claims power savings in addition to the features, but I don't see how that could be the case. IMS(Ip Multimedia Subsystem) is an open industry standard for voice and multimedia communications over packet-based IP networks (VoLTE/VoIP/Wifi calling). Safe to remove.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.cellbroadcastreceiver": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Cell broadcast is designed to deliver messages to multiple users in an area. This is notably used by ISPs to send Emergency/Government alerts. Runs at boot time and is also triggered after exiting airplane mode. https://en.wikipedia.org/wiki/Cell_Broadcast https://www.androidcentral.com/amber-alerts-and-android-what-you-need-know https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/refs/heads/master/src/com/android/cellbroadcastreceiver",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.sprd.firewall": {
+   "list": "Oem",
+   "removal": "Advanced",
+   "description": "Blacklist Calls.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.providers.telephony": {
+   "list": "Aosp",
+   "removal": "Unsafe",
+   "description": "Provider for telephony data. Handles phone-related data such as text messages, APN list, etc. Content providers encapsulate data, providing centralized management of data shared between apps. https://developer.android.com/guide/topics/providers/content-providers.html",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.stk": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "SIM toolkit Enables carriers to initiate \"value-added services\". Basically, some operators provide SIM-cards with applications installed on them. https://en.wikipedia.org/wiki/SIM_Application_Toolkit#cite_note-CellularZA-1 Has been abused: - SimJacker: https://thehackernews.com/2019/09/simjacker-mobile-hacking.html - WIBattack: https://www.zdnet.com/article/new-sim-card-attack-disclosed-similar-to-simjacker/ WARNING: do mind that disabling/uninstalling this package will break mobile identity management which could be used by apps (for example your Bank) to authenticate you. See https://en.wikipedia.org/wiki/Mobile_identity_management NOTE: removing this package removes the launcher icon. `com.android.stk` relies on `com.android.stk2` and vice-versa.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.simappdialog": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Sim App Dialog Creates a pop-up asking if the user wants to install the carrier app when a SIM is inserted. Seems to be event-triggered, i.e: doesn't run in the background. https://android.googlesource.com/platform/frameworks/base/+/master/packages/SimAppDialog/src/com/android/simappdialog/InstallCarrierAppActivity.java",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.carrierconfig": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "Dynamically provides configuration for the carrier network. The config contains: Roaming networks, Voicemail settings, SMS/MMS settings, VoLTE/IMS settings, and more. If a carrier app is installed it will be queried for overrides to these settings. Seems to run on boot and when you swap SIM? https://source.android.com/devices/tech/config/carrier https://cs.android.com/android/platform/superproject/+/master:packages/apps/CarrierConfig/src/com/android/carrierconfig/DefaultCarrierConfigService.java",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.hotspot2": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Provides wifi tethering (lets you share your mobile device's Internet connection with other devices) https://en.wikipedia.org/wiki/Tethering)",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.carrierdefaultapp": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "This package is a generic solution that allows carriers to indicate when a device has run OOB(Out Of Balance). Android devices that are OOB need carrier mitigation protocols to allow select data through(like to notify users their data/balance is out, or allow them to buy more data through the carrier app). Will probably break that functionality if disabled, but is otherwise safe to disable(should only affect users that are out of data/balance?). https://source.android.com/devices/tech/connect/oob-users",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.smspush": {
+   "list": "Aosp",
+   "removal": "Advanced",
+   "description": "This service is used to push/send specially formatted SMS messages that display an alert message to the user, and give them the option of connecting directly to a particular app. For instance, an SMS notifying the user of a new e-mail, with a URL link to connect directly to the e-mail app. https://web.archive.org/web/20200915164901/https://www.nowsms.com/doc/submitting-sms-messages/sending-wap-push-messages",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.gms": {
+   "list": "Google",
+   "removal": "Expert",
+   "description": "Google Play Services GMS = Google Mobile Services. It is a layer that sits on top of the OS and provides a lot of proprietary Google APIs, giving apps access to various Google Services, such as:\"fused\"-location (internet and GPS chip), QR Code scanner, 2FA, G-Drive storage, Firebase API, Cloud Messaging, etc... If you remove it, all the apps relying on it will either: - detect the lack of Play-Services and refuse to run - detect the lack of Play-Services but allow you to run (improperly) by dismissing an annoying popup Removing Google Play Services can boot-loop some devices, so be careful. Disabling this package will improve battery life significantly, as it always runs in the background. IMPORTANT: You need to uncheck \"Find My Device\" from the \"Device admin apps\" settings panel to be able to disable this package. Search \"admin\" in the Settings-app search bar, or go to the Security category.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.webview": {
+   "list": "Google",
+   "removal": "Expert",
+   "description": "Android System WebView (https://play.google.com/store/apps/details?id=com.google.android.webview) enables Android apps to display web content within the app itself, based on Chrome. If you delete WebView, make sure to install a replacement. Many third-party apps, such as banks, VPNs, GitHub, Discord and Reddit use web-based content and will crash without it. It can cause notifications problems",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.vending": {
+   "list": "Google",
+   "removal": "Expert",
+   "description": "Google Play Store",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.configupdater": {
+   "list": "Google",
+   "removal": "Expert",
+   "description": "Config Update Intents used to provide unbundled updates of system data. All require the UPDATE_CONFIG permission. Updates: - system wide certificate pins for TLS connections. - System wide Intent firewall. - List of permium SMS short codes. - List of carrier provisioning URLs. - Set of trusted logs used for Certificate Transparency support for TLS connections language detection model file - Smart selection model file - Conversation actions model file - Network watchlist config file - Intent action indicating that the updated carrier id config is available - The emergency number database into the devices - An integer to indicate the numeric version of the new data -- devices should only install if the update version is newer than the current one - Hash of the database, which is encoded by base-16 SHA512. https://android.googlesource.com/platform/frameworks/base/+/master/core/java/android/os/ConfigUpdate.java",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.gsf": {
+   "list": "Google",
+   "removal": "Expert",
+   "description": "Google Services Framework Supports the Play Services application in application updates, user authentication, location services, user searches & more. https://android.stackexchange.com/questions/216176/what-is-the-exact-functionality-of-google-play-services-google-services-framew https://stackoverflow.com/questions/37337448/what-is-the-difference-between-google-service-frameworkgsfgoogle-mobile-servi Same recommendation as com.google.android.gms except I've never seen a bootloop because of deleting this package.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.settings.intelligence": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Settings Suggestions Handles the search and suggestions features in the settings app. Disabling this package makes the Settings app crash when you tap on search. Doesn't run in the background, so there's little benefit in disabling. Uses location, nearby devices, notifications permissions by default https://gitlab.com/W1nst0n/universal-android-debloater/-/issues/51",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.partnersetup": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Google Partner Setup Occasionally runs in the background. Based on an unclear explanation online:\"Enables applications to interact with your Google account/apps, for example: adding a Google Calendar event from a To-Do app.\" Probably safe to disable; haven't noticed any consequences of disabling from weeks of use.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.onetimeinitializer": {
+   "list": "Google",
+   "removal": "Recommended",
+   "description": "Provides first time setup, safe to remove.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.ext.shared": {
+   "list": "Aosp",
+   "removal": "Unsafe",
+   "description": "Android Shared Library. Maybe people thinking it's safe to remove or it's useless because it's empty. but it cause bootloop on my miui 14.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.youtube": {
+   "list": "Google",
+   "removal": "Recommended",
+   "description": "YouTube (https://play.google.com/store/apps/details?id=com.google.android.youtube)",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.googlequicksearchbox": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Google Search box (https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox) Runs in the background. Pointless. If you need a shortcut to Google on your homescreen just use a web-browser shortcut. Does also remove the Google Sound Search widget, but you can get that functionality from an app like Shazam, that additionally doesn't run in the background constantly like this package does. This app also powers the Google Discover page (the news 'widget' when you go to the left of the home screen) and the app symbol called 'Google'. WARNING: disabling this package also breaks the Ok Google Search functionality as well as Circle to Search functionality.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.apps.maps": {
+   "list": "Google",
+   "removal": "Recommended",
+   "description": "Google Maps (https://play.google.com/store/apps/details?id=com.google.android.apps.maps)",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.tts": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Speech Recognition and Synthesis from Google (https://play.google.com/store/apps/details?id=com.google.android.tts) Default Text To Speech (TTS) engine on most of Android devices. It enables apps to convert text into voice. Pithus analysis (2024-03-03): https://beta.pithus.org/report/f0a2303e1c1bd049bf1cdc5a3454dfe19b2aaf26008662c7a307aaec2538558b Note: Many navigation and health/sports apps rely on a TTS engine to provide speech services. Open-source TTS engines available on Android exists but, as of the end of 2022, there is only RHVoice (https://f-droid.org/en/packages/com.github.olga_yakovleva.rhvoice.android/) and it doesn't support a lot of languages. Mimic3 (https://mycroft.ai/mimic-3/) is probably the future of IoT open-source TTS engine but there is no Android support yet",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.chrome": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Google Chrome (https://play.google.com/store/apps/details?id=com.android.chrome) Occasionally runs in the background. NOTE: Disabling or uninstalling Chrome may break functionality for creating and storing passkeys (https://fidoalliance.org/passkeys/) on your phone, so keep this enabled if you want to use that form of authentication. G Play Services can provide this functionality on some devices. When Chrome is updated via the Play Store, the Trichrome Library is also updated automatically. If Chrome is disabled or removed, it may impact WebView functionality. This is because Chrome, WebView, and the Trichrome Library work together as a bundle starting from Android 10 (API 29) and above.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.apps.restore": {
+   "list": "Google",
+   "removal": "Recommended",
+   "description": "The backup restore wizard used for pulling Android system backups from your Google account. Runs on boot. You only need this if you factory restore, in which case it’s automatically re-enabled for you.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.syncadapters.calendar": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Synchronisation for Google Calendar.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.syncadapters.contacts": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Synchronisation for Google Contacts.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.projection.gearhead": {
+   "list": "Google",
+   "removal": "Advanced",
+   "description": "Android Auto (https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead) No direct replacement appears to exist.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.google.android.gms.location.history": {
+   "list": "Google",
+   "removal": "Recommended",
+   "description": "Google Location History This app has nothing in the code. Only png logo google and name.",
+   "dependencies": [],
+   "neededBy": []
+  },
+  "com.android.bluetooth": {
+   "list": "Aosp",
+   "removal": "Expert",
+   "description": "Bluetooth service Handles all Bluetooth functionality including device discovery, pairing, and data transfer. Removing this will completely break Bluetooth functionality on the device.",
+   "dependencies": [],
+   "neededBy": []
+  }
+ }
+}

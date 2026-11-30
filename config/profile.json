@@ -1,0 +1,6 @@
+{
+ "name": "default-v2c",
+ "_doc": "A profile = overrides on debloat.json. Without overrides the result is exactly the v2c state.",
+ "remove_extra": [],
+ "keep": []
+}

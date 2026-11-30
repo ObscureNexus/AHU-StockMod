@@ -1,0 +1,13 @@
+{
+  "platform": "roco-k706",
+  "title": "ROCO K706 (QF001, UNISOC UIS7862S, Android 10)",
+  "match": {"ro_qf_platform": "7862", "pre_device": "K706", "ota_type": "BLOCK", "post_sdk_level": "29"},
+  "stock_cert_sha256": "8B:0E:38:06:97:11:94:62:33:15:F8:0D:B1:B2:01:F8:B9:AD:0D:51:8F:F3:C8:56:5F:45:93:1B:43:3B:3B:B5",
+  "dynamic_group": {"name": "group_unisoc", "limit": 4299161600},
+  "partitions": {"dynamic": ["system", "product", "vendor"], "static": ["socko"], "carried": ["boot", "dtbo", "vbmeta", "vbmeta_system", "vbmeta_vendor", "u-boot", "sml", "tos", "teecfg", "wcnmodem", "gnssmodem"]},
+  "features": {
+    "patches": {"enabled": false, "note": "No patches for the ROCO K706 yet: the QCM6125 patches are made for Android 13 APKs. Debloat only."},
+    "magisk": {"enabled": true, "warning": "VERY EXPERIMENTAL on this platform - not tried with this builder. Build and flash WITHOUT root first; add Magisk only once the plain ROM runs."},
+    "adb_tab": {"enabled": true, "write": false, "note": "read-only until the write part is released"}
+  }
+}

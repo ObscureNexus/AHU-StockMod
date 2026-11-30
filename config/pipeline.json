@@ -1,0 +1,31 @@
+{
+ "_doc": "Inputs and keys of the pipeline. Paths relative to QCM6125/. Overridable on the CLI (--stock).",
+ "stock_dir": "xtrons/lf2-15_SC138_V2_13_(20260717)-ota",
+ "boot": "host-tools/magisk-stage/v2/boot-fixed.img",
+ "vbmeta": "host-tools/magisk-stage/v2/vbmeta-fixed.img",
+ "payload_key": "baseline/testkey.pem",
+ "payload_pubkey": "baseline/testkey_pub.pem",
+ "payload_timestamp": 1784274352,
+ "vbmeta_system_key": "host-tools/keys/avb/testkey_rsa2048.pem",
+ "vbmeta_system_rollback_index": 1659657600,
+ "vbmeta_system_pubkey_bin": "mod/pk2048.bin",
+ "ota_cert": "host-tools/keys/platform/testkey.x509.pem",
+ "ota_pk8": "host-tools/keys/platform/testkey.pk8",
+ "signapk": "host-tools/linux-x86/framework/signapk.jar",
+ "carried_images": [
+  "devcfg",
+  "dtbo",
+  "recovery",
+  "rpm",
+  "tz",
+  "vendor",
+  "xbl"
+ ],
+ "workers": 12,
+ "expected_post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260717.154837:userdebug/release-keys",
+ "expected_boot_sha256": "66499dc8902684592ae552fb82c51285bb2cc4b959fa823d27db198078683e2d",
+ "_doc2": "expected_*: the patches/boot files only fit exactly this firmware (LF2 SC138 V2_13); other firmware is rejected.",
+ "vbmeta_key": "host-tools/keys/avb/testkey_rsa4096.pem",
+ "magisk_apk": "user-apps/Magisk-31.1.apk",
+ "_doc3": "vbmeta_key: AOSP testkey_rsa4096 (public key sha1 2597c218.., the key the stock vbmeta is signed with). magisk_apk: source of magiskboot and the Magisk binaries for generated boot images."
+}

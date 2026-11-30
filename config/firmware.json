@@ -1,0 +1,305 @@
+{
+ "_doc": "Known firmware packages (identified by the post-build fingerprint in the OTA metadata) and the unit brands. build_supported = the builder has patches and a Magisk boot for exactly this build. Other entries are analysis-only until the experimental features of v1.1 exist.",
+ "brands": [
+  "XTRONS",
+  "Dasaita",
+  "M.I.C.",
+  "Other HCT QCM6125"
+ ],
+ "family": {
+  "pre_device": "QCM6125",
+  "post_build_prefix": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.",
+  "title": "HCT / Microntek QCM6125 (S10A_123, Android 13)",
+  "analysis_prefixes": [
+   "Doro/S10A/QCM6125:12/S10A_123/eng.hct",
+   "Doro/S10A/QCM6125:10/S10A_123/eng.hct"
+  ]
+ },
+ "profiles": [
+  {
+   "id": "xtrons-lf2-v2_13-20260717",
+   "brand": "XTRONS",
+   "title": "XTRONS LF2 SC138 V2_13 (20260717)",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260717.154837:userdebug/release-keys",
+   "customer_id": "lf2",
+   "device_version": "V2",
+   "mcu_family": "HCTGS",
+   "customer_apps": "LF2*",
+   "build_supported": true,
+   "data_layout": "f2fs+FBE",
+   "stock_dir": "xtrons/lf2-15_SC138_V2_13_(20260717)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "c6342ed5",
+    "tz": "0f6f4228",
+    "rpm": "cbf1c4bd",
+    "devcfg": "334b7b8a"
+   }
+  },
+  {
+   "id": "xtrons-lf2-v1_13-20260430",
+   "brand": "XTRONS",
+   "title": "XTRONS LF2 SC138 V1 (20260430)",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260430.180410:userdebug/release-keys",
+   "customer_id": "lf2",
+   "device_version": "V1",
+   "mcu_family": "HCTGS",
+   "customer_apps": "LF2*",
+   "build_supported": false,
+   "data_layout": "f2fs+FBE",
+   "stock_dir": "xtrons/lf2_15_SC138_V1_13_(20260430)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "523589d5",
+    "tz": "6312c5ec",
+    "rpm": "eaa29690",
+    "devcfg": "334b7b8a"
+   }
+  },
+  {
+   "id": "dasaita-zst27-v1-20260811",
+   "brand": "Dasaita",
+   "title": "Dasaita G13 zst27_sc138_13 V1 (20260811)",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260811.102251:userdebug/release-keys",
+   "customer_id": "zst27_360d",
+   "device_version": "V1",
+   "mcu_family": "MTCHS",
+   "customer_apps": "ZST27*",
+   "build_supported": false,
+   "data_layout": "f2fs+FBE",
+   "stock_dir": "dasaita/dasaita-zst27_SC138_13_V1_(20260811)-ota",
+   "aliases": {
+    "ZST27Launcher3": "LF2Launcher3",
+    "ZST27BlueTooth": "LF2BlueTooth",
+    "ZST27BtMusic": "LF2BtMusic",
+    "ZST27Radio": "LF2Radio",
+    "ZST27Music": "LF3Music",
+    "ZST27AmpSetupDTS": "LFAmpSetup",
+    "HCTCarAmpSetup": "LFAmpSetup",
+    "HCTMovieMsm": "LFMovieMsm"
+   },
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "ecbda158",
+    "tz": "6312c5ec",
+    "rpm": "eaa29690",
+    "devcfg": "334b7b8a"
+   }
+  },
+  {
+   "id": "dasaita-zst27-v2.1-20260811",
+   "brand": "Dasaita",
+   "title": "Dasaita G13 zst27_sc138_13 V2.1 (20260811)",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260811.093332:userdebug/release-keys",
+   "customer_id": "zst27",
+   "device_version": "V2.1",
+   "mcu_family": "MTCHS",
+   "customer_apps": "ZST27*",
+   "build_supported": false,
+   "data_layout": "ext4",
+   "stock_dir": "dasaita/dasaita-zst27_SC138_13_V2.1_(20260811)-ota",
+   "aliases": {
+    "ZST27Launcher3": "LF2Launcher3",
+    "ZST27BlueTooth": "LF2BlueTooth",
+    "ZST27BtMusic": "LF2BtMusic",
+    "ZST27Radio": "LF2Radio",
+    "ZST27Music": "LF3Music",
+    "ZST27AmpSetupDTS": "LFAmpSetup",
+    "HCTCarAmpSetup": "LFAmpSetup",
+    "HCTMovieMsm": "LFMovieMsm"
+   },
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "c277bfb7",
+    "tz": "0f6f4228",
+    "rpm": "cbf1c4bd",
+    "devcfg": "334b7b8a"
+   }
+  },
+  {
+   "id": "mic-sych1-v2-20260309",
+   "brand": "M.I.C.",
+   "title": "M.I.C. SYCH1 Snapdragon 665 Android 13 V2 (20260309)",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260309.091923:userdebug/release-keys",
+   "customer_id": "sych1",
+   "device_version": "V2",
+   "mcu_family": "n/a",
+   "customer_apps": "SYCH*/HCT4*/HCT8*",
+   "build_supported": false,
+   "data_layout": "f2fs+FBE",
+   "stock_dir": "mic/mic-665-android13-V2_(20260309)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "f90b2eca",
+    "tz": "0f6f4228",
+    "rpm": "cbf1c4bd",
+    "devcfg": "334b7b8a"
+   },
+   "aliases": {
+    "SYCH1Launcher2": "LF2Launcher3",
+    "HCT4BlueTooth": "LF2BlueTooth",
+    "HCT4BtMusic": "LF2BtMusic",
+    "SYCHRadio": "LF2Radio",
+    "HCT4Music": "LF3Music",
+    "HCT8AmpSetup": "LFAmpSetup",
+    "HCTMovieMsm": "LFMovieMsm",
+    "HCT4FileBrowser": "HCTFileBrowser",
+    "HCT4UsbIpod": "HCTUsbIpod"
+   }
+  },
+  {
+   "id": "mic-sych1-v2.1-20260305",
+   "brand": "M.I.C.",
+   "title": "M.I.C. SYCH1 Snapdragon 665 Android 13 V2.1 (20260305)",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260305.164134:userdebug/release-keys",
+   "customer_id": "sych1",
+   "device_version": "V2.1",
+   "mcu_family": "n/a",
+   "customer_apps": "SYCH*/HCT4*/HCT8*",
+   "build_supported": false,
+   "data_layout": "ext4",
+   "stock_dir": "mic/mic-665-android13-V2.1_(20260305)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "e6e831e9",
+    "tz": "0f6f4228",
+    "rpm": "cbf1c4bd",
+    "devcfg": "334b7b8a"
+   },
+   "aliases": {
+    "SYCH1Launcher2": "LF2Launcher3",
+    "HCT4BlueTooth": "LF2BlueTooth",
+    "HCT4BtMusic": "LF2BtMusic",
+    "SYCHRadio": "LF2Radio",
+    "HCT4Music": "LF3Music",
+    "HCT8AmpSetup": "LFAmpSetup",
+    "HCTMovieMsm": "LFMovieMsm",
+    "HCT4FileBrowser": "HCTFileBrowser",
+    "HCT4UsbIpod": "HCTUsbIpod"
+   }
+  },
+  {
+   "id": "mic-sych1-v1-20260305",
+   "brand": "M.I.C.",
+   "title": "M.I.C. SYCH1 Snapdragon 665 Android 13 V1 (20260305)",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260305.150517:userdebug/release-keys",
+   "customer_id": "sych1",
+   "device_version": "V1",
+   "mcu_family": "n/a",
+   "customer_apps": "SYCH*/HCT4*/HCT8*",
+   "build_supported": false,
+   "data_layout": "f2fs+FBE",
+   "stock_dir": "mic/mic-665-android13-V1_(20260305)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "5164c4c2",
+    "tz": "6312c5ec",
+    "rpm": "eaa29690",
+    "devcfg": "334b7b8a"
+   },
+   "aliases": {
+    "SYCH1Launcher2": "LF2Launcher3",
+    "HCT4BlueTooth": "LF2BlueTooth",
+    "HCT4BtMusic": "LF2BtMusic",
+    "SYCHRadio": "LF2Radio",
+    "HCT4Music": "LF3Music",
+    "HCT8AmpSetup": "LFAmpSetup",
+    "HCTMovieMsm": "LFMovieMsm",
+    "HCT4FileBrowser": "HCTFileBrowser",
+    "HCT4UsbIpod": "HCTUsbIpod"
+   }
+  },
+  {
+   "id": "mic-sych1-v1-20260116-nocp",
+   "brand": "M.I.C.",
+   "title": "M.I.C. SYCH1 Snapdragon 665 Android 13 V1 (20260116) no MFI chip",
+   "post_build": "Doro/S10A/QCM6125:13/S10A_123/eng.hct.20260116.101921:userdebug/release-keys",
+   "customer_id": "sych1",
+   "device_version": "V1",
+   "mcu_family": "n/a",
+   "customer_apps": "SYCH*/HCT4*/HCT8*",
+   "build_supported": false,
+   "data_layout": "f2fs+FBE",
+   "stock_dir": "mic/mic-665-android13-V1-no-carplay_(20260116)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "d37567c1",
+    "tz": "6312c5ec",
+    "rpm": "eaa29690",
+    "devcfg": "334b7b8a"
+   },
+   "aliases": {
+    "SYCH1Launcher2": "LF2Launcher3",
+    "HCT4BlueTooth": "LF2BlueTooth",
+    "HCT4BtMusic": "LF2BtMusic",
+    "SYCHRadio": "LF2Radio",
+    "HCT4Music": "LF3Music",
+    "HCT8AmpSetup": "LFAmpSetup",
+    "HCTMovieMsm": "LFMovieMsm",
+    "HCT4FileBrowser": "HCTFileBrowser",
+    "HCT4UsbIpod": "HCTUsbIpod"
+   }
+  },
+  {
+   "id": "mic-sych1-a12-20240411",
+   "brand": "M.I.C.",
+   "title": "M.I.C. SYCH1 Snapdragon 665 Android 12 (20240411)",
+   "post_build": "Doro/S10A/QCM6125:12/S10A_123/eng.hct3.20240411.172507:userdebug/release-keys",
+   "customer_id": "sych1",
+   "device_version": "?",
+   "mcu_family": "n/a",
+   "customer_apps": "SYCH*/HCT4*/HCT8*",
+   "build_supported": false,
+   "data_layout": "f2fs+FBE",
+   "stock_dir": "mic/mic-665-android12_(20240411)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "6b380b89",
+    "devcfg": "334b7b8a"
+   },
+   "analysis_only": true,
+   "note": "Android 12 package of the M.I.C. Snapdragon 665 line: recognised and documented, but the builder works on Android 13 packages only"
+  },
+  {
+   "id": "mic-sych1-a10-20220518",
+   "brand": "M.I.C.",
+   "title": "M.I.C. SYCH1 Snapdragon 665 Android 10 (20220518)",
+   "post_build": "Doro/S10A/QCM6125:10/S10A_123/eng.hct.20220518.151733:userdebug/test-keys",
+   "customer_id": "sych1",
+   "device_version": "?",
+   "mcu_family": "n/a",
+   "customer_apps": "SYCH*/HCT4*/HCT8*",
+   "build_supported": false,
+   "data_layout": "ext4+FBE",
+   "stock_dir": "mic/mic-665-android10_(20220518)-ota",
+   "preinit_device": "mmcblk0p44",
+   "bootfw_sha256_prefix": {
+    "xbl": "f0492235"
+   },
+   "analysis_only": true,
+   "note": "Android 10 package of the M.I.C. Snapdragon 665 line: recognised and documented, but the builder works on Android 13 packages only"
+  }
+ ],
+ "_layout_doc": "data_layout = userdata filesystem from the vendor fstab (f2fs+FBE = f2fs with file-based and metadata encryption, ext4 = plain ext4). Found by comparing the packages 2026-11-25: the XTRONS LF2 fstab is byte-identical to the Dasaita V1 one; Dasaita V2.1 uses ext4. A different layout needs a data wipe.",
+ "_doc_extra": "stock_dir: folder (_firmware/<brand>/<package>/ next to the tool in source mode, under stock/<id> when frozen) that holds update/ and extracted-images/. aliases: customer app name -> equivalent known app (inherits description, risk and protection). preinit_device: Magisk pre-init partition (/metadata block device); the value for non-XTRONS units is copied from XTRONS and must be verified on the unit.",
+ "layouts": {
+  "XTRONS": {
+   "V1": "f2fs+FBE",
+   "V2": "f2fs+FBE"
+  },
+  "Dasaita": {
+   "V1": "f2fs+FBE",
+   "V2.1": "ext4"
+  },
+  "Other HCT QCM6125": {},
+  "M.I.C.": {
+   "V1": "f2fs+FBE",
+   "V2": "f2fs+FBE",
+   "V2.1": "ext4"
+  }
+ },
+ "_layouts_doc": "layouts[brand][device version] = the /data layout of units reporting that device version. A firmware may only be put on a unit whose layout equals the firmware's data_layout (otherwise /data would have to be reformatted).",
+ "hybrid": false,
+ "_hybrid_doc": "hybrid=false (default): a package of another brand/label is not accepted for your unit; you optimise your own firmware. true enables the experimental hybrid build (system/system_ext/product of the package on your unit's own base) - only for developers, unverified on a device.",
+ "_bootfw_doc": "bootfw_sha256_prefix: first 8 hex digits of the sha256 of xbl/tz/rpm/devcfg in the package. Found 2026-11-25: tz and rpm are identical within a device-version generation across brands (XTRONS V1 = Dasaita V1, XTRONS V2 = Dasaita V2.1) and differ between generations; xbl differs per package."
+}

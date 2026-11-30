@@ -1,0 +1,311 @@
+{
+ "_doc": "Protection rules for removing apps. 'critical' = build blocked until the user confirms. 'important' = warning with alternative recommendation. Names = folder name in the image (any partition). Alternatives are matched by Android package name against the enabled user apps.",
+ "launcher_names": [
+  "LF2Launcher3"
+ ],
+ "launcher_replacement_patch": "vulcan_launcher",
+ "critical": {
+  "Launcher3QuickStep": "Recents/Home provider - without it the device has no working home/recents screen",
+  "HCTSystemUIMsm13": "System UI (status bar, navigation) - without it the device is unusable",
+  "HCTSettingsMsm13": "Settings app - no way to configure the device afterwards",
+  "HCTManagerService": "HCT hardware manager (MCU, buttons, audio routing) - head unit stops working",
+  "HCTCanBus": "CAN bus / vehicle integration",
+  "PermissionController": "Android permission dialogs - apps can no longer get permissions",
+  "PackageInstaller": "Installing apps (including every APK you add later) stops working",
+  "NetworkStack": "Network stack - no working network",
+  "NetworkStackNext": "Network stack - no working network",
+  "SettingsProvider": "Core settings storage - boot failure",
+  "Shell": "ADB shell",
+  "Bluetooth": "Bluetooth stack",
+  "KeyChain": "Credential storage",
+  "InputDevices": "Input devices",
+  "ContactsProvider": "Core content provider",
+  "DownloadProvider": "Core content provider",
+  "ExternalStorageProvider": "Storage access",
+  "MediaProviderLegacy": "Media storage",
+  "TelephonyProvider": "Core content provider",
+  "WebViewGoogle": "System WebView - many apps crash without it",
+  "TrichromeLibrary": "Required by WebView/Chrome",
+  "LatinImeGoogle": "The only keyboard in the image - without it no text can be entered",
+  "DocumentsUI": "System file picker (Storage Access Framework). Without it apps cannot open, import or export files - e.g. Key Mapper crashes on 'Import'. File managers such as Twig do not replace it.",
+  "LFAmpSetup": "Amplifier / EQ / DSP setup - the only control for the sound processor; there is no replacement app.",
+  "LF2BtMusic": "Bluetooth music screen (A2DP player UI); without it you cannot control phone music playback from the head unit.",
+  "LF2Radio": "FM/AM radio app; the tuner has no other user interface.",
+  "LF2BlueTooth": "Bluetooth phone screen (dial pad, calls, hands-free)."
+ },
+ "important": [
+  {
+   "names": [
+    "HCTFileBrowser"
+   ],
+   "role": "File manager / file picker",
+   "alternatives": [
+    {
+     "name": "Twig",
+     "packages": [
+      "com.twig.app"
+     ]
+    },
+    {
+     "name": "Fossify File Manager",
+     "packages": [
+      "org.fossify.filemanager"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Chrome"
+   ],
+   "role": "Web browser",
+   "alternatives": [
+    {
+     "name": "Thorium",
+     "packages": [
+      "org.chromium.thorium"
+     ]
+    },
+    {
+     "name": "Firefox / Brave",
+     "packages": [
+      "org.mozilla.firefox",
+      "org.mozilla.fenix",
+      "com.brave.browser"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Maps"
+   ],
+   "role": "Navigation / maps",
+   "alternatives": [
+    {
+     "name": "OsmAnd or Organic Maps",
+     "packages": [
+      "net.osmand",
+      "net.osmand.plus",
+      "app.organicmaps",
+      "com.organicmaps"
+     ]
+    },
+    {
+     "name": "Waze / other navigation app",
+     "packages": [
+      "com.waze"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Gmail2"
+   ],
+   "role": "E-mail",
+   "alternatives": [
+    {
+     "name": "FairEmail or K-9 Mail",
+     "packages": [
+      "eu.faircode.email",
+      "com.fsck.k9",
+      "app.k9mail"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "HCTGallery13"
+   ],
+   "role": "Photo gallery",
+   "alternatives": [
+    {
+     "name": "Fossify Gallery",
+     "packages": [
+      "org.fossify.gallery"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "HCTDeskClock13",
+    "HCTCalendar13",
+    "HCTExactCalculator13"
+   ],
+   "role": "Clock / calendar / calculator",
+   "alternatives": [
+    {
+     "name": "Fossify Clock, Calendar, Calculator",
+     "packages": [
+      "org.fossify.clock",
+      "org.fossify.calendar",
+      "org.fossify.calculator"
+     ]
+    }
+   ]
+  },
+  {
+   "names": [
+    "Phonesky",
+    "GmsCore",
+    "GoogleServicesFramework"
+   ],
+   "role": "Google Play / Play services",
+   "alternatives": [
+    {
+     "name": "F-Droid",
+     "packages": [
+      "org.fdroid.fdroid"
+     ]
+    },
+    {
+     "name": "Aurora Store",
+     "packages": [
+      "com.aurora.store"
+     ]
+    }
+   ],
+   "note": "Apps that depend on Google Play services (Maps, YouTube login, many others) will stop working."
+  },
+  {
+   "names": [
+    "LF3Music"
+   ],
+   "role": "Music player",
+   "alternatives": [
+    {
+     "name": "Gramophone",
+     "packages": [
+      "org.akanework.gramophone"
+     ]
+    }
+   ],
+   "note": "LF2BtMusic plays Bluetooth audio metadata - removing it can break the Bluetooth music display."
+  },
+  {
+   "names": [
+    "HCTBlueToothManager",
+    "HCTUsbIpod",
+    "HCTCivicusbipod"
+   ],
+   "role": "Head-unit function (radio / Bluetooth phone / iPod / amplifier)",
+   "alternatives": [],
+   "note": "No replacement exists - the function is gone after removal."
+  },
+  {
+   "names": [
+    "WWEasyConnect.HT25.7.0-917fe9466-202402181723.release",
+    "zlink5-hengchangtong-release-v5.6.1-74ee5e637_jg"
+   ],
+   "role": "Phone projection (CarPlay / Android Auto bridge)",
+   "alternatives": [],
+   "note": "No replacement included."
+  },
+  {
+   "names": [
+    "HCTBackView"
+   ],
+   "role": "Rear-view camera display",
+   "alternatives": [],
+   "note": "SAFETY RELEVANT: without it the reverse camera image is not shown. Fine if your car has no camera or you never use it."
+  }
+ ],
+ "hardware": [
+  {
+   "label": "Reverse / front camera",
+   "question": "Is a reverse or front camera fitted?",
+   "names": [
+    "HCTBackView",
+    "HCTFrontView"
+   ]
+  },
+  {
+   "label": "USB camera",
+   "question": "Do you use a USB camera?",
+   "names": [
+    "HCTUSBCamera"
+   ]
+  },
+  {
+   "label": "Dash cam / IR remote",
+   "question": "Do you use a DVR dash cam or IR remote?",
+   "names": [
+    "HCTDVR_IR"
+   ]
+  },
+  {
+   "label": "Tire pressure sensors (TPMS)",
+   "question": "Are TPMS sensors fitted?",
+   "names": [
+    "HCTTpms"
+   ]
+  },
+  {
+   "label": "CD / DVD drive",
+   "question": "Is a CD/DVD drive connected?",
+   "names": [
+    "HCTCarCD",
+    "HCTDvd"
+   ]
+  },
+  {
+   "label": "TV tuner",
+   "question": "Is a TV tuner connected?",
+   "names": [
+    "HCTTv"
+   ]
+  },
+  {
+   "label": "iPod / Honda USB module",
+   "question": "Do you use the iPod / Civic USB module?",
+   "names": [
+    "HCTCivicusbipod",
+    "HCTUsbIpod"
+   ]
+  },
+  {
+   "label": "Cooling fan",
+   "question": "Is the unit's cooling fan control needed?",
+   "names": [
+    "HCTFan"
+   ]
+  },
+  {
+   "label": "AV-IN input",
+   "question": "Is an AV-IN source (aux video/audio) connected?",
+   "names": [
+    "HCTAvin"
+   ]
+  },
+  {
+   "label": "NFC / secure element",
+   "question": "Do you use NFC?",
+   "names": [
+    "NQNfcNci",
+    "Nfc_st",
+    "SecureElement"
+   ]
+  }
+ ],
+ "depends": {
+  "HCTWheelStudy": "Steering-wheel keys can no longer be (re)learned. Keep it if you ever change cars or key mappings.",
+  "HCTFactorySettings": "The factory menu (reached with codes) is gone - useful fallback for hardware faults.",
+  "HCTUpdateService": "The head unit can no longer install firmware/MCU updates itself. Fine if you only flash with this tool.",
+  "HCTApkInstall": "The HCT dialog for installing APKs from USB is gone. Use HCT Tools or the package installer instead.",
+  "TrichromeLibrary": "Shared library of WebView and Chrome - removing it breaks both. Remove all three or none.",
+  "WebViewGoogle": "Many apps render web content with it. Removing it also breaks Chrome (shares TrichromeLibrary).",
+  "GmsCore": "Maps, YouTube, Gmail, Play Store and most Google-dependent apps stop working. Remove with GoogleServicesFramework and Phonesky, or keep all.",
+  "GoogleServicesFramework": "Needed by Google Play services and Play Store. Remove together with GmsCore and Phonesky.",
+  "Phonesky": "No Play Store: apps can only be sideloaded (HCT Tools, APK files).",
+  "LF2BlueTooth": "The phone UI (dial pad, calls) is gone; the Bluetooth manager keeps pairing.",
+  "LF2BtMusic": "Bluetooth music screen is gone; audio streaming itself is handled by the Bluetooth stack.",
+  "ExternalStorageProvider": "Apps can no longer browse USB/SD storage through the file picker.",
+  "DocumentsUI": "System file picker is gone - apps cannot open files via 'Open with / Browse'.",
+  "InputDevices": "Keyboard layouts for external input devices are gone.",
+  "LatinImeGoogle": "The only keyboard in the image - without a replacement keyboard you cannot type.",
+  "HCTCanBus": "CAN bus data (steering keys, doors, climate) stops working."
+ }
+}

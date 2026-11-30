@@ -1,0 +1,127 @@
+{
+ "_doc": "Third-party and own material shipped with the builder, one entry per component. status: verified = license text read in the file; known = the project's published license, not checked in the shipped file; obligation = you owe something when redistributing; unknown = not checked; own = own work without a chosen license.",
+ "components": [
+  {
+   "id": "avbtool",
+   "title": "avbtool (Python source and the ELF build in the bundle)",
+   "files": [
+    "host-tools/src/avbtool.py",
+    "host-tools/linux-x86/bin/avbtool"
+   ],
+   "license": "MIT",
+   "status": "verified",
+   "source": "AOSP external/avb",
+   "note": "License text read in the header of avbtool.py. Keep the copyright notice if you redistribute it."
+  },
+  {
+   "id": "unpack_bootimg",
+   "title": "unpack_bootimg.py",
+   "files": [
+    "host-tools/src/unpack_bootimg.py"
+   ],
+   "license": "Apache-2.0",
+   "status": "verified",
+   "source": "AOSP system/tools/mkbootimg",
+   "note": "License header read in the file."
+  },
+  {
+   "id": "aosp_tools",
+   "title": "aapt2, fec, signapk.jar (with its Bouncy Castle classes)",
+   "files": [
+    "host-tools/linux-x86/bin/aapt2",
+    "host-tools/linux-x86/bin/fec",
+    "host-tools/linux-x86/framework/signapk.jar"
+   ],
+   "license": "Apache-2.0 (signapk bundles Bouncy Castle, MIT-style)",
+   "status": "known",
+   "source": "AOSP",
+   "note": "The published license of these AOSP tools; not checked inside the shipped binaries."
+  },
+  {
+   "id": "aosp_libs",
+   "title": "Shared libraries next to the tools (host-tools/linux-x86/lib64, 13 files)",
+   "files": [
+    "host-tools/linux-x86/lib64/*"
+   ],
+   "license": "mixed: Apache-2.0 (libbase, liblog, libvintf, libconscrypt incl. BoringSSL), BSD (libselinux, libpcre2, libprotobuf), zlib (libz, libtinyxml2), ICU, LLVM (libc++), public domain (libsqlite)",
+   "status": "known",
+   "source": "AOSP build output",
+   "note": "Published licenses of the upstream projects; not checked per file."
+  },
+  {
+   "id": "aosp_keys",
+   "title": "AOSP public test keys (testkey.pem, testkey_rsa2048/4096, pk2048.bin)",
+   "files": [
+    "baseline/testkey*.pem",
+    "host-tools/keys/avb/testkey_rsa*.pem",
+    "mod/pk2048.bin"
+   ],
+   "license": "published by AOSP for testing (not secret)",
+   "status": "known",
+   "source": "AOSP",
+   "note": "Public by design; they carry no secrecy and no restriction."
+  },
+  {
+   "id": "magisk",
+   "title": "Magisk 31.1 (user-apps/Magisk-31.1.apk) and the patched boot image host-tools/magisk-stage/v2/boot-fixed.img",
+   "files": [
+    "user-apps/Magisk-31.1.apk",
+    "host-tools/magisk-stage/v2/boot-fixed.img"
+   ],
+   "license": "GPL-3.0 (Magisk); the boot image also contains the vendor Linux kernel (GPL-2.0)",
+   "status": "known",
+   "source": "https://github.com/topjohnwu/Magisk/tree/v31.1 (release page: https://github.com/topjohnwu/Magisk/releases/tag/v31.1, checked to exist)",
+   "note": "Decision (maintainer, 2026-11-30): the source offer is this link to the exact upstream tag; the license text is licenses/GPL-3.0.txt. That is only enough while the link keeps working and while the APK is the unmodified upstream release: if it goes away or you modify Magisk, provide the source yourself. The kernel inside the patched boot image: its source has to come from the device manufacturer. Rights to redistribute the manufacturer's boot image were not checked."
+  },
+  {
+   "id": "vulcan",
+   "title": "Vulcan launcher 0.26 (downloads/vulcan.apk, package dev.vulcanlauncher)",
+   "files": [
+    "downloads/vulcan.apk"
+   ],
+   "license": "MIT, Copyright (c) 2026 Krishnanunni R",
+   "status": "known",
+   "source": "https://github.com/krishnanunnir/vulcan-launcher",
+   "note": "Checked 2026-11-30: the upstream repository's LICENSE file is MIT with the copyright line above, F-Droid lists the same package with MIT, and the package id of our APK matches. The notice is in licenses/Vulcan-MIT.txt (MIT requires it to stay with every copy). Not verified: that our 0.26 build is byte-identical to an upstream release (v0.26 was not found on the first page of the release list), so if you changed or rebuilt it, say so."
+  },
+  {
+   "id": "vendor_apks",
+   "title": "Patched manufacturer apps (Launcher3QuickStep variants, HCT Settings SET-signed.apk)",
+   "files": [
+    "mod/L3QS-signed-*.apk",
+    "mod/SET-signed.apk"
+   ],
+   "license": "AOSP parts Apache-2.0, manufacturer parts proprietary",
+   "status": "unknown",
+   "source": "",
+   "note": "Decision (maintainer, 2026-11-30): stay in the bundle. Derived from the apps in the manufacturer's firmware (AOSP parts Apache-2.0, manufacturer parts proprietary); the right to redistribute them was not checked and the risk is accepted by the maintainer. A safer design would patch the user's own stock APK on their machine."
+  },
+  {
+   "id": "own",
+   "title": "Own work: the program (ahu_stockmod, tools, mod scripts), HCT Werkzeuge (app, sources, scripts, manual texts), the research tools (qcm6125-hctgs-research/tools), the overlay APKs",
+   "files": [
+    "ahu_stockmod/*",
+    "tools/*",
+    "mod/*.py",
+    "werkzeug/*",
+    "qcm6125-hctgs-research/tools/*",
+    "mod/Hct*.apk"
+   ],
+   "license": "GPL-3.0-or-later (decision of the maintainer, 2026-11-30)",
+   "status": "verified",
+   "source": "",
+   "note": "LICENSE (GPL-3.0 text) and an SPDX header in every Python file of ahu_stockmod, tools and the mod scripts, in the HCT Werkzeuge sources (werkzeug/*.py, src/*.java) and in qcm6125-hctgs-research/tools. werkzeug/ and qcm6125-hctgs-research/ have their own LICENSE; in the research tree only tools/ is ours (aosp-patches/ and reference/ keep their own licenses). The overlay APKs are generated by the mod scripts. Source of HctWerkzeuge.apk: licenses/werkzeug-source.zip in the bundle (sources and build scripts, the compiled APK is built from it by build_app.py)."
+  },
+  {
+   "id": "uad",
+   "title": "Universal Android Debloater Next Generation list (config/roco_uad.json)",
+   "files": [
+    "config/roco_uad.json"
+   ],
+   "license": "GPL-3.0",
+   "status": "verified",
+   "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation",
+   "note": "Subset of uad_lists.json, generated by tools/make_roco_uad.py. Separate data file: keep THIRD_PARTY.md and licenses/GPL-3.0.txt with it."
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "_doc": "Preset package lists: choose several apps at once. Filters: 'cats' (categories from app_info.json meta) and 'risks' (R/A/E/U). Unsafe (U) apps are never marked by a preset; protected critical apps are skipped as well.",
+ "categories": {
+  "tel": "Telephony",
+  "sim": "SIM / eSIM",
+  "nfc": "NFC",
+  "goo": "Google apps",
+  "gms": "Google services",
+  "prt": "Printing",
+  "wp": "Wallpapers & screensavers",
+  "qc": "Qualcomm services",
+  "fac": "Factory & test tools",
+  "clk": "Utilities",
+  "bak": "Backup",
+  "net": "Network & credentials",
+  "sys": "Android core",
+  "mm": "Head-unit multimedia",
+  "cam": "Cameras",
+  "hct": "HCT hardware layer",
+  "ui": "Launchers",
+  "prj": "Phone projection"
+ },
+ "presets": [
+  {
+   "id": "uad-recommended",
+   "name": "Recommended (safe)",
+   "group": "By risk (UAD-style)",
+   "description": "SAFE: no known core-function dependency in this firmware; optional features may still be lost. Good starting point.",
+   "risks": [
+    "R"
+   ]
+  },
+  {
+   "id": "uad-advanced",
+   "name": "Advanced",
+   "group": "By risk (UAD-style)",
+   "description": "FEATURE: the system works without them, but a feature disappears (NFC, MMS, speech services ...). Read the descriptions first.",
+   "risks": [
+    "A"
+   ]
+  },
+  {
+   "id": "uad-expert",
+   "name": "Expert",
+   "group": "By risk (UAD-style)",
+   "description": "RISK: can break related functions (Play services, Telecom, settings helpers). Only if you know why.",
+   "risks": [
+    "E"
+   ]
+  },
+  {
+   "id": "uad-unsafe",
+   "name": "Unsafe (never remove)",
+   "group": "By risk (UAD-style)",
+   "description": "REQUIRED: Android core, GPS, WebView, keyboard, HCT manager. Presets never mark these; use 'keep' to restore them.",
+   "risks": [
+    "U"
+   ],
+   "keep_only": true
+  },
+  {
+   "id": "telephony",
+   "name": "Telephony: calls, SMS/MMS, IMS",
+   "group": "By topic",
+   "description": "Phone-call and messaging services of the cellular modem. Bluetooth calls use the HCT stack, but Telecom is expert.",
+   "cats": [
+    "tel"
+   ]
+  },
+  {
+   "id": "sim",
+   "name": "SIM, eSIM and carrier services",
+   "group": "By topic",
+   "description": "Remote SIM lock, SIM services, eSIM assistant.",
+   "cats": [
+    "sim"
+   ]
+  },
+  {
+   "id": "nfc",
+   "name": "NFC and secure element",
+   "group": "By topic",
+   "description": "NFC stacks and secure element (payments).",
+   "cats": [
+    "nfc"
+   ]
+  },
+  {
+   "id": "google-apps",
+   "name": "Google apps: Chrome, Maps, Gmail, YouTube, Assistant",
+   "group": "By topic",
+   "description": "User-facing Google apps. Install alternatives (browser, maps, mail) afterwards.",
+   "cats": [
+    "goo"
+   ]
+  },
+  {
+   "id": "google-services",
+   "name": "Google services (Play, GMS) - breaks Google apps",
+   "group": "By topic",
+   "description": "Play services, Play Store, framework. Apps that depend on them stop working. WebView and the keyboard are never marked.",
+   "cats": [
+    "gms"
+   ]
+  },
+  {
+   "id": "multimedia",
+   "name": "Head-unit multimedia: music, video, radio, DVD, TV, iPod, AV-in",
+   "group": "By topic",
+   "description": "HCT media apps. Only remove what your unit does not use.",
+   "cats": [
+    "mm"
+   ]
+  },
+  {
+   "id": "cameras",
+   "name": "Cameras: front, USB, DVR",
+   "group": "By topic",
+   "description": "Front/USB/DVR camera apps (the rear-view camera is expert).",
+   "cats": [
+    "cam"
+   ]
+  },
+  {
+   "id": "utilities",
+   "name": "Utilities: calendar, clock, calculator, gallery, file browser",
+   "group": "By topic",
+   "description": "Small apps and leftovers. Install alternatives you want.",
+   "cats": [
+    "clk"
+   ]
+  },
+  {
+   "id": "printing",
+   "name": "Printing",
+   "group": "By topic",
+   "description": "Print spooler and print services.",
+   "cats": [
+    "prt"
+   ]
+  },
+  {
+   "id": "wallpapers",
+   "name": "Wallpapers and screensavers",
+   "group": "By topic",
+   "description": "Live wallpaper picker, photo screensaver, wallpaper crop/backup.",
+   "cats": [
+    "wp"
+   ]
+  },
+  {
+   "id": "qualcomm",
+   "name": "Qualcomm diagnostics, telemetry and extras",
+   "group": "By topic",
+   "description": "Logging, statistics, test tools and optional Qualcomm services. GPS is never marked.",
+   "cats": [
+    "qc"
+   ]
+  },
+  {
+   "id": "factory",
+   "name": "Factory and test tools",
+   "group": "By topic",
+   "description": "Auto-test, APK helper, update service, provisioning (factory settings/provisioning are expert).",
+   "cats": [
+    "fac"
+   ]
+  },
+  {
+   "id": "backup",
+   "name": "Backup and storage helpers",
+   "group": "By topic",
+   "description": "Backup transports and storage clean-up.",
+   "cats": [
+    "bak"
+   ]
+  },
+  {
+   "id": "projection",
+   "name": "Phone projection: CarPlay / Android Auto bridge",
+   "group": "By topic",
+   "description": "EasyConnect / ZLink bridge apps. No replacement is included.",
+   "cats": [
+    "prj"
+   ]
+  },
+  {
+   "id": "optional-hardware",
+   "name": "Optional hardware (only if NOT fitted)",
+   "group": "By topic",
+   "description": "Apps for cameras, TPMS, CD/DVD, TV, iPod, fan, AV-IN, NFC. Mark only if you do not have that hardware.",
+   "hw": true
+  }
+ ]
+}

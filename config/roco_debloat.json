@@ -1,0 +1,960 @@
+{
+ "source": "UIS7862/analysis/BLOAT_INVENTAR.md (2026-11-24, from the stock firmware)",
+ "note": "paths are inside the partition image; every group removes whole app folders",
+ "groups": [
+  {
+   "id": "qf_launcher_skins",
+   "title": "QF-Launcher-Skin – ersetzt durch Vulcan — Summe 415.8 MB, 11 Einträge",
+   "default": false,
+   "protected": false,
+   "note": "Eleven launcher themes (416 MB). QF_Theme may expect them: needs a device test.",
+   "mb": 415.7,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_UndercurrentSmall",
+     "apk": "QF_Launcher_UndercurrentSmall.apk",
+     "name": "Launcher3",
+     "pkg": "–",
+     "mb": 96.1
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_FantasyPurpleSmall",
+     "apk": "QF_Launcher_FantasyPurpleSmall.apk",
+     "name": "Fantasy Purple Launcher",
+     "pkg": "–",
+     "mb": 94.2
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_City",
+     "apk": "QF_Launcher_City.apk",
+     "name": "Launcher3",
+     "pkg": "–",
+     "mb": 62.5
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_StarBlue",
+     "apk": "QF_Launcher_StarBlue.apk",
+     "name": "Star Blue Launcher",
+     "pkg": "–",
+     "mb": 50.2
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_GradientBlack",
+     "apk": "QF_Launcher_GradientBlack.apk",
+     "name": "Gradient Black Launcher",
+     "pkg": "–",
+     "mb": 21.7
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_WaterDroplets",
+     "apk": "QF_Launcher_WaterDroplets.apk",
+     "name": "Water Droplets Launcher",
+     "pkg": "–",
+     "mb": 17.5
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_BlueLight",
+     "apk": "QF_Launcher_BlueLight.apk",
+     "name": "Blue Light Launcher",
+     "pkg": "–",
+     "mb": 16.6
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_SwoodGrain",
+     "apk": "QF_Launcher_SwoodGrain.apk",
+     "name": "Swood Grain Launcher",
+     "pkg": "–",
+     "mb": 15.1
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_MorningLight",
+     "apk": "QF_Launcher_MorningLight.apk",
+     "name": "Morning Light Launcher",
+     "pkg": "–",
+     "mb": 14.3
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_SimpleBlue",
+     "apk": "QF_Launcher_SimpleBlue.apk",
+     "name": "Simple Blue Launcher",
+     "pkg": "–",
+     "mb": 13.9
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Launcher_BlackBlue",
+     "apk": "QF_Launcher_BlackBlue.apk",
+     "name": "Black Blue Launcher",
+     "pkg": "–",
+     "mb": 13.6
+    }
+   ]
+  },
+  {
+   "id": "txz_voice",
+   "title": "TXZ-Sprach-/Adapter-Gruppe (Stufe A, Abhängigkeit zu QF_* prüfen) — Summe 285.1 MB, 6 Einträge",
+   "default": false,
+   "protected": false,
+   "note": "Voice assistant group (285 MB). Dependencies to QF_* unchecked.",
+   "mb": 285.1,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/preloadapp/TXZSmartWakeUp",
+     "apk": "TXZSmartWakeUp.apk",
+     "name": "TXZ",
+     "pkg": "com.txznet.txz",
+     "mb": 164.2
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/TXZOverseaAdapter",
+     "apk": "TXZOverseaAdapter.apk",
+     "name": "Toppal Voice",
+     "pkg": "com.txznet.smartadapter",
+     "mb": 56.7
+    },
+    {
+     "part": "system",
+     "path": "/system/app/TXZTest",
+     "apk": "TXZTest.apk",
+     "name": "同行者内部测试工具",
+     "pkg": "com.txznet.debugtool",
+     "mb": 29.6
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/TXZRadio",
+     "apk": "TXZRadio.apk",
+     "name": "Network Radio",
+     "pkg": "com.txz.radio",
+     "mb": 13.0
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/TXZAIPal",
+     "apk": "TXZAIPal.apk",
+     "name": "Toppal Service",
+     "pkg": "com.txznet.aipal",
+     "mb": 12.9
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/TXZTrace",
+     "apk": "TXZTrace.apk",
+     "name": "Toppal Security",
+     "pkg": "com.txznet.trace",
+     "mb": 8.7
+    }
+   ]
+  },
+  {
+   "id": "preinstalled_3rd",
+   "title": "Vorinstallierte Dritt-/Werksapp (Stufe A) — Summe 140.9 MB, 9 Einträge",
+   "default": true,
+   "protected": false,
+   "note": "Spotify, HERE WeGo, Acrobat, Torque and factory test apps.",
+   "mb": 140.9,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/preloadapp/Spotify",
+     "apk": "Spotify.apk",
+     "name": "Spotify",
+     "pkg": "com.spotify.music",
+     "mb": 74.5
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/HEREWeGo",
+     "apk": "HEREWeGo.apk",
+     "name": "HERE WeGo",
+     "pkg": "com.here.app.maps",
+     "mb": 39.2
+    },
+    {
+     "part": "vendor",
+     "path": "/app/AdobeAcrobatDC",
+     "apk": "AdobeAcrobatDC.apk",
+     "name": "Adobe Acrobat",
+     "pkg": "com.adobe.reader",
+     "mb": 12.8
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/Torque",
+     "apk": "Torque.apk",
+     "name": "Torque",
+     "pkg": "org.prowl.torque",
+     "mb": 5.7
+    },
+    {
+     "part": "system",
+     "path": "/system/app/gpstest",
+     "apk": "gpstest.apk",
+     "name": "GPS Test",
+     "pkg": "com.chartcross.gpstest",
+     "mb": 3.0
+    },
+    {
+     "part": "system",
+     "path": "/system/app/Dramtest",
+     "apk": "Dramtest.apk",
+     "name": "DRAMTest",
+     "pkg": "com.example.lenovo.dramtest",
+     "mb": 2.1
+    },
+    {
+     "part": "system",
+     "path": "/system/app/Activate_ZR",
+     "apk": "Activate_ZR.apk",
+     "name": "Activate",
+     "pkg": "com.sjs.activatesdk",
+     "mb": 1.9
+    },
+    {
+     "part": "product",
+     "path": "/preloadapp/fvcardvr",
+     "apk": "fvcardvr.apk",
+     "name": "Ucam",
+     "pkg": "com.fvsm.camera",
+     "mb": 0.9
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/iperf",
+     "apk": "iperf3.apk",
+     "name": "Magic iPerf",
+     "pkg": "com.nextdoordeveloper.miperf.miperf",
+     "mb": 0.8
+    }
+   ]
+  },
+  {
+   "id": "factory_tools",
+   "title": "Unisoc/Spreadtrum-Fabrikwerkzeug (Stufe A, nach Prüfung) — Summe 24.8 MB, 2 Einträge",
+   "default": false,
+   "protected": false,
+   "note": "EngineerMode / ValidationTools: fall-back diagnostics, keep unless space is needed.",
+   "mb": 24.8,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/app/EngineerMode",
+     "apk": "EngineerMode.apk",
+     "name": "EngineerMode",
+     "pkg": "com.sprd.engineermode",
+     "mb": 15.8
+    },
+    {
+     "part": "system",
+     "path": "/system/app/ValidationTools",
+     "apk": "ValidationTools.apk",
+     "name": "ValidationTools",
+     "pkg": "com.sprd.validationtools",
+     "mb": 9.0
+    }
+   ]
+  },
+  {
+   "id": "aosp_extras",
+   "title": "Bloat/Test-/Spielerei (Stufe A) — Summe 18.2 MB, 13 Einträge",
+   "default": true,
+   "protected": false,
+   "note": "AOSP leftovers without use in a car (work profile, tracing, wallpaper pickers, shims).",
+   "mb": 18.1,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/priv-app/ManagedProvisioning",
+     "apk": "ManagedProvisioning.apk",
+     "name": "Work Setup",
+     "pkg": "com.android.managedprovisioning",
+     "mb": 7.8
+    },
+    {
+     "part": "system",
+     "path": "/system/app/Traceur",
+     "apk": "Traceur.apk",
+     "name": "System Tracing",
+     "pkg": "com.android.traceur",
+     "mb": 6.9
+    },
+    {
+     "part": "system",
+     "path": "/system/app/LiveWallpapersPicker",
+     "apk": "LiveWallpapersPicker.apk",
+     "name": "Live Wallpaper Picker",
+     "pkg": "com.android.wallpaper.livepicker",
+     "mb": 3.0
+    },
+    {
+     "part": "system",
+     "path": "/system/app/PrintRecommendationService",
+     "apk": "PrintRecommendationService.apk",
+     "name": "Print Service Recommendation Service",
+     "pkg": "com.android.printservice.recommendation",
+     "mb": 0.1
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/WallpaperCropper",
+     "apk": "WallpaperCropper.apk",
+     "name": "–",
+     "pkg": "com.android.wallpapercropper",
+     "mb": 0.1
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/CtsShimPrivPrebuilt",
+     "apk": "CtsShimPrivPrebuilt.apk",
+     "name": "–",
+     "pkg": "com.android.cts.priv.ctsshim",
+     "mb": 0.1
+    },
+    {
+     "part": "system",
+     "path": "/system/app/BasicDreams",
+     "apk": "BasicDreams.apk",
+     "name": "Basic Daydreams",
+     "pkg": "com.android.dreams.basic",
+     "mb": 0.1
+    },
+    {
+     "part": "system",
+     "path": "/system/app/HTMLViewer",
+     "apk": "HTMLViewer.apk",
+     "name": "HTML Viewer",
+     "pkg": "com.android.htmlviewer",
+     "mb": 0.0
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/DynamicSystemInstallationService",
+     "apk": "DynamicSystemInstallationService.apk",
+     "name": "Dynamic System Updates",
+     "pkg": "com.android.dynsystem",
+     "mb": 0.0
+    },
+    {
+     "part": "system",
+     "path": "/system/app/BookmarkProvider",
+     "apk": "BookmarkProvider.apk",
+     "name": "Bookmark Provider",
+     "pkg": "com.android.bookmarkprovider",
+     "mb": 0.0
+    },
+    {
+     "part": "system",
+     "path": "/system/app/PartnerBookmarksProvider",
+     "apk": "PartnerBookmarksProvider.apk",
+     "name": "–",
+     "pkg": "com.android.providers.partnerbookmarks",
+     "mb": 0.0
+    },
+    {
+     "part": "system",
+     "path": "/system/app/WallpaperBackup",
+     "apk": "WallpaperBackup.apk",
+     "name": "–",
+     "pkg": "com.android.wallpaperbackup",
+     "mb": 0.0
+    },
+    {
+     "part": "system",
+     "path": "/system/app/CtsShimPrebuilt",
+     "apk": "CtsShimPrebuilt.apk",
+     "name": "–",
+     "pkg": "com.android.cts.ctsshim",
+     "mb": 0.0
+    }
+   ]
+  },
+  {
+   "id": "camera360",
+   "title": "360°-Kamera-App — Summe 102.9 MB, 1 Eintrag",
+   "default": false,
+   "protected": false,
+   "note": "Only if the car has no 360 degree camera.",
+   "mb": 102.9,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/app/BirdviewHD_ZR",
+     "apk": "BirdviewHD_ZR.apk",
+     "name": "360 Panorama",
+     "pkg": "com.st.carkit360camera",
+     "mb": 102.9
+    }
+   ]
+  },
+  {
+   "id": "telephony",
+   "title": "Stufe B - Telefonie",
+   "default": false,
+   "protected": false,
+   "note": "Phone/SIM services: only if the SIM is not used.",
+   "mb": 35.7,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/priv-app/TeleService",
+     "apk": "TeleService.apk",
+     "name": "Phone Services",
+     "pkg": "com.android.phone",
+     "mb": 13.0
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/Telecom",
+     "apk": "Telecom.apk",
+     "name": "Call Management",
+     "pkg": "com.android.server.telecom",
+     "mb": 10.7
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/CarrierServices",
+     "apk": "CarrierServices.apk",
+     "name": "Carrier Services",
+     "pkg": "com.google.android.ims",
+     "mb": 8.1
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/CellBroadcastReceiver",
+     "apk": "CellBroadcastReceiver.apk",
+     "name": "Cell Broadcasts",
+     "pkg": "com.android.cellbroadcastreceiver",
+     "mb": 1.3
+    },
+    {
+     "part": "system",
+     "path": "/system/app/CallFireWall",
+     "apk": "CallFireWall.apk",
+     "name": "Call blocking",
+     "pkg": "com.sprd.firewall",
+     "mb": 0.8
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/TelephonyProvider",
+     "apk": "TelephonyProvider.apk",
+     "name": "Phone and Messaging Storage",
+     "pkg": "com.android.providers.telephony",
+     "mb": 0.5
+    },
+    {
+     "part": "system",
+     "path": "/system/app/Stk",
+     "apk": "Stk.apk",
+     "name": "SIM Toolkit",
+     "pkg": "com.android.stk",
+     "mb": 0.5
+    },
+    {
+     "part": "system",
+     "path": "/system/app/SimAppDialog",
+     "apk": "SimAppDialog.apk",
+     "name": "Sim App Dialog",
+     "pkg": "com.android.simappdialog",
+     "mb": 0.3
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/CarrierConfig",
+     "apk": "CarrierConfig.apk",
+     "name": "–",
+     "pkg": "com.android.carrierconfig",
+     "mb": 0.2
+    },
+    {
+     "part": "system",
+     "path": "/system/app/OsuLogin",
+     "apk": "OsuLogin.apk",
+     "name": "OsuLogin",
+     "pkg": "com.android.hotspot2",
+     "mb": 0.2
+    },
+    {
+     "part": "system",
+     "path": "/system/app/CarrierDefaultApp",
+     "apk": "CarrierDefaultApp.apk",
+     "name": "CarrierDefaultApp",
+     "pkg": "com.android.carrierdefaultapp",
+     "mb": 0.1
+    },
+    {
+     "part": "system",
+     "path": "/system/app/WAPPushManager",
+     "apk": "WAPPushManager.apk",
+     "name": "–",
+     "pkg": "com.android.smspush",
+     "mb": 0.0
+    }
+   ]
+  },
+  {
+   "id": "google_core",
+   "title": "Stufe B* - Google-Kerndienst",
+   "default": false,
+   "protected": true,
+   "note": "Google core services (gms, framework, Play Store, WebView): never removed by the builder.",
+   "mb": 325.2,
+   "items": [
+    {
+     "part": "product",
+     "path": "/priv-app/com.google.android.gms",
+     "apk": "com.google.android.gms.apk",
+     "name": "Google Play services",
+     "pkg": "com.google.android.gms",
+     "mb": 112.0
+    },
+    {
+     "part": "product",
+     "path": "/app/WebViewGoogle",
+     "apk": "WebViewGoogle.apk",
+     "name": "Android System WebView",
+     "pkg": "com.google.android.webview",
+     "mb": 79.4
+    },
+    {
+     "part": "product",
+     "path": "/app/TrichromeLibrary",
+     "apk": "TrichromeLibrary.apk",
+     "name": "Trichrome Library",
+     "pkg": "com.google.android.trichromelibrary",
+     "mb": 63.3
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/com.android.vending",
+     "apk": "com.android.vending.apk",
+     "name": "Google Play Store",
+     "pkg": "com.android.vending",
+     "mb": 58.0
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/ConfigUpdater",
+     "apk": "ConfigUpdater.apk",
+     "name": "ConfigUpdater",
+     "pkg": "com.google.android.configupdater",
+     "mb": 5.4
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/GoogleServicesFramework",
+     "apk": "GoogleServicesFramework.apk",
+     "name": "Google Services Framework",
+     "pkg": "com.google.android.gsf",
+     "mb": 4.3
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/SettingsIntelligence",
+     "apk": "SettingsIntelligence.apk",
+     "name": "Settings Suggestions",
+     "pkg": "com.android.settings.intelligence",
+     "mb": 2.0
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/GooglePartnerSetup",
+     "apk": "GooglePartnerSetup.apk",
+     "name": "Google Partner Setup",
+     "pkg": "com.google.android.partnersetup",
+     "mb": 0.6
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/GoogleOneTimeInitializer",
+     "apk": "GoogleOneTimeInitializer.apk",
+     "name": "Google One Time Init",
+     "pkg": "com.google.android.onetimeinitializer",
+     "mb": 0.2
+    },
+    {
+     "part": "system",
+     "path": "/system/app/GoogleExtShared",
+     "apk": "GoogleExtShared.apk",
+     "name": "Android Shared Library",
+     "pkg": "com.google.android.ext.shared",
+     "mb": 0.0
+    }
+   ]
+  },
+  {
+   "id": "google_consumer",
+   "title": "Google-Consumer-App (eher entfernbar, Ersatz über eigene Apps) — Summe 540.3 MB, 10 Einträge",
+   "default": false,
+   "protected": false,
+   "note": "Google consumer apps (540 MB): keep Play Store dependencies in mind.",
+   "mb": 540.2,
+   "items": [
+    {
+     "part": "product",
+     "path": "/preloadapp/com.google.android.youtube",
+     "apk": "com.google.android.youtube.apk",
+     "name": "YouTube",
+     "pkg": "com.google.android.youtube",
+     "mb": 183.5
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/com.google.android.googlequicksearchbox",
+     "apk": "com.google.android.googlequicksearchbox.apk",
+     "name": "Google",
+     "pkg": "com.google.android.googlequicksearchbox",
+     "mb": 169.3
+    },
+    {
+     "part": "product",
+     "path": "/preloadapp/com.google.android.apps.maps",
+     "apk": "com.google.android.apps.maps.apk",
+     "name": "Maps",
+     "pkg": "com.google.android.apps.maps",
+     "mb": 114.2
+    },
+    {
+     "part": "product",
+     "path": "/app/GoogleTTS",
+     "apk": "GoogleTTS.apk",
+     "name": "Google Text-to-speech Engine",
+     "pkg": "com.google.android.tts",
+     "mb": 38.8
+    },
+    {
+     "part": "product",
+     "path": "/app/Chrome",
+     "apk": "Chrome.apk",
+     "name": "Chrome",
+     "pkg": "com.android.chrome",
+     "mb": 23.9
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/GoogleRestore",
+     "apk": "GoogleRestore.apk",
+     "name": "Android Setup",
+     "pkg": "com.google.android.apps.restore",
+     "mb": 5.7
+    },
+    {
+     "part": "product",
+     "path": "/app/GoogleCalendarSyncAdapter",
+     "apk": "GoogleCalendarSyncAdapter.apk",
+     "name": "Google Calendar Sync",
+     "pkg": "com.google.android.syncadapters.calendar",
+     "mb": 2.6
+    },
+    {
+     "part": "product",
+     "path": "/app/GoogleContactsSyncAdapter",
+     "apk": "GoogleContactsSyncAdapter.apk",
+     "name": "Google Contacts Sync",
+     "pkg": "com.google.android.syncadapters.contacts",
+     "mb": 1.5
+    },
+    {
+     "part": "product",
+     "path": "/priv-app/AndroidAutoStub",
+     "apk": "AndroidAutoStub.apk",
+     "name": "Android Auto",
+     "pkg": "com.google.android.projection.gearhead",
+     "mb": 0.7
+    },
+    {
+     "part": "product",
+     "path": "/app/GoogleLocationHistory",
+     "apk": "GoogleLocationHistory.apk",
+     "name": "Google Location History",
+     "pkg": "com.google.android.gms.location.history",
+     "mb": 0.0
+    }
+   ]
+  },
+  {
+   "id": "qf_hardware",
+   "title": "QF-Hardwareschicht (Fahrzeugsteuerung, Audio, Konnektivität) — Summe 186.5 MB, 15 Einträge",
+   "default": false,
+   "protected": true,
+   "note": "Vehicle control, audio, connectivity: never removed by the builder.",
+   "mb": 186.3,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Canbus",
+     "apk": "QF_Canbus.apk",
+     "name": "CarAPP",
+     "pkg": "com.qf.vehicle",
+     "mb": 36.4
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_MusicPlayer",
+     "apk": "QF_MusicPlayer.apk",
+     "name": "Music",
+     "pkg": "com.qf.musicplayer",
+     "mb": 26.3
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_VideoPlayer",
+     "apk": "QF_VideoPlayer.apk",
+     "name": "Video",
+     "pkg": "com.qf.videoplayer",
+     "mb": 23.3
+    },
+    {
+     "part": "system",
+     "path": "/system/app/zlink5",
+     "apk": "zlink6-qianfeng-release-v6.1.06-5ddbec3ea_jg.apk",
+     "name": "ZLINK",
+     "pkg": "com.zjinnova.zlink",
+     "mb": 22.5
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Bluetooth",
+     "apk": "QF_Bluetooth.apk",
+     "name": "Bluetooth",
+     "pkg": "com.qf.bluetooth",
+     "mb": 12.0
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_CarSettings",
+     "apk": "QF_CarSettings.apk",
+     "name": "Settings",
+     "pkg": "com.qf.carsettings",
+     "mb": 12.0
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Theme",
+     "apk": "QF_Theme.apk",
+     "name": "Themes",
+     "pkg": "com.qf.theme",
+     "mb": 11.3
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_BackCar",
+     "apk": "QF_BackCar.apk",
+     "name": "–",
+     "pkg": "com.qf.backcar",
+     "mb": 9.7
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_DSP",
+     "apk": "QF_DSP.apk",
+     "name": "DSP",
+     "pkg": "–",
+     "mb": 7.8
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Weather2",
+     "apk": "QF_Weather2.apk",
+     "name": "Weather",
+     "pkg": "com.qf.weather2",
+     "mb": 5.4
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_FanControl",
+     "apk": "QF_FanControl.apk",
+     "name": "Fan control",
+     "pkg": "–",
+     "mb": 5.3
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_FMRadioExt",
+     "apk": "QF_FMRadioExt.apk",
+     "name": "Radio",
+     "pkg": "–",
+     "mb": 4.7
+    },
+    {
+     "part": "system",
+     "path": "/system/app/Bluetooth",
+     "apk": "Bluetooth.apk",
+     "name": "Bluetooth",
+     "pkg": "com.android.bluetooth",
+     "mb": 4.2
+    },
+    {
+     "part": "system",
+     "path": "/system/preloadapp/TPMS",
+     "apk": "TPMS.apk",
+     "name": "TPMS",
+     "pkg": "com.syt.tmps",
+     "mb": 3.8
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_AiLit_Bridge",
+     "apk": "QF_AiLit_Bridge.apk",
+     "name": "语音适配",
+     "pkg": "com.qf.ai.bridge",
+     "mb": 1.6
+    }
+   ]
+  },
+  {
+   "id": "qf_tools",
+   "title": "QF-Werkzeug/Kalibrierung (je nach Entscheidung ersetzbar) — Summe 19.4 MB, 10 Einträge",
+   "default": false,
+   "protected": false,
+   "note": "Replaceable depending on your decision, not removed by default.",
+   "mb": 19.3,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Manual",
+     "apk": "QF_Manual.apk",
+     "name": "User manual",
+     "pkg": "–",
+     "mb": 10.2
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_FileExplorer",
+     "apk": "QF_FileExplorer.apk",
+     "name": "File Explorer",
+     "pkg": "com.sprd.fileexplorer",
+     "mb": 2.6
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Test",
+     "apk": "QF_Test.apk",
+     "name": "工厂测试",
+     "pkg": "–",
+     "mb": 2.5
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_ImageBrowser",
+     "apk": "QF_ImageBrowser.apk",
+     "name": "Image",
+     "pkg": "–",
+     "mb": 1.4
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_KeyStudy",
+     "apk": "QF_KeyStudy.apk",
+     "name": "KeyStudy",
+     "pkg": "–",
+     "mb": 0.9
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_PanelKeyStudy",
+     "apk": "QF_PanelKeyStudy.apk",
+     "name": "panel study",
+     "pkg": "com.qf.panelkeystudy",
+     "mb": 0.7
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_RemoteKeyStudy",
+     "apk": "QF_RemoteKeyStudy.apk",
+     "name": "Remote study",
+     "pkg": "com.qf.remotekeystudy",
+     "mb": 0.7
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_BeidouGpsInfo",
+     "apk": "QF_BeidouGpsInfo.apk",
+     "name": "Beidou/GPS",
+     "pkg": "–",
+     "mb": 0.2
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_MediaScanner",
+     "apk": "QF_MediaScanner.apk",
+     "name": "MediaScanner",
+     "pkg": "carnetos.usbmedia",
+     "mb": 0.1
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Calibrate",
+     "apk": "QF_Calibrate.apk",
+     "name": "TouchScreen Calibration",
+     "pkg": "com.qf.calibrate",
+     "mb": 0.0
+    }
+   ]
+  },
+  {
+   "id": "do_not_touch",
+   "title": "NICHT ANFASSEN – Community-Warnung — Summe 21.0 MB, 2 Einträge",
+   "default": false,
+   "protected": true,
+   "note": "Community warning (QF_OTAUpgrade, QF_Authorize): never removed.",
+   "mb": 21.1,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_OTAUpgrade",
+     "apk": "QF_OTAUpgrade.apk",
+     "name": "OTA Upgrade",
+     "pkg": "com.qf.packageupgrade",
+     "mb": 18.3
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Authorize",
+     "apk": "QF_Authorize.apk",
+     "name": "QfAuthorize",
+     "pkg": "com.qf.Authorize",
+     "mb": 2.8
+    }
+   ]
+  },
+  {
+   "id": "qf_framework",
+   "title": "QF-Framework-Kern — nie entfernen — Summe 3.3 MB, 2 Einträge",
+   "default": false,
+   "protected": true,
+   "note": "Framework core: never removed.",
+   "mb": 3.3,
+   "items": [
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_CommonFunc",
+     "apk": "QF_CommonFunc.apk",
+     "name": "General functional applications",
+     "pkg": "com.qf.commonfunc",
+     "mb": 2.5
+    },
+    {
+     "part": "system",
+     "path": "/system/priv-app/QF_Framework",
+     "apk": "QF_Framework.apk",
+     "name": "QFFramework",
+     "pkg": "com.qf.framework",
+     "mb": 0.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "_doc": "Extra patches as switches. File paths relative to QCM6125/. 'choice' = pick exactly one variant.",
+ "launcher3qs": {
+  "enabled": true,
+  "choice": "grid_nofocus_clearall",
+  "variants": {
+   "grid": "mod/L3QS-signed-gridonly.apk",
+   "focus": "mod/L3QS-signed-focus.apk",
+   "grid_clearall": "mod/L3QS-signed-grid-clearall.apk",
+   "grid_nofocus_clearall": "mod/L3QS-signed-grid-nofocus-clearall.apk"
+  },
+  "_note": "Recents grid (isTablet patch); 'focus' additionally has --focus-off; 'grid_clearall' adds the always-visible HCT close-all bar; 'grid_nofocus_clearall' = grid, no big main tile, close-all bar (default; test on the device).",
+  "stock_apk": {
+   "partition": "system_ext",
+   "path": "/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk",
+   "sha256": "d0a20bdd9d4c94bb9f5a1ae59274896d89efb4b0d307d07b411ba9ae3a37b2ae"
+  }
+ },
+ "overview_scale_overlay": {
+  "enabled": true,
+  "choice": "static_0.6",
+  "variants": {
+   "static": "mod/L3-overview-scale-static-0.45.apk",
+   "dyn": "mod/L3-overview-scale-dyn-0.45.apk",
+   "static_0.6": "mod/L3-overview-scale-static-0.6.apk"
+  }
+ },
+ "split_screen_overlay": {
+  "enabled": false,
+  "choice": "gate",
+  "variants": {
+   "gate": "mod/HctSplitScreen-gate.apk",
+   "gate_nonresizable": "mod/HctSplitScreen-gate-nonresizable.apk"
+  },
+  "_note": "Static framework overlay (target android): sets bool config_hct_supportsMultiWindow = true. In every HCT QCM6125 package this flag is true only for a 1024x600 display, and it gates the Recents long-press split and the split button. 'gate_nonresizable' also lets non-resizable apps into split-screen. Off by default: not tested on a device."
+ },
+ "systemui_overlay": {
+  "enabled": false,
+  "choice": "qs_large_clock",
+  "variants": {
+   "clock": "mod/HctSystemUI-clock.apk",
+   "qs_large": "mod/HctSystemUI-qs_large.apk",
+   "qs_large_clock": "mod/HctSystemUI-qs_large_clock.apk"
+  },
+  "_note": "Static SystemUI overlay (target com.android.systemui): larger status-bar clock (22sp instead of 14sp) and/or bigger Quick Settings tiles (3 columns, 96dp high, 18sp text instead of 4 columns, 67dp, 14sp). Off by default: not tested on a device."
+ },
+ "recents_spacing_overlay": {
+  "enabled": false,
+  "choice": "roomy",
+  "variants": {
+   "roomy": "mod/HctRecents-roomy.apk",
+   "tight": "mod/HctRecents-tight.apk"
+  },
+  "_note": "Static overlay for Launcher3QuickStep (target com.android.launcher3q): spacing and sizes in Recents. 'roomy' = more air and bigger touch targets (row/side margin 24dp, task margin 16dp, page spacing 32dp, action bar and close-all icon 64dp); 'tight' = more room for the cards. Off by default: not tested on a device."
+ },
+ "statusbar_extras": {
+  "enabled": false,
+  "choice": "netspeed",
+  "variants": {
+   "day_time": "mod/SystemUI-statusbar-day_time.zip",
+   "date_time": "mod/SystemUI-statusbar-date_time.zip",
+   "netspeed": "mod/SystemUI-statusbar-netspeed.zip",
+   "day_time_netspeed": "mod/SystemUI-statusbar-day_time_netspeed.zip",
+   "date_time_netspeed": "mod/SystemUI-statusbar-date_time_netspeed.zip"
+  },
+  "_note": "Status-bar additions in the HCT SystemUI (class Clock): the clock with the weekday ('day_time', e.g. Sat 14:05) or weekday and date ('date_time', e.g. Sat, Nov 29, 14:05), and/or a network-traffic readout (down/up per second, e.g. v123K ^4.0K) right of the clock ('netspeed'). The variant files hold the patched dex files (classes2.dex, and classes3.dex with the traffic view); at build time they are put into the stock SystemUI APK of the image (all other entries stay byte-identical) and the APK is signed with the platform key. Off by default: not tested on a device.",
+   "by_sha": {
+     "25e074356ce5a1044aacf44290db48ec123b0cd6c48759bd80e0b0e9145a586f": {
+        "_for": "XTRONS LF2 V1 20260430",
+        "day_time": "mod/SystemUI-statusbar-xtrons_v1-day_time.zip",
+        "date_time": "mod/SystemUI-statusbar-xtrons_v1-date_time.zip",
+        "netspeed": "mod/SystemUI-statusbar-xtrons_v1-netspeed.zip",
+        "day_time_netspeed": "mod/SystemUI-statusbar-xtrons_v1-day_time_netspeed.zip",
+        "date_time_netspeed": "mod/SystemUI-statusbar-xtrons_v1-date_time_netspeed.zip"
+     },
+     "56a6e63a001fffe8b2855721a149e0ee6102bf6fe0f99486d7755ed3251c9f1b": {
+        "_for": "Dasaita zst27 20260811 (V1 and V2.1)",
+        "day_time": "mod/SystemUI-statusbar-dasaita_v1-day_time.zip",
+        "date_time": "mod/SystemUI-statusbar-dasaita_v1-date_time.zip",
+        "netspeed": "mod/SystemUI-statusbar-dasaita_v1-netspeed.zip",
+        "day_time_netspeed": "mod/SystemUI-statusbar-dasaita_v1-day_time_netspeed.zip",
+        "date_time_netspeed": "mod/SystemUI-statusbar-dasaita_v1-date_time_netspeed.zip"
+     },
+     "a451388e53eb6bde7bcf9204b60d924179cbbc6ab9097e36182104521cf7b0f3": {
+        "_for": "M.I.C. Android 13 (V1, V1 without CarPlay, V2, V2.1)",
+        "day_time": "mod/SystemUI-statusbar-mic_v2-day_time.zip",
+        "date_time": "mod/SystemUI-statusbar-mic_v2-date_time.zip",
+        "netspeed": "mod/SystemUI-statusbar-mic_v2-netspeed.zip",
+        "day_time_netspeed": "mod/SystemUI-statusbar-mic_v2-day_time_netspeed.zip",
+        "date_time_netspeed": "mod/SystemUI-statusbar-mic_v2-date_time_netspeed.zip"
+     }
+  },
+ "stock_apk": {
+   "partition": "system_ext",
+   "path": "/priv-app/HCTSystemUIMsm13/HCTSystemUIMsm13.apk",
+   "sha256": "c0698dfa2cd1c646a8d9f1aaaef92a38252c633a4cb4c3576bbc58b11f28eee1"
+  }
+ },
+ "settings_dev_tile": {
+  "enabled": true,
+  "apk": "mod/SET-signed.apk",
+  "_note": "HCTSettingsMsm13 with the dev tile",
+  "stock_apk": {
+   "partition": "system_ext",
+   "path": "/priv-app/HCTSettingsMsm13/HCTSettingsMsm13.apk",
+   "sha256": "da8a9904d40e2a9e124e059555fa9db76f7f100c0cdb5d463df3af31c9ca75ce"
+  }
+ },
+ "vulcan_launcher": {
+  "enabled": true,
+  "apk": "downloads/vulcan.apk",
+  "_note": "Replacement for LF2Launcher3; only useful when LF2Launcher3 is removed in debloat.json"
+ },
+ "hct_werkzeuge": {
+  "enabled": true,
+  "apk": "werkzeug/HctWerkzeuge.apk"
+ },
+ "root_su_visible": {
+  "enabled": true,
+  "_note": "Image fix: /system/xbin is 0750 root:shell in the stock image, so apps (Shizuku, ...) cannot see Magisk's su. Sets the directory to 0755. Without it, use a service.d script on the device."
+ },
+ "user_apps": {
+  "enabled": true,
+  "dir": "user-apps",
+  "_note": "Your own APKs are detected next to the tool (TUI) and added here at runtime. Only the Magisk app (root manager for the Magisk boot) is built in.",
+  "apps": {
+   "Magisk-31.1.apk": {
+    "name": "Magisk 31.1",
+    "package": "com.topjohnwu.magisk",
+    "description": "Root manager (the daemon is part of the boot image).",
+    "on": true
+   }
+  }
+ },
+ "magisk_boot": {
+  "enabled": true,
+  "_note": "Only true is supported (boot-fixed/vbmeta-fixed from host-tools/magisk-stage/v2). false (stock boot) is untested and rejected by the builder."
+ },
+ "extra_space_mb": {
+  "system": 400,
+  "system_ext": 1500,
+  "product": 400
+ },
+ "_doc_stock_apk": "stock_apk: the stock APK these patched files were made from. On any other firmware the patch is only applied if the stock APK is byte-identical (otherwise it is switched off)."
+}
