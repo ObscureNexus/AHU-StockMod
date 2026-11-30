@@ -14,7 +14,7 @@ W = B.parent                                          # QCM6125/ (mod, werkzeug,
 # (source dir, glob patterns relative to it, destination prefix in the repo). The repo root corresponds to B; W-level material lands next to it.
 ALLOW = [
     (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
-         "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt"], ""),
+         "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt", "docs/*.md"], ""),
     (W / "werkzeug", ["src/**/*.java", "res/**/*.xml", "AndroidManifest.xml", "*.py", "LICENSE", "LICENSE.md", "manual-en/*.md"], "werkzeug/"),
     (W / "mod", ["make_split_overlay.py", "make_systemui_overlay.py", "make_recents_overlay.py", "patch_statusbar.py", "patch_l3qs.py", "patch_settings.py", "netspeed/*.java"], "mod/"),
     (W / "qcm6125-hctgs-research", ["tools/*.py", "tools/*.sh", "LICENSE", "README.md"], "qcm6125-hctgs-research/"),
@@ -120,7 +120,7 @@ def scan(items, ids):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--dest", required=True); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--init", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--dest", required=True); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--init", action="store_true"); ap.add_argument("--update", action="store_true", help="sync an already exported repository and commit the difference"); ap.add_argument("-m", dest="msg", default="Update from the working tree"); a = ap.parse_args()
     dest = Path(a.dest).resolve()
     if B in dest.parents or dest == B or W in dest.parents: raise SystemExit("the destination must be outside the working tree")
     items = collect(); problems = scan(items, dump_ids())
@@ -129,11 +129,21 @@ def main():
     print("%d files, %.1f MB; %d problem(s)" % (len(items), tot / 1e6, len(problems)))
     if problems: print("refusing to export"); return 1
     if a.dry_run: print("dry run: nothing written"); return 0
-    if dest.exists() and any(dest.iterdir()): raise SystemExit("the destination exists and is not empty: %s (export into a new folder)" % dest)
+    if a.update:
+        if not (dest / ".git").is_dir(): raise SystemExit("--update needs an exported repository with a .git folder")
+        keep = {rel for _, rel in items} | {".gitignore", "HELPER_FILES.md"}
+        for t in subprocess.run(["git", "-C", str(dest), "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines():
+            if t not in keep: (dest / t).unlink(missing_ok=True)                  # a file that left the positive list leaves the repository
+    elif dest.exists() and any(dest.iterdir()): raise SystemExit("the destination exists and is not empty: %s (export into a new folder, or use --update)" % dest)
     for f, rel in items:
         o = dest / rel; o.parent.mkdir(parents=True, exist_ok=True); o.write_bytes(sanitized(f)); shutil.copymode(f, o)
     (dest / ".gitignore").write_text(GITIGNORE, encoding="utf8"); (dest / "HELPER_FILES.md").write_text(HELPER, encoding="utf8")
     print("exported to", dest)
+    if a.update:
+        run = lambda *c: subprocess.run(["git", "-C", str(dest), *c], check=True, capture_output=True, text=True)
+        run("add", "-A")
+        if not run("status", "--porcelain").stdout.strip(): print("repository already up to date"); return 0
+        run("commit", "-m", a.msg + "\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n"); print(run("log", "--oneline", "-1").stdout.strip()); return 0
     if a.init:
         run = lambda *c: subprocess.run(["git", "-C", str(dest), *c], check=True, capture_output=True, text=True)
         run("init", "-b", "main"); run("config", "user.name", "AHU-StockMod authors"); run("config", "user.email", "noreply@ahu-stockmod.invalid")
