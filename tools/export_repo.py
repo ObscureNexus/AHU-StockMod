@@ -13,7 +13,7 @@ W = B.parent                                          # QCM6125/ (mod, werkzeug,
 
 # (source dir, glob patterns relative to it, destination prefix in the repo). The repo root corresponds to B; W-level material lands next to it.
 ALLOW = [
-    (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGELOG.md", "SECURITY.md", "CONTRIBUTING.md", "tests/*.py", ".github/workflows/*.yml", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
+    (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGELOG.md", "AUTHORS.md", "SECURITY.md", "CONTRIBUTING.md", "tests/*.py", ".github/workflows/*.yml", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
          "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt", "docs/*.md", "docs/screenshots/*.png"], ""),
     (W / "werkzeug", ["src/**/*.java", "res/**/*.xml", "AndroidManifest.xml", "*.py", "LICENSE", "LICENSE.md", "manual-en/*.md"], "werkzeug/"),
     (W / "mod", ["make_split_overlay.py", "make_systemui_overlay.py", "make_recents_overlay.py", "make_navvol_overlay.py", "patch_statusbar.py", "patch_l3qs.py", "patch_settings.py", "netspeed/*.java"], "mod/"),
@@ -147,7 +147,7 @@ def main():
         run = lambda *c: subprocess.run(["git", "-C", str(dest), *c], check=True, capture_output=True, text=True)
         run("add", "-A")
         if not run("status", "--porcelain").stdout.strip(): print("repository already up to date"); return 0
-        run("commit", "-m", a.msg + "\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n"); print(run("log", "--oneline", "-1").stdout.strip()); return 0
+        run("commit", "-m", a.msg + "\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nCo-Authored-By: ObscureNexus <3017539+ObscureNexus@users.noreply.github.com>\n"); print(run("log", "--oneline", "-1").stdout.strip()); return 0
     if a.init:
         run = lambda *c: subprocess.run(["git", "-C", str(dest), *c], check=True, capture_output=True, text=True)
         run("init", "-b", "main"); run("config", "user.name", "AHU-StockMod authors"); run("config", "user.email", "noreply@ahu-stockmod.invalid")

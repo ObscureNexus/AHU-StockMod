@@ -108,6 +108,9 @@ python3 ahu-stockmod-v1.2-dev.pyz licenses                     # license status 
 ## Building from source
 The bundle is built with `python3 -I tools/make_bundle.py` and needs the helper files listed in [`HELPER_FILES.md`](HELPER_FILES.md) (AOSP tools, test keys; they are not in this repository). The K706 commands need only the AOSP tools in `host-tools/`. `tools/export_repo.py` creates the clean repository folder from a working tree.
 
+## Credits
+Maintainer: [ObscureNexus](https://github.com/ObscureNexus). Written with the help of the AI coding assistants Claude (Anthropic) and Codex (OpenAI); see [`AUTHORS.md`](AUTHORS.md).
+
 ## License
 GNU General Public License v3 or later, see [`LICENSE`](LICENSE). Bundled and third-party material (AOSP tools under Apache-2.0/MIT, the Universal Android Debloater list under GPL-3.0, Magisk under GPL-3.0, the Vulcan launcher under MIT, the status-bar patch files, derived from the HCT SystemUI, whose redistribution rights are not checked) is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) and shown by the `licenses` command.
 
