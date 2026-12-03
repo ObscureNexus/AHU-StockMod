@@ -61,28 +61,20 @@
   },
   "_note": "Static SystemUI overlay (target com.android.systemui): wider navigation keys (120dp) and bigger icons (44dp) in the navigation bar. Resource names taken from the HCT SystemUI. Off by default: not tested on a device."
  },
- "volume_overlay": {
-  "enabled": false,
-  "choice": "compact",
-  "variants": {
-   "compact": "mod/HctVolume-compact.apk"
-  },
-  "_note": "Static SystemUI overlay (target com.android.systemui): smaller volume dialog (panel 48dp wide, slider 120dp high, row gap 4dp). Does not change which dialog appears. Off by default: not tested on a device."
- },
  "audio_volume": {
   "enabled": false,
-  "choice": "steps_30",
+  "choice": "steps_45",
   "variants": {
-   "steps_30": {
-    "ro.config.media_vol_steps": "30",
-    "ro.config.media_vol_default": "15"
-   },
    "steps_45": {
     "ro.config.media_vol_steps": "45",
     "ro.config.media_vol_default": "22"
+   },
+   "steps_60": {
+    "ro.config.media_vol_steps": "60",
+    "ro.config.media_vol_default": "30"
    }
   },
-  "_note": "Build properties in /system/build.prop: more media-volume steps (AudioService reads ro.config.media_vol_steps) and the matching default level. How the HCT audio/MCU path maps the finer steps is unknown. Off by default: not tested on a device."
+  "_note": "Build properties in /system/build.prop: more media-volume steps than the stock 30 (measured on an XTRONS unit: STREAM_MUSIC max 30) (AudioService reads ro.config.media_vol_steps) and the matching default level. How the HCT audio/MCU path maps the finer steps is unknown. Off by default: not tested on a device."
  },
  "statusbar_extras": {
   "enabled": false,

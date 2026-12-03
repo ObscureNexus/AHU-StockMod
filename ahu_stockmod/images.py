@@ -36,7 +36,7 @@ def sources(c):
         p = R / rel
         if not p.is_file(): raise SystemExit(f"Missing: {rel} ({k})")
         s[k] = p
-    for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "volume_overlay", "statusbar_extras"):
+    for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "statusbar_extras"):
         if PAT.get(k, {}).get("enabled"): need(k, PAT[k]["variants"][PAT[k]["choice"]])
     if PAT.get("audio_volume", {}).get("enabled"): s["audio_volume"] = dict(PAT["audio_volume"]["variants"][PAT["audio_volume"]["choice"]])
     for k in ("settings_dev_tile", "vulcan_launcher", "hct_werkzeuge"):
@@ -221,7 +221,6 @@ def build_fs(c, name, S):
         if "systemui_overlay" in S: add_file(cmds, stage(c, S["systemui_overlay"], "HctSystemUI.apk"), "/overlay/HctSystemUI.apk")
         if "recents_spacing_overlay" in S: add_file(cmds, stage(c, S["recents_spacing_overlay"], "HctRecents.apk"), "/overlay/HctRecents.apk")
         if "navbar_overlay" in S: add_file(cmds, stage(c, S["navbar_overlay"], "HctNavBar.apk"), "/overlay/HctNavBar.apk")
-        if "volume_overlay" in S: add_file(cmds, stage(c, S["volume_overlay"], "HctVolume.apk"), "/overlay/HctVolume.apk")
     (W / f"{name}.cmds").write_text("\n".join(cmds) + "\n")
     out = run("debugfs", "-w", "-f", W / f"{name}.cmds", img)
     errs = [l for l in out.splitlines() if l.strip() and not l.startswith(("debugfs:", "debugfs 1.", "Allocated inode"))]   # everything except the echoed commands

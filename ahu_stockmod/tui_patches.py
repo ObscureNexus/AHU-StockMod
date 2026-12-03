@@ -12,8 +12,7 @@ class PatchesMixin:
                   "recents_spacing_overlay": "Recents spacing overlay: 'roomy' = more air and bigger touch targets (row/side margin 24dp, task margin 16dp, page spacing 32dp, action bar and close-all icon 64dp); 'tight' = more room for the cards. Experimental: not tested on a device.",
                   "statusbar_extras": "Status-bar additions (HCT SystemUI): the clock with weekday ('day_time', e.g. Sat 14:05) or weekday and date ('date_time'), and/or a network-traffic readout (down/up per second) right of the clock ('netspeed'; combined: day_time_netspeed, date_time_netspeed). Changes the stock SystemUI APK (only for the exact build it was made for, XTRONS LF2 V2 20260717). Experimental: not tested on a device.",
                   "navbar_overlay": "SystemUI overlay: wider navigation keys (120dp instead of 80dp) and bigger icons (44dp instead of 32dp) in the navigation bar, for touch use in the car. Experimental: not tested on a device.",
-                  "volume_overlay": "SystemUI overlay: a more compact volume dialog (panel 48dp wide instead of 56dp, slider 120dp high instead of 192dp, row gap 4dp). It changes the size only, not which dialog appears or whether it is full screen. Experimental: not tested on a device.",
-                  "audio_volume": "More media-volume steps: sets ro.config.media_vol_steps (30 or 45 instead of the stock count) and a matching default level in /system/build.prop. The system reads it at boot. How the HCT audio chain and the MCU map the finer steps is unknown, so the volume knob and steering-wheel keys may behave differently. Experimental: not tested on a device.",
+                  "audio_volume": "More media-volume steps: sets ro.config.media_vol_steps (45 or 60; the stock firmware already has 30) and a matching default level in /system/build.prop. The system reads it at boot. How the HCT audio chain and the MCU map the finer steps is unknown, so the volume knob and steering-wheel keys may behave differently. Experimental: not tested on a device.",
                   "settings_dev_tile": "Settings app with the Developer options tile always visible (no factory code needed).",
                   "vulcan_launcher": "Vulcan launcher as the home screen. Needed if you remove the stock launcher LF2Launcher3.",
                   "hct_werkzeuge": "HCT Tools: installer for the bundled user apps plus the built-in manual.",
@@ -27,7 +26,6 @@ class PatchesMixin:
                    "recents_spacing_overlay": ("Switch off to keep the stock Recents spacing.", "Active after the first boot of the new image."),
                    "statusbar_extras": ("Switch off to keep the stock status bar.", "Active after the first boot of the new image."),
                    "navbar_overlay": ("Switch off to keep the stock navigation bar.", "Active after the first boot of the new image."),
-                   "volume_overlay": ("Switch off to keep the stock volume dialog.", "Active after the first boot of the new image."),
                    "audio_volume": ("Switch off to keep the stock volume steps (you can also delete the two lines from /system/build.prop later).", "Active after the first boot of the new image."),
                    "settings_dev_tile": ("Switch off: Developer options stay behind the factory code.", "Active after the first boot of the new image."),
                    "vulcan_launcher": ("Keep the stock launcher LF2Launcher3, or install your own launcher APK.", "Active after the first boot of the new image."),
@@ -44,7 +42,7 @@ class PatchesMixin:
     def l3set(self, key, val):
         f = self.l3flags(); f[key] = val; self.pat["launcher3qs"]["choice"] = self.L3VAR[(f["main_tile"], f["close_all"])]
     def patch_rows(self):
-        rows = [("flag", "launcher3qs", "Recents grid (Launcher3QuickStep)"), ("l3opt", "main_tile", "Big main tile"), ("l3opt", "close_all", "Close-all button"), ("choice", "overview_scale_overlay", "Overview scaling (overlay)"), ("choice", "split_screen_overlay", "Split-screen gate (overlay)"), ("choice", "systemui_overlay", "SystemUI size (overlay)"), ("choice", "recents_spacing_overlay", "Recents spacing (overlay)"), ("choice", "navbar_overlay", "Navigation bar size (overlay)"), ("choice", "volume_overlay", "Volume dialog size (overlay)"), ("choice", "audio_volume", "Media volume steps (build.prop)"), ("choice", "statusbar_extras", "Status-bar extras (SystemUI)"),
+        rows = [("flag", "launcher3qs", "Recents grid (Launcher3QuickStep)"), ("l3opt", "main_tile", "Big main tile"), ("l3opt", "close_all", "Close-all button"), ("choice", "overview_scale_overlay", "Overview scaling (overlay)"), ("choice", "split_screen_overlay", "Split-screen gate (overlay)"), ("choice", "systemui_overlay", "SystemUI size (overlay)"), ("choice", "recents_spacing_overlay", "Recents spacing (overlay)"), ("choice", "navbar_overlay", "Navigation bar size (overlay)"), ("choice", "audio_volume", "Media volume steps (build.prop)"), ("choice", "statusbar_extras", "Status-bar extras (SystemUI)"),
                 ("flag", "settings_dev_tile", "Settings with dev tile"), ("flag", "vulcan_launcher", "Vulcan launcher (replaces LF2Launcher3)"),
                 ("flag", "hct_werkzeuge", "HCT Tools (installer + manual)"), ("flag", "root_su_visible", "Root visible to apps (/system/xbin 0755)"), ("group", "user_apps", "Offer user apps on first boot")]
         if self.apps_open:
@@ -82,7 +80,7 @@ class PatchesMixin:
         wide = w >= 120; dw = 52; lw = w - dw - 1 if wide else w
         apps = self.pat["user_apps"]["apps"]; nsel = sum(1 for a in apps.values() if a["on"])
         x = 0
-        for t, a in (("%d patches on" % sum(1 for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "volume_overlay", "audio_volume", "statusbar_extras", "settings_dev_tile", "vulcan_launcher", "hct_werkzeuge", "root_su_visible") if self.pat[k]["enabled"]), P["base"]),
+        for t, a in (("%d patches on" % sum(1 for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "audio_volume", "statusbar_extras", "settings_dev_tile", "vulcan_launcher", "hct_werkzeuge", "root_su_visible") if self.pat[k]["enabled"]), P["base"]),
                      ("%d of %d user apps selected" % (nsel, len(apps)), P["base"]), ("defaults = v2c state", P["dim"])):
             self.put(0, x, t, a); x += len(t) + 4
         self.rule(1)
