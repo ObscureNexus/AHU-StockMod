@@ -34,11 +34,13 @@ More platforms can be added as backends (`ahu_stockmod/` for the common code, `a
 - Never touches the MCU. Never changes the stock firmware file.
 
 ## Quick start
+Download: [Releases](https://github.com/ObscureNexus/AHU-StockMod/releases) (`ahu-stockmod-v1.2-dev.pyz` and its `.sha256`).
+
 Requirements: Linux x86_64 (glibc >= 2.17), Python >= 3.9 with `curses`, `lzma`, `bz2`; `e2fsprogs`; Java >= 11; about 12 GiB free disk space. For the K706 also `brotli`, `openssl`, and `adb` for the unit.
 
 ```
 mkdir ~/stockmod && cd ~/stockmod
-cp .../ahu-stockmod-v1.2-dev.pyz .        # from the Releases page; check its SHA-256
+cp .../ahu-stockmod-v1.2-dev.pyz .        # from the Releases page (link below); check its SHA-256
 cp .../update.zip .                       # your manufacturer's stock package
 python3 ahu-stockmod-v1.2-dev.pyz         # starts the guided interface
 ```
