@@ -1,6 +1,6 @@
-# Gerätetest-Anleitung für die 1.2-Patches (Stand 2026-11-29)
+# Gerätetest-Anleitung für die 1.2-Patches (Stand 2026-12-03)
 
-Gilt für XTRONS IQP94M245P, Firmware LF2 SC138 V2_13 (20260717); die Statusleisten-Extras gibt es zusätzlich für XTRONS V1, Dasaita (V1/V2.1) und M.I.C. Android 13, dort nur nach Gerätetest der jeweiligen Marke (offline gebaut und signaturgeprüft, nie geflasht). **Alle Patches sind ungetestet; sie sind standardmäßig aus.** Geflasht wird nur nach Ihrer ausdrücklichen Entscheidung, per USB-Stick im Recovery. Die Prüfbefehle unten sind reine Lesebefehle.
+Gilt für XTRONS IQP94M245P, Firmware LF2 SC138 V2_13 (20260717); die Statusleisten-Extras gibt es zusätzlich für XTRONS V1, Dasaita (V1/V2.1) und M.I.C. Android 13, dort nach Gerätetest der jeweiligen Marke (offline gebaut und signaturgeprüft). **Am XTRONS-Gerät getestet (als Magisk-Modul):** SystemUI-Größe, Navigationsleiste, Recents-Abstände, Statusleisten-Extras (`day_time_netspeed`); die Patches sind standardmäßig aus. Geflasht wird nur nach Ihrer ausdrücklichen Entscheidung, per USB-Stick im Recovery. Die Prüfbefehle unten sind reine Lesebefehle.
 
 ## Vorbereitung
 1. Original-`update.zip` (Hersteller) bereithalten, die laufende `update.zip` als Rückweg sichern. Recovery-Zugang bei Bootloop: RST-Pinhole (`HCT-Analysis/HCT_RECOVERY_ENTRY.md`).
