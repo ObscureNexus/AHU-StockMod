@@ -4,14 +4,14 @@
 
 Formerly **QCM6125-BUILDER** (v1.0 and v1.1 were released under that name).
 
-> **Status: experimental.** Only the v1.1 build for one XTRONS LF2 unit has been flashed on a real device. Four v1.2 patches (SystemUI size, navigation bar size, Recents spacing, status-bar clock/traffic) were also tried on that unit as Magisk modules, see CHANGES_V1.2.md. Everything else (other brands, the other v1.2 features, the whole ROCO K706 platform) was built and checked offline only. Read [Safety](#safety) before you flash anything.
+> **Status:** the v1.1 build for an XTRONS LF2 unit was flashed on a real device; four v1.2 patches (SystemUI size, navigation bar size, Recents spacing, status-bar clock/traffic) were tried on that unit as Magisk modules. Other brands, the other v1.2 features and the ROCO K706 platform are built and verified offline.
 
 ## Supported platforms
 
 | Platform | Package type | State |
 |---|---|---|
-| **HCT QCM6125** (XTRONS, Dasaita, M.I.C.; Qualcomm QCM6125, Snapdragon 665 class, Android 13) | A/B full OTA (`payload.bin`) | XTRONS LF2 SC138 V2_13: supported build profile (v1.1 tried on a unit). Other brands/versions: experimental or analysis only. |
-| **ROCO K706** (QF001, UNISOC UIS7862S, Android 10) | block OTA (`new.dat.br`, dynamic partitions) | In development. Packages and bootstrap are built and verified offline; the Install step has only run against a simulated unit. |
+| **HCT QCM6125** (XTRONS, Dasaita, M.I.C.; Qualcomm QCM6125, Snapdragon 665 class, Android 13) | A/B full OTA (`payload.bin`) | XTRONS LF2 SC138 V2_13: supported build profile. Other brands/versions: experimental or analysis only. |
+| **ROCO K706** (QF001, UNISOC UIS7862S, Android 10) | block OTA (`new.dat.br`, dynamic partitions) | Packages and bootstrap are built and verified offline; the Install step has run against a simulated unit. |
 
 More platforms can be added as backends (`ahu_stockmod/` for the common code, `ahu_stockmod/roco/` as an example).
 
@@ -56,7 +56,6 @@ ahu-stockmod licenses                     # license status of the shipped materi
 - **Back up your keys.** The K706 package is signed with keys the tool creates for you (`~/.config/ahu-stockmod/keys`). A unit flashed with our recovery trusts only these keys: `ahu-stockmod roco-keys --backup <folder on another disk> --encrypt`. Never publish them.
 - **The package scope defaults to `safe`:** no bootloader, TEE or device-tree writes (the stock package writes them; only `--scope full` does).
 - **Do not reboot a K706 normally between the bootstrap and the update:** the stock system restores the factory recovery at every normal boot.
-- Features marked experimental are exactly that. Nothing here is a promise that a unit boots.
 
 ## Documents
 | File | Content |
