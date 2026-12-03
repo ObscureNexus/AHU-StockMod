@@ -111,3 +111,15 @@ Three more switches in the Patches step, all off by default, experimental and un
 - Profiles saved by an earlier version get the new switches (off) from the defaults.
 - Not implemented, because they need code changes in the HCT SystemUI or knowledge of the MCU audio path: mute tile, volume per audio source, separate defaults for navigation and Bluetooth, volume change without a pop-up, auto-hiding navigation bar, navigation bar only on swipe, extra split-screen button, full screen per app, hiding the status bar in navigation or video.
 - Checked offline: both overlays build and carry the expected package and target; the patch list, the source check and the build.prop rewrite ran against a sample file. No image build was run.
+
+## Device test over Wi-Fi ADB (XTRONS, 2026-12-03)
+
+Unit: XTRONS QCM6125, firmware `S10A_123 eng.hct.20260717`, Android 13, V2. Panel 720x1280 native, runs rotated as 1280x720, 240 dpi physical with a user override of 204 dpi (so it is NOT a 1024x600 panel). Test overlays were installed as non-static packages (`pm install`, `cmd overlay enable`, nothing written to `/product`) and removed again; `/product/overlay` was backed up first.
+- **SystemUI size** (clock 22 sp, 3 big Quick Settings tiles): works, seen on screenshots.
+- **Navigation bar size** (`navbar_large`): works, home and back icons visibly bigger.
+- **Recents spacing** (`roomy`): works, `overview_page_spacing` 16 -> 32 dp, visible gap between the cards doubled (before/after screenshots).
+- **Split-screen gate:** on this unit `config_hct_supportsMultiWindow` is already `true` without the overlay, so the overlay changes nothing here. It stays for panels where the flag is off.
+- **Volume dialog overlay:** no effect (own HCT dialog); switch removed.
+- **Media volume:** the stock music stream already has 30 steps; `steps_30` removed.
+- Not testable by overlay (need a new image): status-bar extras (new SystemUI APK) and the volume steps (build.prop).
+- Tested non-statically only: the static form in `/product/overlay` (signature/partition handling at boot) is still unverified.
