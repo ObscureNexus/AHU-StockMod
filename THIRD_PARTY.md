@@ -4,11 +4,11 @@ Generated from `config/licenses.json` by `tools/make_third_party.py`; the same l
 
 Status: **ACTION NEEDED** = you owe something when you redistribute; **NOT CHECKED** = rights not checked; **NO LICENSE YET** = own work without a chosen license; *published license* = the upstream project's license, not checked in the shipped file; *verified in file* = license text read in the file.
 
-## NOT CHECKED - Patched manufacturer apps (Launcher3QuickStep variants, HCT Settings SET-signed.apk)
+## NOT CHECKED - Patched manufacturer code: status-bar patch files (modified HCT SystemUI dex)
 
 - License: AOSP parts Apache-2.0, manufacturer parts proprietary
-- Files: `mod/L3QS-signed-*.apk`, `mod/SET-signed.apk`
-- Note: Decision (maintainer, 2026-11-30): stay in the bundle. Derived from the apps in the manufacturer's firmware (AOSP parts Apache-2.0, manufacturer parts proprietary); the right to redistribute them was not checked and the risk is accepted by the maintainer. A safer design would patch the user's own stock APK on their machine.
+- Files: `mod/SystemUI-statusbar-*.zip`
+- Note: Decision (maintainer, 2026-11-30): stay in the bundle; the right to redistribute them was not checked and the risk is accepted by the maintainer. Since 2026-12-03 the Launcher3QuickStep and HCT Settings patches are NOT shipped any more: the tool applies them at build time to the stock APK of the user's own firmware (byte patch, offsets asserted, SHA-256 of the stock APK checked, same signing key as the stock app; output identical to the former prebuilt files). What is still shipped: the modified classes2.dex of the HCT SystemUI for the status-bar patch. A further step would generate it on the user's machine (apktool + smali).
 
 ## published license - AOSP public test keys (testkey.pem, testkey_rsa2048/4096, pk2048.bin)
 

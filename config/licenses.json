@@ -86,15 +86,14 @@
   },
   {
    "id": "vendor_apks",
-   "title": "Patched manufacturer apps (Launcher3QuickStep variants, HCT Settings SET-signed.apk)",
+   "title": "Patched manufacturer code: status-bar patch files (modified HCT SystemUI dex)",
    "files": [
-    "mod/L3QS-signed-*.apk",
-    "mod/SET-signed.apk"
+    "mod/SystemUI-statusbar-*.zip"
    ],
    "license": "AOSP parts Apache-2.0, manufacturer parts proprietary",
    "status": "unknown",
    "source": "",
-   "note": "Decision (maintainer, 2026-11-30): stay in the bundle. Derived from the apps in the manufacturer's firmware (AOSP parts Apache-2.0, manufacturer parts proprietary); the right to redistribute them was not checked and the risk is accepted by the maintainer. A safer design would patch the user's own stock APK on their machine."
+   "note": "Decision (maintainer, 2026-11-30): stay in the bundle; the right to redistribute them was not checked and the risk is accepted by the maintainer. Since 2026-12-03 the Launcher3QuickStep and HCT Settings patches are NOT shipped any more: the tool applies them at build time to the stock APK of the user's own firmware (byte patch, offsets asserted, SHA-256 of the stock APK checked, same signing key as the stock app; output identical to the former prebuilt files). What is still shipped: the modified classes2.dex of the HCT SystemUI for the status-bar patch. A further step would generate it on the user's machine (apktool + smali)."
   },
   {
    "id": "own",

@@ -33,6 +33,12 @@ class Config(unittest.TestCase):
             self.assertIn("enabled", v, k); self.assertIn("choice", v, k)
             self.assertIn(v["choice"], v["variants"], f"{k}: default variant is not in the variant list")
 
+    def test_generated_patches_have_arguments_and_keys(self):
+        pat = json.loads((ROOT / "config/patches.json").read_text(encoding="utf8"))
+        l3 = pat["launcher3qs"]
+        self.assertEqual(set(l3["variants"]), set(l3["variant_args"]))
+        self.assertIn(l3["generate"]["sign"], ("testkey", "platform")); self.assertIn(pat["settings_dev_tile"]["generate"]["sign"], ("testkey", "platform"))
+
     def test_new_v12_patches_off_by_default(self):
         pat = json.loads((ROOT / "config/patches.json").read_text(encoding="utf8"))
         for k in ("split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "statusbar_extras"):

@@ -184,6 +184,24 @@ def statusbar_apk(c, img, patch_zip):
     stock.unlink(); unsigned.unlink(); return str(out)
 
 
+def generated_apk(c, img, key, S):
+    """Patched APK made at build time from the stock APK in the image (byte patch of one dex file, offsets asserted), signed with the key the stock app is signed with.
+    Nothing modified of the manufacturer's code is shipped with the tool."""
+    import hashlib, sys
+    PAT = c.pat[key]; spec = PAT["stock_apk"]; root = stage_root(c)
+    stock = root / (key + "-stock.apk"); out = root / (key + "-patched.apk"); signed = root / (key + ".apk")
+    run("debugfs", "-R", f"dump {spec['path']} {stock}", img)
+    if not stock.is_file(): raise SystemExit(f"Cannot read the stock APK {spec['path']} from the image.")
+    got = hashlib.sha256(stock.read_bytes()).hexdigest()
+    if got != spec["sha256"]: raise SystemExit(f"{key}: the stock APK in the image ({got[:12]}...) is not the one the patch was made for ({spec['sha256'][:12]}...).")
+    args = PAT.get("variant_args", {}).get(PAT.get("choice"), [])
+    subprocess.run([sys.executable, "-I", str(S[key]), str(stock), str(out), *args], check=True, stdout=subprocess.DEVNULL)
+    kdir = R / "host-tools/keys/platform"; kname = PAT["generate"]["sign"]
+    subprocess.run(["java", f"-Djava.library.path={R/'host-tools/linux-x86/lib64'}", "-jar", str(c.p("signapk")), "-a", "4", "--min-sdk-version", "33",
+                    str(kdir / f"{kname}.x509.pem"), str(kdir / f"{kname}.pk8"), str(out), str(signed)], check=True, stderr=subprocess.DEVNULL)
+    stock.unlink(); out.unlink(); return str(signed)
+
+
 def build_fs(c, name, S):
     W = c.work; E = c.E; AVB = c.avb; PAT = c.pat
     W.mkdir(parents=True, exist_ok=True)
@@ -200,9 +218,9 @@ def build_fs(c, name, S):
     if xbin: cmds.append("sif /system/xbin mode 040755")        # apps must be able to enter /system/xbin to find Magisk's su
     if name == "system" and c.hybrid: edit_system_props(c, img, cmds, {})
     if name == "system_ext":
-        if "launcher3qs" in S: replace_apk(cmds, img, "/priv-app/Launcher3QuickStep", "Launcher3QuickStep.apk", stage(c, S["launcher3qs"], "L3QS.apk"))
+        if "launcher3qs" in S: replace_apk(cmds, img, "/priv-app/Launcher3QuickStep", "Launcher3QuickStep.apk", generated_apk(c, img, "launcher3qs", S))
         if "statusbar_extras" in S: replace_apk(cmds, img, "/priv-app/HCTSystemUIMsm13", "HCTSystemUIMsm13.apk", statusbar_apk(c, img, S["statusbar_extras"]))
-        if "settings_dev_tile" in S: replace_apk(cmds, img, "/priv-app/HCTSettingsMsm13", "HCTSettingsMsm13.apk", stage(c, S["settings_dev_tile"], "HCTSettings.apk"))
+        if "settings_dev_tile" in S: replace_apk(cmds, img, "/priv-app/HCTSettingsMsm13", "HCTSettingsMsm13.apk", generated_apk(c, img, "settings_dev_tile", S))
         if "hct_werkzeuge" in S:
             add_dir(cmds, "/priv-app/HctWerkzeuge"); add_file(cmds, stage(c, S["hct_werkzeuge"], "HctWerkzeuge.apk"), "/priv-app/HctWerkzeuge/HctWerkzeuge.apk")
         if "user_apps" in S:

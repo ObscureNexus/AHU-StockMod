@@ -4,16 +4,32 @@
   "enabled": true,
   "choice": "grid_nofocus_clearall",
   "variants": {
-   "grid": "mod/L3QS-signed-gridonly.apk",
-   "focus": "mod/L3QS-signed-focus.apk",
-   "grid_clearall": "mod/L3QS-signed-grid-clearall.apk",
-   "grid_nofocus_clearall": "mod/L3QS-signed-grid-nofocus-clearall.apk"
+   "grid": "mod/patch_l3qs.py",
+   "focus": "mod/patch_l3qs.py",
+   "grid_clearall": "mod/patch_l3qs.py",
+   "grid_nofocus_clearall": "mod/patch_l3qs.py"
   },
-  "_note": "Recents grid (isTablet patch); 'focus' additionally has --focus-off; 'grid_clearall' adds the always-visible HCT close-all bar; 'grid_nofocus_clearall' = grid, no big main tile, close-all bar (default; test on the device).",
+  "_note": "Recents grid (isTablet patch); 'focus' additionally has --focus-off; 'grid_clearall' adds the always-visible HCT close-all bar; 'grid_nofocus_clearall' = grid, no big main tile, close-all bar (default; test on the device). The patched APK is made at build time from the stock APK of your firmware (byte patch with offset checks), not shipped.",
   "stock_apk": {
    "partition": "system_ext",
    "path": "/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk",
    "sha256": "d0a20bdd9d4c94bb9f5a1ae59274896d89efb4b0d307d07b411ba9ae3a37b2ae"
+  },
+  "variant_args": {
+   "grid": [],
+   "focus": [
+    "--focus-off"
+   ],
+   "grid_clearall": [
+    "--clear-all"
+   ],
+   "grid_nofocus_clearall": [
+    "--focus-off",
+    "--clear-all"
+   ]
+  },
+  "generate": {
+   "sign": "testkey"
   }
  },
  "overview_scale_overlay": {
@@ -106,12 +122,15 @@
  },
  "settings_dev_tile": {
   "enabled": true,
-  "apk": "mod/SET-signed.apk",
-  "_note": "HCTSettingsMsm13 with the dev tile",
+  "apk": "mod/patch_settings.py",
+  "_note": "HCTSettingsMsm13 with the dev tile The patched APK is made at build time from the stock APK of your firmware (byte patch with offset checks), not shipped.",
   "stock_apk": {
    "partition": "system_ext",
    "path": "/priv-app/HCTSettingsMsm13/HCTSettingsMsm13.apk",
    "sha256": "da8a9904d40e2a9e124e059555fa9db76f7f100c0cdb5d463df3af31c9ca75ce"
+  },
+  "generate": {
+   "sign": "platform"
   }
  },
  "vulcan_launcher": {

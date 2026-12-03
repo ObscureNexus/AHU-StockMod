@@ -30,6 +30,9 @@ Formerly QCM6125-BUILDER; the tool now handles more than one device family.
 - Status-bar patch: the patched `classes2.dex` had dex version 035 (stock 039), which crash-looped SystemUI on a unit. Now 039; all patch ZIPs corrected; the tool refuses a dex older than 039.
 - K706: package scope, wipe flags, serial-number fallback and key-vault handling.
 
+### Changed
+- The Launcher3QuickStep (Recents grid) and HCT Settings (dev tile) patches are no longer shipped as prebuilt APKs: the tool applies them at build time to the stock APK of your own firmware (checked by SHA-256, same signing key as the stock app).
+
 ### Removed after testing
 - Volume dialog size overlay and media volume steps: no effect on the HCT firmware.
 

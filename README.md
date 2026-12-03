@@ -42,7 +42,7 @@ cp .../ahu-stockmod-v1.2-dev.pyz .        # from the Releases page; check its SH
 cp .../update.zip .                       # your manufacturer's stock package
 python3 ahu-stockmod-v1.2-dev.pyz         # starts the guided interface
 ```
-The single-file bundle carries its helper files and unpacks them once (about 370 MB) to `~/.cache/ahu-stockmod/` (`AHU_STOCKMOD_CACHE` overrides it). The **package next to the tool decides the platform**: an A/B package gives the four QCM6125 steps, a K706 block OTA gives six steps.
+The single-file bundle carries its helper files and unpacks them once (about 215 MB) to `~/.cache/ahu-stockmod/` (`AHU_STOCKMOD_CACHE` overrides it). The **package next to the tool decides the platform**: an A/B package gives the four QCM6125 steps, a K706 block OTA gives six steps.
 
 | QCM6125 steps | ROCO K706 steps |
 |---|---|
@@ -88,6 +88,6 @@ python3 ahu-stockmod-v1.2-dev.pyz licenses                     # license status 
 The bundle is built with `python3 -I tools/make_bundle.py` and needs the helper files listed in [`HELPER_FILES.md`](HELPER_FILES.md) (AOSP tools, test keys; they are not in this repository). The K706 commands need only the AOSP tools in `host-tools/`. `tools/export_repo.py` creates the clean repository folder from a working tree.
 
 ## License
-GNU General Public License v3 or later, see [`LICENSE`](LICENSE). Bundled and third-party material (AOSP tools under Apache-2.0/MIT, the Universal Android Debloater list under GPL-3.0, Magisk under GPL-3.0, the Vulcan launcher under MIT, patched manufacturer apps whose redistribution rights are not checked) is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) and shown by the `licenses` command.
+GNU General Public License v3 or later, see [`LICENSE`](LICENSE). Bundled and third-party material (AOSP tools under Apache-2.0/MIT, the Universal Android Debloater list under GPL-3.0, Magisk under GPL-3.0, the Vulcan launcher under MIT, the status-bar patch files, derived from the HCT SystemUI, whose redistribution rights are not checked) is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) and shown by the `licenses` command.
 
 *Android is a trademark of Google LLC. This project is not affiliated with Google or with any head-unit manufacturer.*
