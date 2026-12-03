@@ -3,7 +3,7 @@
 """Converts selected HCT documents (Markdown) into HTML assets for the tools app. Usage: python3 -I build_manual.py"""
 import html, re, pathlib, shutil
 R = pathlib.Path(__file__).resolve().parent.parent
-DOCS = R / "werkzeug/manual-en"   # English manual sources (translated from HCT-Analysis/*.md)
+DOCS = R / "werkzeug/manual-en"   # English manual sources (translated from docs/hct-analysis/*.md)
 OUT = R / "werkzeug/assets/manual"
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir(parents=True)

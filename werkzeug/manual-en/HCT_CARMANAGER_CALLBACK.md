@@ -41,10 +41,10 @@ MCU events are still open.
 
 ```sh
 python3 tools/inspect_dex_code.py \
-  ../HCT-Analysis/stock-framework/framework.jar \
+  docs/hct-analysis/stock-framework/framework.jar \
   'android.microntek.CarManager$1' --method onStatusChanged
 
 python3 tools/inspect_dex_code.py \
-  ../HCT-Analysis/stock-framework/framework.jar \
+  docs/hct-analysis/stock-framework/framework.jar \
   android.microntek.CarManager --method attach
 ```

@@ -82,10 +82,10 @@ alle Ereignisse dieser Apps still verwerfen.
 
 ```sh
 python3 tools/find_dex_callers.py \
-  ../HCT-Analysis/HCTWheelStudy.apk \
+  docs/hct-analysis/HCTWheelStudy.apk \
   android.microntek.CarManager attach --context 10
 
 python3 tools/inspect_dex_code.py \
-  ../HCT-Analysis/HCTWheelStudy.apk \
+  docs/hct-analysis/HCTWheelStudy.apk \
   'com.hct.wheelstudy.MainActivity$3' --method handleMessage
 ```

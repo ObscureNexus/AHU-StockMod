@@ -74,7 +74,7 @@ does not contain a device-capture or restore operation. See
 
 ## Safety boundary
 
-Do not flash, erase, wipe, switch slots, unlock, disable AVB, reboot into unfamiliar modes, write MCU/CAN serial data or disable OEM services. A reported unlocked state is not a proven recovery path. See [recovery-gates.md](docs/recovery-gates.md) and [SECURITY.md](SECURITY.md).
+Do not flash, erase, wipe, switch slots, unlock, disable AVB, reboot into unfamiliar modes, write MCU/CAN serial data or disable OEM services. A reported unlocked state is not a proven recovery path. See recovery gates (not part of this repository) and [SECURITY.md](../SECURITY.md).
 
 ## License
 Our own tools in `tools/` (Python and shell scripts, marked with an SPDX header) are GNU GPL v3 or later (see `LICENSE`). Everything else in this tree keeps its original license: `aosp-patches/` and `reference/` hold third-party (AOSP and other) material and are NOT covered by this notice; `private/`, device dumps and generated files are not published material.

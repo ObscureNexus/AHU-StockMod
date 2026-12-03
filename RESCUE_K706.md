@@ -2,6 +2,8 @@
 
 Status: the facts below come from the manual of another K706 ROM tool and from the stock firmware; **we have not tried any of these routes ourselves**. Treat them as a checklist to verify, not as a guarantee.
 
+**Hardware notes:** the exact pinout depends on the unit and the harness (on some units the labels Key 2 and Key GND are swapped); a wrong connection can short a line. None of the routes is a guaranteed recovery. If power is lost during the flash, the software rollback may not happen. The user data is expected to survive an update, but that is not guaranteed.
+
 ## Before you write anything to the unit
 1. **Partition backup** of this unit (Install step `[b]`, or `roco-backup <ip> <folder>`): the display driver (qfdata/qfdata2), the NV partitions with serial number and radio calibration, boot logo, dtbo, and `/great` with the vehicle and CAN settings. A PAC unbrick overwrites these with generic content.
 2. **Key backup** (`roco-keys --backup <folder on another disk>`, optionally `--encrypt`). A unit flashed with our recovery only accepts packages signed with these keys.

@@ -146,7 +146,7 @@ Auch die vorkompilierten `oat`-Dateien der entfernten und ersetzten Apps sind we
 | SmartTube 32.80 | `org.smarttube.stable` | `SmartTube-32.80-arm64-v8a.apk` | 25.5 MiB | YouTube-Client ohne Werbung (inoffiziell, Stable 32.80). |
 
 ### 3.3 Handbuch
-21 Seiten (Kategorien „Bedienung“ und „Technik“) aus den Dokumenten in `HCT-Analysis/` (Faktorcodes, Keycode-Tabelle, Recovery, Update-Pfade, Audio-, Strom-, Kamera-, CAN-Pfade, Schnittstellen u. a.). Hinweis: Vieles ist aus dem Code abgeleitet und nicht am Gerät getestet.
+21 Seiten (Kategorien „Bedienung“ und „Technik“) aus den Dokumenten in `docs/hct-analysis/` (Faktorcodes, Keycode-Tabelle, Recovery, Update-Pfade, Audio-, Strom-, Kamera-, CAN-Pfade, Schnittstellen u. a.). Hinweis: Vieles ist aus dem Code abgeleitet und nicht am Gerät getestet.
 
 ## 4. Geändert (Patches)
 | Komponente | Änderung |

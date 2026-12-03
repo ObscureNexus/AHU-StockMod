@@ -1,0 +1,39 @@
+# Changelog
+
+## v1.2 (development version)
+Formerly QCM6125-BUILDER; the tool now handles more than one device family.
+
+### Added: patches for QCM6125 / HCT firmware (all off by default)
+- **SystemUI size** (`systemui_overlay`): status-bar clock 22 sp, Quick Settings 3 columns, 96 dp tiles, 18 sp text. Variants `clock`, `qs_large`, `qs_large_clock`.
+- **Navigation bar size** (`navbar_overlay`): keys 120 dp (stock 80 dp), icons 44 dp (stock 32 dp).
+- **Recents spacing** (`recents_spacing_overlay`): `roomy` (more air, bigger touch targets) or `tight` (more room for the cards).
+- **Status-bar extras** (`statusbar_extras`): clock with weekday or date and a network-traffic readout (down/up per second). Variants `day_time`, `date_time`, `netspeed`, `day_time_netspeed`, `date_time_netspeed`. Applied only if the stock SystemUI APK matches (XTRONS V1/V2, Dasaita, M.I.C. Android 13).
+- **Split-screen gate** (`split_screen_overlay`): sets `config_hct_supportsMultiWindow` so the Recents long-press split and the split button work on panels where stock has them off.
+- Overlays carry values for every resource qualifier the stock APK uses and are signed with the key of their target.
+
+### Added: ROCO K706 platform (UNISOC UIS7862S, Android 10, block OTA)
+- One interface: the `update.zip` decides the platform and the steps.
+- Unpack/pack of `new.dat.br` + `transfer.list`, own signature, offline verification after every build (structure, transfer lists, signature, verified-boot chain).
+- Debloat with Universal Android Debloater hints and protection rules.
+- Bootstrap (own recovery + vbmeta) built from the unit's stock pair, readable over ADB (read-only).
+- Install step: backup, push to `/data/QF/update.zip`, bootstrap flash, `reboot recovery`. Package scope `safe` (default), `minimal`, `full`.
+- Per-user key vault (`~/.config/ahu-stockmod/keys`) with backup and optional AES-256.
+- Patches and Magisk are off for this platform.
+
+### Added: interface and project
+- Key bar drops whole entries on narrow terminals; confirmations have their own key bar; no redrawing while idle.
+- Brand and device version preset from an already extracted stock.
+- Start page: clean config and cache; license status in the app (`licenses`, `[l]`).
+- Renamed to AHU-StockMod; GPL-3.0-or-later; `THIRD_PARTY.md`; clean git repository and export tool.
+
+### Fixed
+- Status-bar patch: the patched `classes2.dex` had dex version 035 (stock 039), which crash-looped SystemUI on a unit. Now 039; all patch ZIPs corrected; the tool refuses a dex older than 039.
+- K706: package scope, wipe flags, serial-number fallback and key-vault handling.
+
+### Removed after testing
+- Volume dialog size overlay and media volume steps: no effect on the HCT firmware.
+
+### Known issue
+- In about one of four boots SystemUI crashes once at startup (`translationZ = NaN`, stock notification code, also without these patches). It restarts by itself.
+
+Test status per platform and feature: [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md). Development journal: [`CHANGES_V1.2.md`](CHANGES_V1.2.md).

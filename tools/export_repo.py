@@ -13,7 +13,7 @@ W = B.parent                                          # QCM6125/ (mod, werkzeug,
 
 # (source dir, glob patterns relative to it, destination prefix in the repo). The repo root corresponds to B; W-level material lands next to it.
 ALLOW = [
-    (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
+    (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGELOG.md", "SECURITY.md", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
          "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt", "docs/*.md"], ""),
     (W / "werkzeug", ["src/**/*.java", "res/**/*.xml", "AndroidManifest.xml", "*.py", "LICENSE", "LICENSE.md", "manual-en/*.md"], "werkzeug/"),
     (W / "mod", ["make_split_overlay.py", "make_systemui_overlay.py", "make_recents_overlay.py", "make_navvol_overlay.py", "patch_statusbar.py", "patch_l3qs.py", "patch_settings.py", "netspeed/*.java"], "mod/"),
@@ -23,7 +23,8 @@ ALLOW = [
 EXCLUDE = ["docs/hct-analysis/HANDOFF_*"]
 # personal paths in documents are rewritten on export (then the scan must find none)
 USER = getpass.getuser(); HOME = str(Path.home())
-SANITIZE = [(re.compile(re.escape(str(W))), "<project>"), (re.compile(re.escape(HOME) + r"/AHU-out"), "<work>/AHU-out"), (re.compile(r"/run/media/" + re.escape(USER) + r"/[0-9a-f-]{36}"), "/mnt/backup"), (re.compile(re.escape(HOME)), "~")]
+SANITIZE = [(re.compile(r"\[recovery-gates\.md\]\(docs/recovery-gates\.md\)"), "recovery gates (not part of this repository)"), (re.compile(r"\[SECURITY\.md\]\(SECURITY\.md\)"), "[SECURITY.md](../SECURITY.md)"),
+            (re.compile(r"(?<![\w/.-])(?:\.\./)*docs/hct-analysis/"), "docs/hct-analysis/"), (re.compile(re.escape(str(W))), "<project>"), (re.compile(re.escape(HOME) + r"/AHU-out"), "<work>/AHU-out"), (re.compile(r"/run/media/" + re.escape(USER) + r"/[0-9a-f-]{36}"), "/mnt/backup"), (re.compile(re.escape(HOME)), "~")]
 GITIGNORE = """# helper files and third-party material are NOT part of the repository (see HELPER_FILES.md)
 /host-tools/
 /user-apps/

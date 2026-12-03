@@ -4,7 +4,17 @@
 
 Formerly **QCM6125-BUILDER** (v1.0 and v1.1 were released under that name).
 
-> **Status:** the v1.1 build for an XTRONS LF2 unit was flashed on a real device; four v1.2 patches (SystemUI size, navigation bar size, Recents spacing, status-bar clock/traffic) were tried on that unit as Magisk modules. Other brands, the other v1.2 features and the ROCO K706 platform are built and verified offline.
+## Test status
+| Area | State |
+|---|---|
+| QCM6125/HCT, v1.1 build (XTRONS LF2) | OTA flashed on a unit |
+| v1.2 patches: SystemUI size, navigation bar size, Recents spacing, status-bar extras | tried on that unit as Magisk modules |
+| Complete v1.2 OTA image | not flashed yet |
+| Other QCM6125 brands and firmware | offline analysis and builds |
+| ROCO K706 builder and bootstrap | verified offline |
+| ROCO K706 install | run against a simulated unit only |
+
+Details: [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md).
 
 ## Supported platforms
 
@@ -18,7 +28,7 @@ More platforms can be added as backends (`ahu_stockmod/` for the common code, `a
 ## What it does
 - **Reads** a stock `update.zip` and judges it for your unit (brand, firmware generation, layout).
 - **Debloats** with protection rules (critical apps need an explicit confirmation) and risk hints; for the K706 with the Universal Android Debloater list.
-- **Patches** (QCM6125, all off by default): launcher grid, split-screen gate, SystemUI size, Recents spacing, status-bar date and network speed. Patches are applied only if the stock APK is byte-identical to the one they were made for.
+- **Patches** (QCM6125): the v1.1 set is on by default (Recents grid, overview scaling, settings dev tile, Vulcan launcher, HCT tools, root visible to apps, Magisk boot); the v1.2 additions are off by default (split-screen gate, SystemUI size, navigation bar size, Recents spacing, status-bar date and network speed). Patches made from a stock APK are applied only if the stock APK is byte-identical.
 - **Builds** a signed package and **verifies** it offline (structure, signature, hashes, verified-boot chain).
 - **ROCO K706 only:** builds our own *bootstrap* (recovery + vbmeta that trust your signing key), reads the unit over ADB (read-only), backs up the unit's own partitions, pushes the package and starts the install. This is the only place where the tool writes to a unit; every action is confirmed separately.
 - Never touches the MCU. Never changes the stock firmware file.
@@ -40,29 +50,35 @@ The single-file bundle carries its helper files and unpacks them once (about 370
 
 `[c]` on the start page cleans cache and temporary files, `[l]` shows the license status of everything shipped.
 
+The examples below call the bundle as `python3 ahu-stockmod-v1.2-dev.pyz`. From a source checkout the wrapper `./ahu-stockmod` does the same.
+
 ## Command line
 ```
-ahu-stockmod                              # guided interface
-ahu-stockmod analyze UPDATE.zip           # what is this package, is it for my unit? (A/B)
-ahu-stockmod extract|check|plan|build ... # QCM6125 pipeline, see docs/QCM6125.md
-ahu-stockmod roco-analyze|roco-verify|roco-debloat|roco-build|roco-bootstrap|roco-keys ...   # ROCO K706, offline
-ahu-stockmod roco-pull|roco-backup|roco-push                                                  # ROCO K706, talks to a unit
-ahu-stockmod licenses                     # license status of the shipped material
+python3 ahu-stockmod-v1.2-dev.pyz                              # guided interface
+python3 ahu-stockmod-v1.2-dev.pyz analyze UPDATE.zip           # what is this package, is it for my unit? (A/B)
+python3 ahu-stockmod-v1.2-dev.pyz extract|check|plan|build ... # QCM6125 pipeline, see docs/QCM6125.md
+python3 ahu-stockmod-v1.2-dev.pyz roco-analyze|roco-verify|roco-debloat|roco-build|roco-bootstrap|roco-keys ...   # ROCO K706, offline
+python3 ahu-stockmod-v1.2-dev.pyz roco-pull|roco-backup|roco-push                                                  # ROCO K706, talks to a unit
+python3 ahu-stockmod-v1.2-dev.pyz licenses                     # license status of the shipped material
 ```
-`ahu-stockmod --help` and `ahu-stockmod <command> --help` list the options.
+`--help` and `<command> --help` list the options.
 
 ## Safety
 - **Keep the original `update.zip` and a rescue route.** For the K706 read [`RESCUE_K706.md`](RESCUE_K706.md) first; for QCM6125 units keep the stock package for the USB-stick recovery (see [`docs/hct-analysis/HCT_RECOVERY_ENTRY.md`](docs/hct-analysis/HCT_RECOVERY_ENTRY.md)).
-- **Back up your keys.** The K706 package is signed with keys the tool creates for you (`~/.config/ahu-stockmod/keys`). A unit flashed with our recovery trusts only these keys: `ahu-stockmod roco-keys --backup <folder on another disk> --encrypt`. Never publish them.
-- **The package scope defaults to `safe`:** no bootloader, TEE or device-tree writes (the stock package writes them; only `--scope full` does).
+- **Back up your keys.** The K706 package is signed with keys the tool creates for you (`~/.config/ahu-stockmod/keys`). A unit flashed with our recovery trusts only these keys: `python3 ahu-stockmod-v1.2-dev.pyz roco-keys --backup <folder on another disk> --encrypt`. Never publish them.
+- **The K706 package scope defaults to `safe`:** no bootloader, TEE or device-tree writes (only `--scope full` writes them). `safe` still replaces the system images, `boot` and `vbmeta`, so a failed install can leave the unit unbootable until it is rescued ([`docs/K706.md`](docs/K706.md)).
 - **Do not reboot a K706 normally between the bootstrap and the update:** the stock system restores the factory recovery at every normal boot.
 
 ## Documents
 | File | Content |
 |---|---|
-| [`CHANGES_V1.2.md`](CHANGES_V1.2.md) | what is new in 1.2: patches, the K706 platform, install step, license and rename notes |
+| [`CHANGELOG.md`](CHANGELOG.md) | what is new in 1.2 |
+| [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md) | verified test state per platform and feature |
 | [`docs/QCM6125.md`](docs/QCM6125.md) | the QCM6125 platform in detail (TUI steps, protection rules, firmware profiles) |
+| [`docs/K706.md`](docs/K706.md) | the ROCO K706 platform in detail |
 | [`RESCUE_K706.md`](RESCUE_K706.md) | way back if a K706 flash goes wrong |
+| [`CHANGES_V1.2.md`](CHANGES_V1.2.md) | chronological development journal of 1.2 (German and English) |
+| [`SECURITY.md`](SECURITY.md) | reporting problems |
 | [`TEST_K706_GERAET.md`](TEST_K706_GERAET.md), [`TEST_V1.2_GERAET.md`](TEST_V1.2_GERAET.md) | device test guides (German) |
 | [`docs/hct-analysis/`](docs/hct-analysis) | analysis notes of the HCT firmware (German) |
 | [`THIRD_PARTY.md`](THIRD_PARTY.md) | third-party material and its licenses |
@@ -72,6 +88,6 @@ ahu-stockmod licenses                     # license status of the shipped materi
 The bundle is built with `python3 -I tools/make_bundle.py` and needs the helper files listed in [`HELPER_FILES.md`](HELPER_FILES.md) (AOSP tools, test keys; they are not in this repository). The K706 commands need only the AOSP tools in `host-tools/`. `tools/export_repo.py` creates the clean repository folder from a working tree.
 
 ## License
-GNU General Public License v3 or later, see [`LICENSE`](LICENSE). Bundled and third-party material (AOSP tools under Apache-2.0/MIT, the Universal Android Debloater list under GPL-3.0, Magisk under GPL-3.0, the Vulcan launcher under MIT, patched manufacturer apps whose redistribution rights are not checked) is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) and shown by `ahu-stockmod licenses`.
+GNU General Public License v3 or later, see [`LICENSE`](LICENSE). Bundled and third-party material (AOSP tools under Apache-2.0/MIT, the Universal Android Debloater list under GPL-3.0, Magisk under GPL-3.0, the Vulcan launcher under MIT, patched manufacturer apps whose redistribution rights are not checked) is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) and shown by the `licenses` command.
 
 *Android is a trademark of Google LLC. This project is not affiliated with Google or with any head-unit manufacturer.*

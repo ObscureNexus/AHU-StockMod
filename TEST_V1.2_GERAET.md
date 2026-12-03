@@ -3,7 +3,7 @@
 Gilt für XTRONS IQP94M245P, Firmware LF2 SC138 V2_13 (20260717); die Statusleisten-Extras gibt es zusätzlich für XTRONS V1, Dasaita (V1/V2.1) und M.I.C. Android 13, dort nach Gerätetest der jeweiligen Marke (offline gebaut und signaturgeprüft). **Am XTRONS-Gerät getestet (als Magisk-Modul):** SystemUI-Größe, Navigationsleiste, Recents-Abstände, Statusleisten-Extras (`day_time_netspeed`); die Patches sind standardmäßig aus. Geflasht wird nur nach Ihrer ausdrücklichen Entscheidung, per USB-Stick im Recovery. Die Prüfbefehle unten sind reine Lesebefehle.
 
 ## Vorbereitung
-1. Original-`update.zip` (Hersteller) bereithalten, die laufende `update.zip` als Rückweg sichern. Recovery-Zugang bei Bootloop: RST-Pinhole (`HCT-Analysis/HCT_RECOVERY_ENTRY.md`).
+1. Original-`update.zip` (Hersteller) bereithalten, die laufende `update.zip` als Rückweg sichern. Recovery-Zugang bei Bootloop: RST-Pinhole (`docs/hct-analysis/HCT_RECOVERY_ENTRY.md`).
 2. WLAN-ADB: Factory-Code `126`, dann `adbon`, `adbwf`, Neustart; Port mit `adb mdns services` suchen, dann `adb connect <ip>:<port>`.
 3. Mit `ahu-stockmod-v1.2-dev.pyz` genau **eine Gruppe** pro Build einschalten (Reihenfolge unten), Profil speichern, bauen, flashen (ohne Wipe, gleiches /data-Layout).
 4. Vor dem ersten Test `adb shell getprop ro.build.display.id` notieren.
