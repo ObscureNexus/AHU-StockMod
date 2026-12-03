@@ -151,13 +151,13 @@ class RocoMixin:
         if y <= h - 6:
             self.section(y, "DETAILS"); y += 1
             self.draw_fields(0, y, w, h - 2, ([("Fingerprint", m.get("post-build", "?"), P["info"])] if ok_pkg else []) + [("Stock package", str(self.zip or "-"), P["dim"]), ("Output", "%s/" % self.rout, P["dim"]), ("Licenses", self.licenses_line(), P["dim"])], 16)
-        self.put(h - 1, 0, " " * w); self.put(h - 1, 0, "●", P["focus"]); self.put(h - 1, 2, "Nothing is ever written to the device · offline build only (reading the unit over ADB only reads)", P["base"])
+        self.put(h - 1, 0, " " * w); self.put(h - 1, 0, "●", P["focus"]); self.put(h - 1, 2, "Building and reading the unit over ADB write nothing to the unit · only the Install step writes, every action confirmed", P["base"])
         ready = ok_pkg and not self.tools
         if not ready and ok_pkg: self.flash("Install the missing tools first.", P["warn"])
         self.flash("Ready - press Enter." if ready and not self.msg else self.msg, P["ok"] if ready and not self.msg else self.msg_attr)
 
     def msg_lines(self):
-        return "Flow: Inputs -> Debloat -> Patches (off for the K706) -> Review & Build (offline update.zip, signed with our key) -> Bootstrap (read the stock pair from the unit over ADB, build our recovery + vbmeta). Flashing is not part of this version."
+        return "Flow: Inputs -> Debloat -> Patches (off for the K706) -> Review & Build (offline update.zip, signed with our key) -> Bootstrap (read the stock pair from the unit over ADB, build our recovery + vbmeta) -> Install (backup, push, flash the bootstrap, start the update; every write confirmed)."
 
     # ---- Debloat: same screen as the QCM6125 step (summary, STAGE and RISK filters, table, detail box); groups are the headers, UAD tiers are the risk ----
     RFILT = ["all", "R", "A", "E", "U", "-"]
@@ -341,7 +341,7 @@ class RocoMixin:
         for l in textwrap.wrap("Reading from the unit is read-only (dd of the recovery and vbmeta partitions into %s). The recovery keeps the manufacturer's certificate next to ours, so the manufacturer's own packages stay installable." % self.short(self.rout / "device", 50), w): self.put(y, 0, l, P["dim"]); y += 1
         y += 1
         for l in textwrap.wrap("DO NOT REBOOT between the bootstrap and the update: the stock system puts the factory recovery back at every normal boot (flash_recovery), which undoes the bootstrap, and under our vbmeta that recovery fails verification (the unit then hangs on the logo; only SPD helps). Start the update from the unit's own update screen right after the bootstrap. Network ADB and developer mode are also forgotten at every reboot.", w): self.put(y, 0, l, P["err"]); y += 1
-        self.put(y + 1, 0, "Building is offline. Writing the bootstrap to the unit is not part of this version.", P["warn"])
+        self.put(y + 1, 0, "Building is offline. The bootstrap is written to the unit only in step 6 (Install), after three confirmations.", P["warn"])
 
     # ---- Install: the only step that WRITES to the unit; every action is separately confirmed ----
     def r_install(self):
