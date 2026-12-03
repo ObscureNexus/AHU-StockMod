@@ -109,7 +109,7 @@ def main(argv=None):
     if a.cmd == "analyze":
         from . import firmware
         info = firmware.zip_info(a.zip); tier, head, lines = firmware.judge(info, getattr(a, "unit_a", None) or a.unit or "XTRONS", getattr(a, "unit_version_a", None) or a.unit_version)
-        print(f"{a.zip}\n  verdict for a {getattr(a, "unit_a", None) or a.unit or "XTRONS"} unit: [{firmware.TIERS[tier]}] {head}")
+        print(f"{a.zip}\n  verdict for a {getattr(a, 'unit_a', None) or a.unit or 'XTRONS'} unit: [{firmware.TIERS[tier]}] {head}")
         for l in lines: print("   -", l)
         if "error" not in info:
             print(f"  build {info['post_build']}\n  device version {info['device_version']}, timestamp {info['timestamp']}, pre-device {info['pre_device']}, {info['ota_type']}")

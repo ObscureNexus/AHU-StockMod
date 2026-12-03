@@ -18,6 +18,18 @@ class Syntax(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class Imports(unittest.TestCase):
+    def test_all_modules_import(self):
+        import importlib, pkgutil, sys
+        sys.path.insert(0, str(ROOT))
+        import ahu_stockmod
+        bad = []
+        for m in pkgutil.walk_packages(ahu_stockmod.__path__, "ahu_stockmod."):
+            try: importlib.import_module(m.name)
+            except Exception as e: bad.append(f"{m.name}: {type(e).__name__}: {e}")
+        self.assertEqual(bad, [])
+
+
 class Config(unittest.TestCase):
     def test_json_valid(self):
         bad = []

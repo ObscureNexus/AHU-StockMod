@@ -3,10 +3,13 @@ on: [push, pull_request]
 jobs:
   repo-checks:
     runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ matrix.python }}
       - name: Syntax, JSON, links, patch configuration
         run: python3 -I -m unittest discover -s tests -v
