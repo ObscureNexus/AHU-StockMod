@@ -38,7 +38,6 @@ def sources(c):
         s[k] = p
     for k in ("launcher3qs", "overview_scale_overlay", "split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "statusbar_extras"):
         if PAT.get(k, {}).get("enabled"): need(k, PAT[k]["variants"][PAT[k]["choice"]])
-    if PAT.get("audio_volume", {}).get("enabled"): s["audio_volume"] = dict(PAT["audio_volume"]["variants"][PAT["audio_volume"]["choice"]])
     for k in ("settings_dev_tile", "vulcan_launcher", "hct_werkzeuge"):
         if PAT[k]["enabled"]: need(k, PAT[k]["apk"])
     if PAT["user_apps"]["enabled"]:
@@ -172,6 +171,8 @@ def statusbar_apk(c, img, patch_zip):
     run("debugfs", "-R", f"dump /priv-app/HCTSystemUIMsm13/HCTSystemUIMsm13.apk {stock}", img)
     if not stock.is_file(): raise SystemExit("Cannot read the stock SystemUI APK from the image.")
     with zipfile.ZipFile(patch_zip) as zp: new = {n: zp.read(n) for n in zp.namelist()}
+    old = [n for n, d in new.items() if n.endswith(".dex") and d[4:7] < b"039"]
+    if old: raise SystemExit(f"The status-bar patch contains dex files older than version 039 ({', '.join(old)}): ART fails with IncompatibleClassChangeError and SystemUI crashes in a loop (seen on a real unit). Regenerate the patch with the current mod/patch_statusbar.py.")
     with zipfile.ZipFile(stock) as zi, zipfile.ZipFile(unsigned, "w") as zo:
         for it in zi.infolist():
             if it.filename.startswith("META-INF/") and re.search(r"\.(SF|RSA|DSA|EC)$|MANIFEST\.MF$", it.filename): continue
@@ -197,7 +198,7 @@ def build_fs(c, name, S):
         rmtree_cmds(img, p, cmds); removed.append(p)
     xbin = name == "system" and PAT.get("root_su_visible", {}).get("enabled")
     if xbin: cmds.append("sif /system/xbin mode 040755")        # apps must be able to enter /system/xbin to find Magisk's su
-    if name == "system" and (c.hybrid or "audio_volume" in S): edit_system_props(c, img, cmds, S.get("audio_volume", {}))
+    if name == "system" and c.hybrid: edit_system_props(c, img, cmds, {})
     if name == "system_ext":
         if "launcher3qs" in S: replace_apk(cmds, img, "/priv-app/Launcher3QuickStep", "Launcher3QuickStep.apk", stage(c, S["launcher3qs"], "L3QS.apk"))
         if "statusbar_extras" in S: replace_apk(cmds, img, "/priv-app/HCTSystemUIMsm13", "HCTSystemUIMsm13.apk", statusbar_apk(c, img, S["statusbar_extras"]))
