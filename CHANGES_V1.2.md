@@ -139,3 +139,12 @@ Test with a Magisk module (patched `HCTSystemUIMsm13.apk` magic-mounted into `/s
 - **Retest on the unit (same day):** with the corrected patch (variant `day_time_netspeed`, stock APK SHA-256 `c0698dfa...`, magic-mounted again as a Magisk module) the unit booted normally (boot reason `reboot,shell`, no rescue party), SystemUI keeps running (same PID after minutes, no crash entries since), and the status bar shows `Thu 16:13` plus the traffic readout `down 0.1K / up 0.1K`. Only this one variant on this one firmware was tried; the other variants and brands are fixed by the same header correction but not tried. The Magisk boot-loop protection had disabled the overlay module during the loops (`disable` file) - it stays disabled until switched on again.
 - Earlier builds of the tool, including any `ahu-stockmod-v1.2-dev.pyz` before 2026-12-03 16:14, contain the broken patch ZIPs: do not enable "Status-bar extras" with them (the option is off by default).
 - Lesson: a static check ("signature ok, dex contents as expected") does not prove that a SystemUI patch starts; the first device test did not.
+
+## Patches released for use (2026-12-03)
+
+After the device tests on the XTRONS unit (S10A_123, firmware 20260717) these v1.2 patches are released for use; they stay OFF by default, so a default build is still identical to v1.1:
+- **SystemUI size** (`systemui_overlay`, tried: `qs_large_clock`), **navigation bar size** (`navbar_overlay`), **Recents spacing** (`recents_spacing_overlay`, tried: `roomy`): worked as static overlays (Magisk module), all values confirmed with `cmd overlay lookup`.
+- **Status-bar extras** (`statusbar_extras`, tried: `day_time_netspeed` with the stock APK `c0698dfa...`): works after the dex-version fix. Not tried: the other variants and the APKs of other brands. Known remaining issue: SystemUI crashed with `translationZ = NaN` (stock notification code) in roughly one of four boots, with and without the patch or the overlays (overlays only 1 of 2 boots, patch only 0 of 1, no modules 0 of 1, all modules 0 of 1 plus earlier single events); SystemUI restarts by itself, no boot loop.
+- **Split-screen gate** (`split_screen_overlay`): released as before, but it changes nothing on that unit (flag already true); not tried on a panel where it is off.
+- **Removed:** volume dialog overlay and media volume steps (no effect, see above).
+- **Not changed:** still only the v1.1 build was flashed as an image; the v1.2 patches were tried as modules, not through the image build.

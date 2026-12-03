@@ -4,7 +4,7 @@
 
 Formerly **QCM6125-BUILDER** (v1.0 and v1.1 were released under that name).
 
-> **Status: experimental.** Only the v1.1 build for one XTRONS LF2 unit has been tried on a real device. Everything else (other brands, the v1.2 features, the whole ROCO K706 platform) was built and checked offline only. Read [Safety](#safety) before you flash anything.
+> **Status: experimental.** Only the v1.1 build for one XTRONS LF2 unit has been flashed on a real device. Four v1.2 patches (SystemUI size, navigation bar size, Recents spacing, status-bar clock/traffic) were also tried on that unit as Magisk modules, see CHANGES_V1.2.md. Everything else (other brands, the other v1.2 features, the whole ROCO K706 platform) was built and checked offline only. Read [Safety](#safety) before you flash anything.
 
 ## Supported platforms
 

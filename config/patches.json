@@ -32,7 +32,7 @@
    "gate": "mod/HctSplitScreen-gate.apk",
    "gate_nonresizable": "mod/HctSplitScreen-gate-nonresizable.apk"
   },
-  "_note": "Static framework overlay (target android): sets bool config_hct_supportsMultiWindow = true. In every HCT QCM6125 package this flag is true only for a 1024x600 display, and it gates the Recents long-press split and the split button. 'gate_nonresizable' also lets non-resizable apps into split-screen. Off by default: not tested on a device."
+  "_note": "Static framework overlay (target android): sets bool config_hct_supportsMultiWindow = true. In every HCT QCM6125 package this flag is true only for a 1024x600 display, and it gates the Recents long-press split and the split button. 'gate_nonresizable' also lets non-resizable apps into split-screen. Off by default. Tested on an XTRONS unit (S10A_123, 20260717): the flag was already true there, so the overlay changes nothing on that unit; not tried on a panel where it is off."
  },
  "systemui_overlay": {
   "enabled": false,
@@ -42,7 +42,7 @@
    "qs_large": "mod/HctSystemUI-qs_large.apk",
    "qs_large_clock": "mod/HctSystemUI-qs_large_clock.apk"
   },
-  "_note": "Static SystemUI overlay (target com.android.systemui): larger status-bar clock (22sp instead of 14sp) and/or bigger Quick Settings tiles (3 columns, 96dp high, 18sp text instead of 4 columns, 67dp, 14sp). Off by default: not tested on a device."
+  "_note": "Static SystemUI overlay (target com.android.systemui): larger status-bar clock (22sp instead of 14sp) and/or bigger Quick Settings tiles (3 columns, 96dp high, 18sp text instead of 4 columns, 67dp, 14sp). Off by default. Tested on an XTRONS unit (S10A_123, 20260717, as a static overlay): works; the variant 'clock' and 'qs_large' alone were not tried."
  },
  "recents_spacing_overlay": {
   "enabled": false,
@@ -51,7 +51,7 @@
    "roomy": "mod/HctRecents-roomy.apk",
    "tight": "mod/HctRecents-tight.apk"
   },
-  "_note": "Static overlay for Launcher3QuickStep (target com.android.launcher3q): spacing and sizes in Recents. 'roomy' = more air and bigger touch targets (row/side margin 24dp, task margin 16dp, page spacing 32dp, action bar and close-all icon 64dp); 'tight' = more room for the cards. Off by default: not tested on a device."
+  "_note": "Static overlay for Launcher3QuickStep (target com.android.launcher3q): spacing and sizes in Recents. 'roomy' = more air and bigger touch targets (row/side margin 24dp, task margin 16dp, page spacing 32dp, action bar and close-all icon 64dp); 'tight' = more room for the cards. Off by default. Tested on an XTRONS unit (S10A_123, 20260717, as a static overlay): works for 'roomy'; 'tight' was not tried."
  },
  "navbar_overlay": {
   "enabled": false,
@@ -59,7 +59,7 @@
   "variants": {
    "large": "mod/HctNavBar-large.apk"
   },
-  "_note": "Static SystemUI overlay (target com.android.systemui): wider navigation keys (120dp) and bigger icons (44dp) in the navigation bar. Resource names taken from the HCT SystemUI. Off by default: not tested on a device."
+  "_note": "Static SystemUI overlay (target com.android.systemui): wider navigation keys (120dp) and bigger icons (44dp) in the navigation bar. Resource names taken from the HCT SystemUI. Off by default. Tested on an XTRONS unit (S10A_123, 20260717, as a static overlay): works."
  },
  "statusbar_extras": {
   "enabled": false,
@@ -71,7 +71,7 @@
    "day_time_netspeed": "mod/SystemUI-statusbar-day_time_netspeed.zip",
    "date_time_netspeed": "mod/SystemUI-statusbar-date_time_netspeed.zip"
   },
-  "_note": "Status-bar additions in the HCT SystemUI (class Clock): the clock with the weekday ('day_time', e.g. Sat 14:05) or weekday and date ('date_time', e.g. Sat, Nov 29, 14:05), and/or a network-traffic readout (down/up per second, e.g. v123K ^4.0K) right of the clock ('netspeed'). The variant files hold the patched dex files (classes2.dex, and classes3.dex with the traffic view); at build time they are put into the stock SystemUI APK of the image (all other entries stay byte-identical) and the APK is signed with the platform key. Off by default: not tested on a device.",
+  "_note": "Status-bar additions in the HCT SystemUI (class Clock): the clock with the weekday ('day_time', e.g. Sat 14:05) or weekday and date ('date_time', e.g. Sat, Nov 29, 14:05), and/or a network-traffic readout (down/up per second, e.g. v123K ^4.0K) right of the clock ('netspeed'). The variant files hold the patched dex files (classes2.dex, and classes3.dex with the traffic view); at build time they are put into the stock SystemUI APK of the image (all other entries stay byte-identical) and the APK is signed with the platform key. Off by default. Tested on an XTRONS unit (S10A_123, 20260717) for 'day_time_netspeed' only: works. The other variants and other brands' APKs are not tried. A SystemUI crash with translationZ = NaN (stock notification code) was seen in about one of four boots, also without this patch; SystemUI restarts by itself.",
   "by_sha": {
    "25e074356ce5a1044aacf44290db48ec123b0cd6c48759bd80e0b0e9145a586f": {
     "_for": "XTRONS LF2 V1 20260430",
