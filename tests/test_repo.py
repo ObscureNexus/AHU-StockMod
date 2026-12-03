@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 the AHU-StockMod authors. This program is free software under the GNU GPL v3 or later; see LICENSE.
+"""Repository checks that need no firmware and no helper files: syntax, JSON, Markdown links, patch configuration.
+Run from the repository root:  python3 -m unittest discover -s tests -v"""
+import ast, json, pathlib, re, unittest, urllib.parse
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SKIP = {".git", "__pycache__", "dist"}
+def files(pattern):
+    return [p for p in ROOT.rglob(pattern) if not (set(p.relative_to(ROOT).parts) & SKIP)]
+
+
+class Syntax(unittest.TestCase):
+    def test_python_files_parse(self):
+        bad = []
+        for p in files("*.py") + [ROOT / "ahu-stockmod"]:
+            try: ast.parse(p.read_text(encoding="utf8"), str(p))
+            except SyntaxError as e: bad.append(f"{p.relative_to(ROOT)}: {e}")
+        self.assertEqual(bad, [])
+
+
+class Config(unittest.TestCase):
+    def test_json_valid(self):
+        bad = []
+        for p in files("*.json"):
+            try: json.loads(p.read_text(encoding="utf8"))
+            except ValueError as e: bad.append(f"{p.relative_to(ROOT)}: {e}")
+        self.assertEqual(bad, [])
+
+    def test_patches_structure(self):
+        pat = json.loads((ROOT / "config/patches.json").read_text(encoding="utf8"))
+        for k, v in pat.items():
+            if not isinstance(v, dict) or "variants" not in v: continue
+            self.assertIn("enabled", v, k); self.assertIn("choice", v, k)
+            self.assertIn(v["choice"], v["variants"], f"{k}: default variant is not in the variant list")
+
+    def test_new_v12_patches_off_by_default(self):
+        pat = json.loads((ROOT / "config/patches.json").read_text(encoding="utf8"))
+        for k in ("split_screen_overlay", "systemui_overlay", "recents_spacing_overlay", "navbar_overlay", "statusbar_extras"):
+            self.assertIs(pat[k]["enabled"], False, k)
+
+    def test_removed_switches_stay_removed(self):
+        pat = json.loads((ROOT / "config/patches.json").read_text(encoding="utf8"))
+        self.assertNotIn("volume_overlay", pat); self.assertNotIn("audio_volume", pat)
+
+
+class Docs(unittest.TestCase):
+    def test_markdown_links_resolve(self):
+        bad = []
+        for f in files("*.md"):
+            for m in re.finditer(r"\[[^\]]*\]\(([^)\s]+)\)", f.read_text(encoding="utf8", errors="replace")):
+                link = m.group(1)
+                if re.match(r"(https?:|mailto:|#)", link): continue
+                if not (f.parent / urllib.parse.unquote(link.split("#")[0])).resolve().exists(): bad.append(f"{f.relative_to(ROOT)} -> {link}")
+        self.assertEqual(bad, [])
+
+    def test_no_private_material(self):
+        bad = []
+        for p in files("*"):
+            if not p.is_file() or p.suffix in (".png", ".jpg", ".zip", ".apk", ".pyz") : continue
+            try: t = p.read_text(encoding="utf8")
+            except UnicodeDecodeError: continue
+            if any(n in t for n in ("BEGIN " + "PRIVATE KEY", "BEGIN RSA " + "PRIVATE KEY")): bad.append(str(p.relative_to(ROOT)))
+        self.assertEqual(bad, [])
+
+
+if __name__ == "__main__": unittest.main()

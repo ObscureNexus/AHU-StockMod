@@ -13,7 +13,7 @@ W = B.parent                                          # QCM6125/ (mod, werkzeug,
 
 # (source dir, glob patterns relative to it, destination prefix in the repo). The repo root corresponds to B; W-level material lands next to it.
 ALLOW = [
-    (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGELOG.md", "SECURITY.md", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
+    (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGELOG.md", "SECURITY.md", "CONTRIBUTING.md", "tests/*.py", ".github/workflows/*.yml", "CHANGES_V1.2.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
          "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt", "docs/*.md"], ""),
     (W / "werkzeug", ["src/**/*.java", "res/**/*.xml", "AndroidManifest.xml", "*.py", "LICENSE", "LICENSE.md", "manual-en/*.md"], "werkzeug/"),
     (W / "mod", ["make_split_overlay.py", "make_systemui_overlay.py", "make_recents_overlay.py", "make_navvol_overlay.py", "patch_statusbar.py", "patch_l3qs.py", "patch_settings.py", "netspeed/*.java"], "mod/"),
