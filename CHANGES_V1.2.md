@@ -123,3 +123,10 @@ Unit: XTRONS QCM6125, firmware `S10A_123 eng.hct.20260717`, Android 13, V2. Pane
 - **Media volume:** the stock music stream already has 30 steps; `steps_30` removed.
 - Not testable by overlay (need a new image): status-bar extras (new SystemUI APK) and the volume steps (build.prop).
 - Tested non-statically only: the static form in `/product/overlay` (signature/partition handling at boot) is still unverified.
+
+## Magisk test module for the static overlays (2026-12-03, built, not yet installed)
+
+`tools/make_magisk_test_module.py` builds `dist/magisk-test/ahu_stockmod_test_overlays.zip` (navigation bar size, SystemUI size, Recents spacing as static overlays under `system/product/overlay`). Purpose: try the static form on a unit (signature, idmap, scan at boot) without flashing an image. It is a test tool, not part of the build pipeline.
+- Install without the Magisk app's zip installer: unzip into `/data/adb/modules/ahu_stockmod_test_overlays/` (needs root), then reboot.
+- Rescue: `adb shell su -c 'rm -rf /data/adb/modules/ahu_stockmod_test_overlays'` and reboot, or switch the module off in the Magisk app; if the unit does not come up, Magisk's safe mode disables modules.
+- Not covered: the status-bar APK and the volume steps (separate modules, later), and the image build itself.
