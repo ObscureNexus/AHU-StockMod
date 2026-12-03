@@ -16,6 +16,25 @@ Formerly **QCM6125-BUILDER** (v1.0 and v1.1 were released under that name).
 
 Details: [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md).
 
+## Screenshots
+The guided interface (taken from v1.2; the layout follows the terminal size).
+
+**HCT QCM6125** (XTRONS LF2 SC138 V2_13): Inputs, Debloat, package lists, Patches, Review & Build.
+
+| | |
+|---|---|
+| ![QCM6125 Inputs](docs/screenshots/qcm_1_inputs.png) | ![QCM6125 Debloat](docs/screenshots/qcm_2_debloat.png) |
+| ![QCM6125 package lists](docs/screenshots/qcm_3_package_lists.png) | ![QCM6125 Patches](docs/screenshots/qcm_4_patches.png) |
+| ![QCM6125 Review and Build](docs/screenshots/qcm_5_review.png) | |
+
+**ROCO K706** (QF001 Jitu2 version 16.10.2026): Inputs, Debloat, Patches, Review & Build, Bootstrap, Install.
+
+| | |
+|---|---|
+| ![K706 Inputs](docs/screenshots/k706_1_inputs.png) | ![K706 Debloat](docs/screenshots/k706_2_debloat.png) |
+| ![K706 Patches](docs/screenshots/k706_3_patches.png) | ![K706 Review and Build](docs/screenshots/k706_4_review.png) |
+| ![K706 Bootstrap](docs/screenshots/k706_5_bootstrap.png) | ![K706 Install](docs/screenshots/k706_6_install.png) |
+
 ## Supported platforms
 
 | Platform | Package type | State |
