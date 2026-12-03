@@ -24,6 +24,8 @@ Known issue: in roughly one of four boots SystemUI crashes once at startup (`tra
 Found by the device test: the first status-bar patch carried dex version 035 and crash-looped SystemUI; fixed (version 039), see `CHANGES_V1.2.md`.
 
 ## ROCO K706
+Reference package: QF001 Jitu2 version 16.10.2026 (build 55446, OTA timestamp 2026-10-16).
+
 | Feature | Method | Result |
 |---|---|---|
 | Package unpack/pack, verifier, AVB layer, bootstrap build, build with 48 checks | offline | verified against the stock package (byte-identical round trips) |

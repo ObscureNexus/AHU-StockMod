@@ -21,7 +21,7 @@ Details: [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md).
 | Platform | Package type | State |
 |---|---|---|
 | **HCT QCM6125** (XTRONS, Dasaita, M.I.C.; Qualcomm QCM6125, Snapdragon 665 class, Android 13) | A/B full OTA (`payload.bin`) | XTRONS LF2 SC138 V2_13: supported build profile. Other brands/versions: experimental or analysis only. |
-| **ROCO K706** (QF001, UNISOC UIS7862S, Android 10) | block OTA (`new.dat.br`, dynamic partitions) | Packages and bootstrap are built and verified offline; the Install step has run against a simulated unit. |
+| **ROCO K706** (QF001, UNISOC UIS7862S, Android 10) | block OTA (`new.dat.br`, dynamic partitions) | Reference package: **QF001 Jitu2 version 16.10.2026** (build `ROCO/K706/K706:10/QP1A.190711.020/55446`). Packages and bootstrap are built and verified offline; the Install step has run against a simulated unit. |
 
 More platforms can be added as backends (`ahu_stockmod/` for the common code, `ahu_stockmod/roco/` as an example).
 

@@ -12,6 +12,8 @@ Formerly QCM6125-BUILDER; the tool now handles more than one device family.
 - Overlays carry values for every resource qualifier the stock APK uses and are signed with the key of their target.
 
 ### Added: ROCO K706 platform (UNISOC UIS7862S, Android 10, block OTA)
+Reference firmware: QF001 Jitu2 version 16.10.2026.
+
 - One interface: the `update.zip` decides the platform and the steps.
 - Unpack/pack of `new.dat.br` + `transfer.list`, own signature, offline verification after every build (structure, transfer lists, signature, verified-boot chain).
 - Debloat with Universal Android Debloater hints and protection rules.
