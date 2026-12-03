@@ -150,3 +150,6 @@ After the device tests on the XTRONS unit (S10A_123, firmware 20260717) these v1
 - **Split-screen gate** (`split_screen_overlay`): released as before, but it changes nothing on that unit (flag already true); not tried on a panel where it is off.
 - **Removed:** volume dialog overlay and media volume steps (no effect, see above).
 - **Not changed:** still only the v1.1 build was flashed as an image; the v1.2 patches were tried as modules, not through the image build.
+
+## K706 TUI: Enter did not advance on the Debloat page (2026-12-03)
+The footer of the K706 Debloat page says `[Enter] next`, but only `n` advanced. Enter now moves to the next step on Inputs, Debloat and Patches, as in the QCM6125 steps.

@@ -441,7 +441,7 @@ class RocoMixin:
         n = len(NAMES)
         if self.step == 0 and k in (10, 13, curses.KEY_ENTER, ord("n"), curses.KEY_RIGHT) and not (self.rk706 and not self.tools):
             self.flash("Next is locked: no valid ROCO K706 package, or system tools are missing.", self.P["err"]); return False
-        if self.step == 0 and k in (10, 13, curses.KEY_ENTER): k = ord("n")
+        if self.step in (0, 1, 2) and k in (10, 13, curses.KEY_ENTER): k = ord("n")        # Enter = next on Inputs, Debloat and Patches (as in the QCM6125 steps)
         if k in (ord("n"), curses.KEY_RIGHT) and self.step < n - 1: self.step += 1; self.rcur = 0; self.msg = ""; return False
         if k in (ord("p"), curses.KEY_LEFT, 27) and self.step > 0: self.step -= 1; self.rcur = 0; self.msg = ""; return False
         if self.step == 2: return False
