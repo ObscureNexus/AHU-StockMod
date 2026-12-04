@@ -111,6 +111,9 @@ The bundle is built with `python3 -I tools/make_bundle.py` and needs the helper 
 ## Credits
 Maintainer: [ObscureNexus](https://github.com/ObscureNexus). Written with the help of the AI coding assistants Claude (Anthropic) and Codex (OpenAI); see [`AUTHORS.md`](AUTHORS.md).
 
+## Contact
+Issues and pull requests on GitHub, or info@obscurenexus.com. Project site: [obscurenexus.com](https://www.obscurenexus.com).
+
 ## License
 GNU General Public License v3 or later, see [`LICENSE`](LICENSE). Bundled and third-party material (AOSP tools under Apache-2.0/MIT, the Universal Android Debloater list under GPL-3.0, Magisk under GPL-3.0, the Vulcan launcher under MIT, the status-bar patch files, derived from the HCT SystemUI, whose redistribution rights are not checked) is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) and shown by the `licenses` command.
 

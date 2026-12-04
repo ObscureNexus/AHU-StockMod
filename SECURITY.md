@@ -3,6 +3,8 @@
 ## Reporting a problem
 Please open an issue in this repository for bugs and for security-relevant findings (for example a way the tool could write to a unit without confirmation, or a key or firmware file ending up in a package or in the repository). Do not attach private signing keys, firmware images or device identifiers to an issue.
 
+Contact for anything that should not go into a public issue: info@obscurenexus.com
+
 ## What the tool does and does not do
 - It works offline on a copy of the manufacturer's package and never changes the stock file.
 - It never touches the MCU.
