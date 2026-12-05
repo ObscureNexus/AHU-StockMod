@@ -1,120 +1,171 @@
 # AHU-StockMod
 
-**Edit and repackage the stock firmware of Android head units.** AHU = Android head unit. AHU-StockMod takes the manufacturer's own firmware package, lets you remove apps, apply patches, re-sign it and build a flashable package, and for supported units helps to install it. It is *not* a custom ROM built from source: everything is derived from the stock package you already have.
+**Customize your Android head unit's stock firmware — without a full Android build environment.**
 
-Formerly **QCM6125-BUILDER** (v1.0 and v1.1 were released under that name).
+Remove unwanted apps, add your own APKs and choose optional interface tweaks through a guided terminal interface. AHU-StockMod builds a signed `update.zip` from your manufacturer's stock firmware and checks the result offline. It runs locally on Linux.
 
-## Test status
-| Area | State |
-|---|---|
-| QCM6125/HCT, v1.1 build (XTRONS LF2) | OTA flashed on a unit |
-| v1.2 patches: SystemUI size, navigation bar size, Recents spacing, status-bar extras | tried on that unit as Magisk modules |
-| Complete v1.2 OTA image | not flashed yet |
-| Other QCM6125 brands and firmware | offline analysis and builds |
-| ROCO K706 builder and bootstrap | verified offline |
-| ROCO K706 install | run against a simulated unit only |
+**Development release:** a v1.1 build has been flashed successfully on one XTRONS LF2 unit. Selected v1.2 patches have been tested as Magisk modules, but the complete v1.2 OTA has not been flashed. Other firmware profiles are experimental; K706 installation has only been simulated. See the [test status](docs/TEST_STATUS.md) for details.
 
-Details: [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md).
+[Download](https://github.com/ObscureNexus/AHU-StockMod/releases) · [Quick start](#quick-start) · [Compatibility](#compatibility) · [Documentation](#documentation)
 
-## Screenshots
-The guided interface (taken from v1.2; the layout follows the terminal size).
+## What you can do
 
-**HCT QCM6125** (XTRONS LF2 SC138 V2_13): Inputs, Debloat, package lists, Patches, Review & Build.
+- **Remove unwanted preinstalled apps.** Protection rules and risk notes help you identify important components; removing critical apps requires explicit confirmation.
+- **Add your own apps** to QCM6125 firmware so they are included in your update.
+- **Choose interface tweaks on QCM6125:** a Recents grid, larger navigation buttons, Quick Settings and clock adjustments, status-bar date and network speed, and more.
+- **Build and check your update.** The tool checks the partition size budget, signatures, partition hashes and Android Verified Boot (AVB) chain offline.
+- **Prepare K706 updates and installation.** An experimental workflow creates a modified recovery, backs up the unit and starts installation, with separate confirmations for device writes.
 
-| | |
+The original firmware file and MCU firmware are left unchanged. QCM6125 builds run entirely on your PC; you install the resulting package yourself. Only the K706 workflow includes actions that write to a unit.
+
+## A guided interface
+
+Select your firmware, choose apps and patches, then review the changes before building. The interface adapts to your terminal size.
+
+![QCM6125 Review and Build screen](docs/screenshots/qcm_5_review.png)
+
+<details>
+<summary>More QCM6125 screenshots</summary>
+
+Reference firmware: XTRONS LF2 SC138 V2_13.
+
+| Inputs | Remove apps |
 |---|---|
 | ![QCM6125 Inputs](docs/screenshots/qcm_1_inputs.png) | ![QCM6125 Debloat](docs/screenshots/qcm_2_debloat.png) |
+| Package lists | Patches |
 | ![QCM6125 package lists](docs/screenshots/qcm_3_package_lists.png) | ![QCM6125 Patches](docs/screenshots/qcm_4_patches.png) |
-| ![QCM6125 Review and Build](docs/screenshots/qcm_5_review.png) | |
 
-**ROCO K706** (QF001 Jitu2 version 16.10.2026): Inputs, Debloat, Patches, Review & Build, Bootstrap, Install.
+</details>
 
-| | |
+<details>
+<summary>ROCO K706 screenshots</summary>
+
+Reference firmware: QF001 Jitu2 version 16.10.2026. Device installation has only been simulated.
+
+| Inputs | Remove apps |
 |---|---|
 | ![K706 Inputs](docs/screenshots/k706_1_inputs.png) | ![K706 Debloat](docs/screenshots/k706_2_debloat.png) |
+| Patches | Review and Build |
 | ![K706 Patches](docs/screenshots/k706_3_patches.png) | ![K706 Review and Build](docs/screenshots/k706_4_review.png) |
+| Bootstrap | Install |
 | ![K706 Bootstrap](docs/screenshots/k706_5_bootstrap.png) | ![K706 Install](docs/screenshots/k706_6_install.png) |
 
-## Supported platforms
+</details>
 
-| Platform | Package type | State |
+## Compatibility
+
+| Platform | Firmware | Support level |
 |---|---|---|
-| **HCT QCM6125** (XTRONS, Dasaita, M.I.C.; Qualcomm QCM6125, Snapdragon 665 class, Android 13) | A/B full OTA (`payload.bin`) | XTRONS LF2 SC138 V2_13: supported build profile. Other brands/versions: experimental or analysis only. |
-| **ROCO K706** (QF001, UNISOC UIS7862S, Android 10) | block OTA (`new.dat.br`, dynamic partitions) | Reference package: **QF001 Jitu2 version 16.10.2026** (build `ROCO/K706/K706:10/QP1A.190711.020/55446`). Packages and bootstrap are built and verified offline; the Install step has run against a simulated unit. |
+| **HCT QCM6125** — selected XTRONS, Dasaita and M.I.C. units | Android 13 | XTRONS LF2 SC138 V2_13 (20260717): reference build tested on one unit. Other profiles are experimental or analysis only. |
+| **ROCO K706 / QF001** — UNISOC UIS7862S | Android 10 | Reference package: QF001 Jitu2 version 16.10.2026. Builds and modified recovery verified offline; installation untested on hardware. |
 
-More platforms can be added as backends (`ahu_stockmod/` for the common code, `ahu_stockmod/roco/` as an example).
+**The processor or brand alone does not establish compatibility.** Check the firmware profile, generation and layout for your unit before building. See the [QCM6125 guide](docs/QCM6125.md) or [K706 guide](docs/K706.md).
 
-## What it does
-- **Reads** a stock `update.zip` and judges it for your unit (brand, firmware generation, layout).
-- **Debloats** with protection rules (critical apps need an explicit confirmation) and risk hints; for the K706 with the Universal Android Debloater list.
-- **Patches** (QCM6125): the v1.1 set is on by default (Recents grid, overview scaling, settings dev tile, Vulcan launcher, HCT tools, root visible to apps, Magisk boot); the v1.2 additions are off by default (split-screen gate, SystemUI size, navigation bar size, Recents spacing, status-bar date and network speed). Patches made from a stock APK are applied only if the stock APK is byte-identical.
-- **Builds** a signed package and **verifies** it offline (structure, signature, hashes, verified-boot chain).
-- **ROCO K706 only:** builds our own *bootstrap* (recovery + vbmeta that trust your signing key), reads the unit over ADB (read-only), backs up the unit's own partitions, pushes the package and starts the install. This is the only place where the tool writes to a unit; every action is confirmed separately.
-- Never touches the MCU. Never changes the stock firmware file.
+AHU stands for Android head unit. The project was formerly named **QCM6125-BUILDER** (v1.0 and v1.1). It modifies existing stock firmware; it does not compile Android from source.
 
 ## Quick start
-Download: [Releases](https://github.com/ObscureNexus/AHU-StockMod/releases) (`ahu-stockmod-v1.2-dev.pyz` and its `.sha256`).
 
-Requirements: Linux x86_64 (glibc >= 2.17), Python >= 3.9 with `curses`, `lzma`, `bz2`; `e2fsprogs`; Java >= 11; about 12 GiB free disk space. For the K706 also `brotli`, `openssl`, and `adb` for the unit.
+You need a **Linux x86_64 PC**, **Python 3.9 or newer** and about **12 GiB of free disk space**, plus the original firmware package for your unit.
 
+1. Download `ahu-stockmod-v1.2-dev.pyz` and its `.sha256` file from [Releases](https://github.com/ObscureNexus/AHU-StockMod/releases).
+2. Put both files and your manufacturer's original `update.zip` in the same folder.
+3. Open a terminal in that folder, check the download and start the tool:
+
+```bash
+sha256sum -c ahu-stockmod-v1.2-dev.pyz.sha256
+python3 ahu-stockmod-v1.2-dev.pyz
 ```
-mkdir ~/stockmod && cd ~/stockmod
-cp .../ahu-stockmod-v1.2-dev.pyz .        # from the Releases page (link below); check its SHA-256
-cp .../update.zip .                       # your manufacturer's stock package
-python3 ahu-stockmod-v1.2-dev.pyz         # starts the guided interface
-```
-The single-file bundle carries its helper files and unpacks them once (about 215 MB) to `~/.cache/ahu-stockmod/` (`AHU_STOCKMOD_CACHE` overrides it). The **package next to the tool decides the platform**: an A/B package gives the four QCM6125 steps, a K706 block OTA gives six steps.
 
-| QCM6125 steps | ROCO K706 steps |
+Continue only if the checksum reports `OK`. The guided interface checks dependencies and shows missing tools with installation hints. It detects the platform from your `update.zip`, then guides you through selecting apps, choosing patches and reviewing your build.
+
+**Building creates a package on your PC.** Before installing it on a unit, read [Before flashing](#before-flashing) and the guide for your platform.
+
+<details>
+<summary>System requirements and bundled tools</summary>
+
+- Linux x86_64 with glibc 2.17 or newer. ARM and Alpine/musl are not supported.
+- Python 3.9 or newer with `curses`, `lzma` and `bz2` support.
+- `e2fsprogs` and Java 11 or newer.
+- For K706: `brotli`, `openssl`, and `adb` for device operations.
+- About 12 GiB of free disk space for firmware extraction and building.
+
+The bundle includes the Android helper tools; a full Android source checkout or build environment is not required. On first use, it extracts about 215 MB of helper files to `~/.cache/ahu-stockmod/`. Set `AHU_STOCKMOD_CACHE` to use another cache location.
+
+On the start page, `[c]` cleans cache and temporary files, and `[l]` shows the licenses of bundled components.
+
+</details>
+
+<details>
+<summary>Patch defaults</summary>
+
+For QCM6125, the existing v1.1 features are enabled by default: Recents grid, overview scaling, a developer-settings tile, Vulcan launcher, HCT tools, root visibility for apps and Magisk boot.
+
+The v1.2 additions are disabled by default, including the split-screen gate, SystemUI size, navigation bar size, Recents spacing and status-bar extras. Review the selected patches before building. APK patches are applied only when the original APK matches the version they were prepared for.
+
+K706 patches are disabled; adding your own apps to K706 firmware is not implemented.
+
+</details>
+
+## Before flashing
+
+**Keep your original firmware and a confirmed recovery method.** Offline verification checks package integrity; it does not guarantee that your bootloader accepts the package or that the unit boots successfully.
+
+For QCM6125, read the [platform guide](docs/QCM6125.md) and [USB-stick recovery notes](docs/hct-analysis/HCT_RECOVERY_ENTRY.md). The successful reference test covers one unlocked XTRONS LF2 unit.
+
+For K706, read the [platform guide](docs/K706.md) and [rescue instructions](RESCUE_K706.md) before any device writes:
+
+- **Back up the unit and your signing keys.** Keep the keys for future custom updates accepted by your modified recovery. The recovery also retains the manufacturer's certificate. Key backup instructions are in the [K706 guide](docs/K706.md).
+- **The default `safe` scope still writes system images, `boot` and `vbmeta`.** A failed installation can leave the unit unable to boot. Bootloader, TEE and device-tree writes are excluded from this scope.
+- **Do not reboot normally between installing the bootstrap and the update.** The stock system restores the factory recovery during a normal boot.
+
+## Documentation
+
+| I want to… | Read |
 |---|---|
-| Inputs, Debloat, Patches, Review & Build | Inputs, Debloat, Patches (off), Review & Build, Bootstrap, Install |
+| Check supported QCM6125 firmware, patches and build options | [QCM6125 guide](docs/QCM6125.md) |
+| Build or install a K706 update | [K706 guide](docs/K706.md) |
+| See what has actually been tested | [Test status](docs/TEST_STATUS.md) |
+| See what changed in v1.2 | [Changelog](CHANGELOG.md) |
+| Prepare for K706 recovery | [Rescue instructions](RESCUE_K706.md) |
+| Report a security issue | [Security policy](SECURITY.md) |
+| Check bundled components and redistribution limitations | [Third-party notices](THIRD_PARTY.md) |
 
-`[c]` on the start page cleans cache and temporary files, `[l]` shows the license status of everything shipped.
+<details>
+<summary>Command line and developer resources</summary>
 
-The examples below call the bundle as `python3 ahu-stockmod-v1.2-dev.pyz`. From a source checkout the wrapper `./ahu-stockmod` does the same.
+The same bundle also provides command-line tools. Start with:
 
-## Command line
+```bash
+python3 ahu-stockmod-v1.2-dev.pyz --help
+python3 ahu-stockmod-v1.2-dev.pyz analyze update.zip
+python3 ahu-stockmod-v1.2-dev.pyz build --help
+python3 ahu-stockmod-v1.2-dev.pyz roco-build --help
+python3 ahu-stockmod-v1.2-dev.pyz licenses
 ```
-python3 ahu-stockmod-v1.2-dev.pyz                              # guided interface
-python3 ahu-stockmod-v1.2-dev.pyz analyze UPDATE.zip           # what is this package, is it for my unit? (A/B)
-python3 ahu-stockmod-v1.2-dev.pyz extract|check|plan|build ... # QCM6125 pipeline, see docs/QCM6125.md
-python3 ahu-stockmod-v1.2-dev.pyz roco-analyze|roco-verify|roco-debloat|roco-build|roco-bootstrap|roco-keys ...   # ROCO K706, offline
-python3 ahu-stockmod-v1.2-dev.pyz roco-pull|roco-backup|roco-push                                                  # ROCO K706, talks to a unit
-python3 ahu-stockmod-v1.2-dev.pyz licenses                     # license status of the shipped material
-```
-`--help` and `<command> --help` list the options.
 
-## Safety
-- **Keep the original `update.zip` and a rescue route.** For the K706 read [`RESCUE_K706.md`](RESCUE_K706.md) first; for QCM6125 units keep the stock package for the USB-stick recovery (see [`docs/hct-analysis/HCT_RECOVERY_ENTRY.md`](docs/hct-analysis/HCT_RECOVERY_ENTRY.md)).
-- **Back up your keys.** The K706 package is signed with keys the tool creates for you (`~/.config/ahu-stockmod/keys`). A unit flashed with our recovery trusts only these keys: `python3 ahu-stockmod-v1.2-dev.pyz roco-keys --backup <folder on another disk> --encrypt`. Never publish them.
-- **The K706 package scope defaults to `safe`:** no bootloader, TEE or device-tree writes (only `--scope full` writes them). `safe` still replaces the system images, `boot` and `vbmeta`, so a failed install can leave the unit unbootable until it is rescued ([`docs/K706.md`](docs/K706.md)).
-- **Do not reboot a K706 normally between the bootstrap and the update:** the stock system restores the factory recovery at every normal boot.
+`analyze` is for QCM6125 A/B packages; use `roco-analyze` for K706. Each command accepts `--help`. Full workflows are covered in the platform guides.
 
-## Documents
-| File | Content |
-|---|---|
-| [`CHANGELOG.md`](CHANGELOG.md) | what is new in 1.2 |
-| [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md) | verified test state per platform and feature |
-| [`docs/QCM6125.md`](docs/QCM6125.md) | the QCM6125 platform in detail (TUI steps, protection rules, firmware profiles) |
-| [`docs/K706.md`](docs/K706.md) | the ROCO K706 platform in detail |
-| [`RESCUE_K706.md`](RESCUE_K706.md) | way back if a K706 flash goes wrong |
-| [`CHANGES_V1.2.md`](CHANGES_V1.2.md) | chronological development journal of 1.2 (German and English) |
-| [`SECURITY.md`](SECURITY.md) | reporting problems |
-| [`TEST_K706_GERAET.md`](TEST_K706_GERAET.md), [`TEST_V1.2_GERAET.md`](TEST_V1.2_GERAET.md) | device test guides (German) |
-| [`docs/hct-analysis/`](docs/hct-analysis) | analysis notes of the HCT firmware (German) |
-| [`THIRD_PARTY.md`](THIRD_PARTY.md) | third-party material and its licenses |
-| [`HELPER_FILES.md`](HELPER_FILES.md) | helper files the program needs when run from source |
+From a source checkout, use `./ahu-stockmod` instead of `python3 ahu-stockmod-v1.2-dev.pyz`. Source use requires the external assets listed in [HELPER_FILES.md](HELPER_FILES.md); they are not included in this repository. Build the bundle with `python3 -I tools/make_bundle.py`. The working-tree export script, `tools/export_repo.py`, creates a clean repository folder.
 
-## Building from source
-The bundle is built with `python3 -I tools/make_bundle.py` and needs the helper files listed in [`HELPER_FILES.md`](HELPER_FILES.md) (AOSP tools, test keys; they are not in this repository). The K706 commands need only the AOSP tools in `host-tools/`. `tools/export_repo.py` creates the clean repository folder from a working tree.
+Additional resources:
 
-## Credits
-Maintainer: [ObscureNexus](https://github.com/ObscureNexus). Written with the help of the AI coding assistants Claude (Anthropic) and Codex (OpenAI); see [`AUTHORS.md`](AUTHORS.md).
+- [Development journal](CHANGES_V1.2.md) — chronological notes in German and English.
+- [QCM6125 device test guide](TEST_V1.2_GERAET.md) and [K706 device test guide](TEST_K706_GERAET.md) — German.
+- [HCT firmware analysis](docs/hct-analysis/) — German.
+- Additional platforms can be implemented as backends; see `ahu_stockmod/roco/` for an example.
 
-## Contact
-Issues and pull requests on GitHub, or info@obscurenexus.com. Project site: [obscurenexus.com](https://www.obscurenexus.com).
+</details>
+
+## Credits and contact
+
+Maintained by [ObscureNexus](https://github.com/ObscureNexus). Written with the help of Claude (Anthropic) and Codex (OpenAI); see [AUTHORS.md](AUTHORS.md).
+
+Questions, bug reports and contributions are welcome through GitHub issues and pull requests. Contact: info@obscurenexus.com · [Project website](https://www.obscurenexus.com).
 
 ## License
-GNU General Public License v3 or later, see [`LICENSE`](LICENSE). Bundled and third-party material (AOSP tools under Apache-2.0/MIT, the Universal Android Debloater list under GPL-3.0, Magisk under GPL-3.0, the Vulcan launcher under MIT, the status-bar patch files, derived from the HCT SystemUI, whose redistribution rights are not checked) is listed in [`THIRD_PARTY.md`](THIRD_PARTY.md) and shown by the `licenses` command.
+
+The project's own code is licensed under the [GNU General Public License v3 or later](LICENSE).
+
+The release bundle also contains third-party tools, apps and firmware-derived material with separate licenses and redistribution limitations. Redistribution rights for the patched manufacturer apps have not been verified. See [THIRD_PARTY.md](THIRD_PARTY.md) or run the `licenses` command for details.
 
 *Android is a trademark of Google LLC. This project is not affiliated with Google or with any head-unit manufacturer.*

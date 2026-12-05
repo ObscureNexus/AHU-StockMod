@@ -1,6 +1,14 @@
 # Changelog
 
-## v1.2 (development version)
+## v1.3 (in work; a normal release, not a development version)
+
+### Added
+- **System readout** (`stats`, part of the status-bar extras): CPU load (from `/proc/stat`), used RAM (`/proc/meminfo`) and, when readable, the temperature (thermal zones) right of the clock, e.g. `C 23%  R 61%  48°C`; values the system does not let SystemUI read are shown as `--`. New variants `stats`, `netspeed_stats`, `day_time_stats`, `date_time_stats`, `day_time_netspeed_stats`, `date_time_netspeed_stats`, for the XTRONS V2 20260717 SystemUI only. Built and checked offline; not tried on a device.
+
+### Notes
+- Everything under v1.2 below is closed; new work goes here.
+
+## v1.2 (released as the pre-release `v1.2-dev`; closed)
 Formerly QCM6125-BUILDER; the tool now handles more than one device family.
 
 ### Added: patches for QCM6125 / HCT firmware (all off by default)
@@ -8,7 +16,6 @@ Formerly QCM6125-BUILDER; the tool now handles more than one device family.
 - **Navigation bar size** (`navbar_overlay`): keys 120 dp (stock 80 dp), icons 44 dp (stock 32 dp).
 - **Recents spacing** (`recents_spacing_overlay`): `roomy` (more air, bigger touch targets) or `tight` (more room for the cards).
 - **Status-bar extras** (`statusbar_extras`): clock with weekday or date and a network-traffic readout (down/up per second). Variants `day_time`, `date_time`, `netspeed`, `day_time_netspeed`, `date_time_netspeed`. Applied only if the stock SystemUI APK matches (XTRONS V1/V2, Dasaita, M.I.C. Android 13).
-- **System readout** (`stats`, part of the status-bar extras): CPU load (from `/proc/stat`), used RAM (`/proc/meminfo`) and, when readable, the temperature (thermal zones) right of the clock, e.g. `C 23%  R 61%  48°C`; values the system does not let SystemUI read are shown as `--`. New variants `stats`, `netspeed_stats`, `day_time_stats`, `date_time_stats`, `day_time_netspeed_stats`, `date_time_netspeed_stats`, for the XTRONS V2 20260717 SystemUI only. Built and checked offline; not tried on a device.
 - **Split-screen gate** (`split_screen_overlay`): sets `config_hct_supportsMultiWindow` so the Recents long-press split and the split button work on panels where stock has them off.
 - Overlays carry values for every resource qualifier the stock APK uses and are signed with the key of their target.
 
