@@ -4,19 +4,58 @@
 
 Remove unwanted apps, add your own APKs and choose optional interface tweaks through a guided terminal interface. AHU-StockMod builds a signed `update.zip` from your manufacturer's stock firmware and checks the result offline. It runs locally on Linux.
 
-**Development release:** a v1.1 build has been flashed successfully on one XTRONS LF2 unit. Selected v1.2 patches have been tested as Magisk modules, but the complete v1.2 OTA has not been flashed. Other firmware profiles are experimental; K706 installation has only been simulated. See the [test status](docs/TEST_STATUS.md) for details.
+**v1.2 has been flashed successfully on the XTRONS LF2 reference unit**, following the earlier v1.1 test. The complete OTA has now been tested on hardware, in addition to the individual patch tests. Other firmware profiles remain experimental; K706 installation has only been simulated. See the [test status](docs/TEST_STATUS.md) for coverage and remaining limitations.
 
 [Download](https://github.com/ObscureNexus/AHU-StockMod/releases) · [Quick start](#quick-start) · [Compatibility](#compatibility) · [Documentation](#documentation)
 
-## What you can do
+## Highlights
 
-- **Remove unwanted preinstalled apps.** Protection rules and risk notes help you identify important components; removing critical apps requires explicit confirmation.
-- **Add your own apps** to QCM6125 firmware so they are included in your update.
-- **Choose interface tweaks on QCM6125:** a Recents grid, larger navigation buttons, Quick Settings and clock adjustments, status-bar date and network speed, and more.
-- **Build and check your update.** The tool checks the partition size budget, signatures, partition hashes and Android Verified Boot (AVB) chain offline.
-- **Prepare K706 updates and installation.** An experimental workflow creates a modified recovery, backs up the unit and starts installation, with separate confirmations for device writes.
+- **Choose what stays in your firmware.** Review app descriptions, sizes and risk ratings, select individual apps or whole groups, and see estimated space savings before building.
+- **Customise the QCM6125 interface.** Change the Recents layout, navigation buttons, Quick Settings and status-bar clock; add network-speed information or a replacement launcher.
+- **Bring your own apps and root options.** Include APKs for installation through HCT Tools and choose Magisk root on QCM6125.
+- **Build from your own stock package.** Firmware-profile checks, partition size limits and offline verification are part of the workflow. Android helper tools are bundled.
+- **Use one interface for two platforms.** QCM6125 builds run on your PC; K706 also offers an experimental backup and installation workflow.
 
 The original firmware file and MCU firmware are left unchanged. QCM6125 builds run entirely on your PC; you install the resulting package yourself. Only the K706 workflow includes actions that write to a unit.
+
+### Remove unwanted apps with context
+
+Browse app descriptions, disk usage and risk ratings: **SAFE**, **FEATURE**, **RISK** and **REQUIRED**. Entries based on an educated guess are marked `(?)`. Group selections cover Google apps and services, telephony/SIM, NFC, multimedia, cameras, utilities, factory tools and optional hardware such as TPMS, TV tuners and DVD players.
+
+Protection rules flag core components such as SystemUI, Settings, the launcher, Bluetooth, radio, CAN services, DSP/amplifier setup and the system file picker. Removing critical apps requires explicit confirmation. Per-app notes explain dependencies and potential side effects; important apps may also have suggested alternatives. Customer apps from supported brands are mapped to their LF2 counterparts for descriptions and protection rules.
+
+### Choose interface patches on QCM6125
+
+| Feature | What you can change |
+|---|---|
+| Recents grid | Use a grid instead of one large card; choose whether to keep the large main tile and show the close-all button. |
+| Overview scale and card spacing | Adjust the overview scale and choose `roomy` or `tight` card spacing. |
+| Navigation buttons | Increase button width from 80 to 120 dp and icon size from 32 to 44 dp. |
+| Clock and Quick Settings | Enlarge the clock from 14 to 22 sp, use three Quick Settings columns and larger tiles; select clock, Quick Settings or combined presets. |
+| Status-bar extras | Show the weekday or date alongside the clock, download/upload speeds, or a combination. |
+| Split-screen gate | Enable the HCT split-screen flag on displays where stock firmware disables it. It makes no difference where the flag is already enabled. |
+| Developer settings | Keep the Developer options tile visible in Settings. |
+
+The Recents grid and Settings patches are applied to your own stock APKs during the build rather than supplied as modified manufacturer APKs. The tool checks the original APKs against supported versions before applying patches. Availability depends on your firmware; see the [QCM6125 guide](docs/QCM6125.md) for variants and the [test status](docs/TEST_STATUS.md) for individual test results.
+
+### Add apps, a launcher and Magisk on QCM6125
+
+- **Your own APKs:** place them next to the tool. It reads their package information, checks native-code compatibility with arm64 and includes the selected files in your update. HCT Tools offers them for installation after the first boot; you choose which apps to install.
+- **Vulcan launcher:** include a replacement home screen as part of your build.
+- **HCT Tools:** include the app installer and an English guide to the HCT firmware findings.
+- **Magisk root:** build with a Magisk-patched boot image and optionally include the Magisk app. A separate patch makes root discoverable by apps such as Shizuku through `/system/xbin/su`. For experimental firmware profiles, the boot image is generated from that firmware's own stock boot image.
+
+### Review the build and its checks
+
+The tool identifies your firmware package and compares it with the selected brand and device version. Experimental profiles require confirmation. Before building, review your app removals, additions, patches and warnings together; a live log then shows progress.
+
+The build enforces the dynamic-partition group limit from the stock package, verifies signatures, partition hashes and the Android Verified Boot (AVB) chain offline, and reads back files written into QCM6125 images to compare their contents. Each successful build leaves `update.zip`, `build.log` and `verify.json` in its output folder. Command-line tools are also available for analysis, planning and building.
+
+### Build K706 packages and prepare installation
+
+The K706 workflow supports app removal with Universal Android Debloater hints and protection rules, signing packages with your own keys, and offline verification. It can read the stock recovery and vbmeta over ADB, create a modified recovery, back up the unit's partitions, transfer the update and start installation. Device writes require separate confirmations; the signing-key vault supports backup and optional encryption.
+
+Package building and bootstrap creation have been checked offline. Device operations have only been simulated. K706 does not currently support the QCM6125 interface patches, Magisk integration or adding your own APKs. See the [K706 guide](docs/K706.md) for its workflow and installation requirements.
 
 ## A guided interface
 
@@ -56,12 +95,16 @@ Reference firmware: QF001 Jitu2 version 16.10.2026. Device installation has only
 
 | Platform | Firmware | Support level |
 |---|---|---|
-| **HCT QCM6125** — selected XTRONS, Dasaita and M.I.C. units | Android 13 | XTRONS LF2 SC138 V2_13 (20260717): reference build tested on one unit. Other profiles are experimental or analysis only. |
+| **HCT QCM6125** — selected XTRONS, Dasaita and M.I.C. units | Android 13 | v1.1 and v1.2 OTAs successfully flashed on the XTRONS LF2 SC138 V2_13 (20260717) reference unit. Other profiles are experimental or analysis only. |
 | **ROCO K706 / QF001** — UNISOC UIS7862S | Android 10 | Reference package: QF001 Jitu2 version 16.10.2026. Builds and modified recovery verified offline; installation untested on hardware. |
 
 **The processor or brand alone does not establish compatibility.** Check the firmware profile, generation and layout for your unit before building. See the [QCM6125 guide](docs/QCM6125.md) or [K706 guide](docs/K706.md).
 
 AHU stands for Android head unit. The project was formerly named **QCM6125-BUILDER** (v1.0 and v1.1). It modifies existing stock firmware; it does not compile Android from source.
+
+## Download
+
+Get the latest release, downloadable bundle and checksums from the [GitHub download page](https://github.com/ObscureNexus/AHU-StockMod/releases).
 
 ## Quick start
 
@@ -77,6 +120,8 @@ python3 ahu-stockmod-v1.2-dev.pyz
 ```
 
 Continue only if the checksum reports `OK`. The guided interface checks dependencies and shows missing tools with installation hints. It detects the platform from your `update.zip`, then guides you through selecting apps, choosing patches and reviewing your build.
+
+The published v1.2 bundle retains `-dev` in its original filename; the test status above includes the subsequent successful OTA flash.
 
 **Building creates a package on your PC.** Before installing it on a unit, read [Before flashing](#before-flashing) and the guide for your platform.
 

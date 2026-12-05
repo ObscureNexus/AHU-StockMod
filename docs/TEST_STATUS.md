@@ -16,7 +16,7 @@ Reference unit: XTRONS LF2 SC138, firmware `S10A_123` (20260717), Android 13, Ma
 | System readout in the status bar (`stats`: CPU, RAM, temperature) | built offline; the calculation was run on ART (Android 13 emulator) against that system's `/proc/stat` and `/proc/meminfo` | not tried on the unit; whether the SystemUI domain may read `/proc/stat` there is unknown (the readout then shows `--`) |
 | Other variants (`clock`, `qs_large`, `tight`, `date_time`, `netspeed`, ...) | offline | built and checked, not tried |
 | Status-bar extras for XTRONS V1, Dasaita, M.I.C. | offline | built and signature-checked, not tried |
-| Complete v1.2 OTA image | offline | built and verified, not flashed |
+| Complete v1.2 OTA image | OTA flashed on the XTRONS LF2 reference unit | successful flash, confirmed by the maintainer; individual variant coverage remains as listed above |
 | Other brands and firmware (Dasaita, M.I.C.) | offline | built and verified, not flashed |
 | Volume dialog overlay, media volume steps | tried on the unit | no effect, removed (HCT volume UI and MCU use their own 0-30 scale) |
 
