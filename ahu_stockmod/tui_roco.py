@@ -5,7 +5,7 @@ Offline except the unit survey and the partition read in the Bootstrap step, whi
 import contextlib, curses, json, shutil, threading, time, traceback, zipfile
 from pathlib import Path
 from .tui_base import *
-from .roco import adb, assemble, bootstrap, check, cli as rcli, debloat, flash, keys
+from .roco import adb, assemble, bootstrap, check, cli as rcli, debloat, extras, flash, keys
 
 NAMES = ["Inputs", "Debloat", "Patches", "Review & Build", "Bootstrap", "Install"]
 
@@ -42,8 +42,25 @@ class RocoMixin:
         self._roco_ready = True; self.rrun = None; self.rinfo = None; self.rcur = 0; self.rtop = 0; self.rcfg = rcli.config()
         self.inst_checks = None; self.inst_great = True; self.rscope = "safe"; self.rout = OUTBASE / "k706"; self.rpair = default_pair(); self.pair_rep = None; self.host = ""; self.serial = None; self.facts = None; self.pulled = None
         self.ritems = debloat.items(); self.rrm = {i["id"] for i in self.ritems if i["default"]}; self.rfilter_s = 0; self.rfilter_r = 0; self.tools = self.check_tools(); self.rk706 = False
+        self.rmagisk = False; self.rapks = []; self.rapk_on = set(); self._rapk_seen = set(); self.rscan_apks()
 
     # ---- state ----
+    SYS_BASE_FREE_MB = 14                  # free space of the stock system image after the core edit (measured: 7.9 MiB + 6.6 MiB of recovery-from-boot.p)
+
+    def rscan_apks(self):
+        """APKs next to the tool, with the K706 checks. New valid ones are switched on; choices of earlier scans stay."""
+        try: self.rapks = extras.scan()
+        except Exception: self.rapks = []
+        good = {d["path"] for d in self.rapks if not d["problem"]}; new = good - self._rapk_seen
+        self.rapk_on = (self.rapk_on & good) | new; self._rapk_seen |= new
+
+    def rsel_apks(self): return [d for d in self.rapks if d["path"] in self.rapk_on and not d["problem"]]
+
+    def rapk_space(self):
+        """-> (needed MiB, available MiB estimate) for the selected own APKs in the system image."""
+        per = sum(i["mb"] for i in self.ritems if i["id"] in self.rrm and i["part"] == "system")
+        return sum(extras.footprint(d) for d in self.rsel_apks()) / 2**20, self.SYS_BASE_FREE_MB + per
+
     def check_tools(self):
         miss = [t for t in ("brotli", "openssl", "debugfs", "e2fsck", "dumpe2fs", "java") if not shutil.which(t)]
         return miss
@@ -95,7 +112,7 @@ class RocoMixin:
         return True
 
     STAGE_NAMES = ["images", "pack", "sign", "verify", "chain"]
-    STAGE_TXT = {"images": "unpack, remove, zero, re-foot, vbmeta", "pack": "new.dat.br + transfer lists", "sign": "package signature (our OTA key)", "verify": "structure, brotli streams, signature", "chain": "verified boot: vbmeta keys, hash trees"}
+    STAGE_TXT = {"images": "unpack, remove, zero, re-foot, vbmeta", "pack": "new.dat.br + transfer lists", "sign": "package signature (our OTA key)", "magisk": "Magisk boot image + checks (our AVB key)", "verify": "structure, brotli streams, signature", "chain": "verified boot: vbmeta keys, hash trees"}
 
     def build_running(self, hint):
         """Same screen as the QCM6125 build progress: stage list, log, result block."""
@@ -135,12 +152,13 @@ class RocoMixin:
             y = self.kvw(y, "Compatibility", "✓ Supported build profile · selected unit: ROCO K706" + ("" if st else "  (signed with a key that is not the manufacturer's)"), P["ok"] if st else P["warn"])
         elif i and "error" in i: y = self.kvw(y, "Compatibility", "✗ " + i["error"], P["err"])
         if self.zip: n = len(self.zips); self.kv(y, "update.zip", "%.1f MB%s" % (self.zip.stat().st_size / 2**20, ("   %s  (%d of %d, [z] switch)" % (self.short(self.zip.name, 44), self.zip_i + 1, n)) if n > 1 else "")); y += 1
-        y = self.kvw(y, "Magisk", "not available for the K706 yet - very experimental anyway: try the build and the flash WITHOUT root first", P["warn"])
+        y = self.kvw(y, "Magisk", "optional, step 3 - very experimental here: build and flash WITHOUT root first, add Magisk only when the plain ROM runs", P["warn"])
         y = self.kvw(y, "Patches", "off for this platform (they are made for Android 13 / QCM6125 APKs)", P["dim"])
         y += 1
         self.section(y, "EXTRA APKS", "  optional"); y += 1
-        self.kv(y, "Found", "not available for the K706 yet", P["dim"]); y += 1
-        self.kv(y, "Where", "adding your own apps to the K706 ROM is not implemented", P["dim"]); y += 2
+        bad = [d for d in self.rapks if d["problem"]]; tot = sum(d["size"] for d in self.rapks if not d["problem"]) / 2**20
+        self.kv(y, "Found", "%d APK(s) usable · %.1f MB%s" % (len(self.rapks) - len(bad), tot, ("   ·   %d not usable on the K706 (step 3 shows why)" % len(bad)) if bad else ""), P["base"] if self.rapks else P["dim"]); y += 1
+        self.kv(y, "Where", "put APKs next to this file, then press [r]  ·  preinstalled in /system/app, switch them on or off in step 3", P["dim"]); y += 2
         self.section(y, "SYSTEM CHECKS"); y += 1
         kp = keys.paths(); have = kp["ota_pem"].is_file() and kp["avb_pem"].is_file()
         if not self.tools: y = self.kvw(y, "Checks", "✓ brotli, openssl, e2fsprogs, Java and the bundled tools are present", P["ok"])
@@ -253,10 +271,29 @@ class RocoMixin:
             self.draw_fields(0, yb + 1, w, h - 1, self.r_fields(it, True), 9)
 
     def r_patches(self):
-        P = self.P; h, w = self.dims(); self.frame("[n] next  [p] back  [q] quit")
-        self.section(0, "PATCHES"); y = 1
-        for l in textwrap.wrap("Off for the ROCO K706. The patches of this builder are made for Android 13 APKs of the QCM6125 head units (launcher grid, split screen, status bar and so on) and do not fit the K706 firmware (Android 10). Regenerating them for this firmware is not done yet.", w): self.put(y, 0, l, P["dim"]); y += 1
-        y += 1; self.kv(y, "Magisk", "not available for the K706 yet. It is very experimental on this platform anyway: build and flash WITHOUT root first.", P["warn"]); y += 2
+        P = self.P; h, w = self.dims(); self.frame("[↑↓] move  [Space] on/off  [n] next  [p] back  [q] quit")
+        self.section(0, "PATCHES AND OWN APPS"); y = 1
+        for l in textwrap.wrap("The patches of this builder for the QCM6125 head units (launcher grid, split screen, status bar and so on) are made for Android 13 APKs and stay off on the K706 (Android 10). Available here: Magisk and your own APKs.", w): self.put(y, 0, l, P["dim"]); y += 1
+        y += 1; rows = [("magisk", None)] + [("apk", d) for d in self.rapks]; self.rcur = max(0, min(self.rcur, len(rows) - 1))
+        for j, (kind, d) in enumerate(rows):
+            cur = j == self.rcur; base = SEL if cur else 0
+            if kind == "magisk":
+                self.put(y, 0, " " * w, base); self.put(y, 1, "[%s] " % ("x" if self.rmagisk else " "), P["bold"] | base); self.put(y, 5, "Magisk (root)", P["bold"] | base)
+                self.put(y, 26, "very experimental · never tried on a unit · build and flash without it first", P["warn"] | base)
+            else:
+                on = d["path"] in self.rapk_on; bad = d["problem"]
+                self.put(y, 0, " " * w, base); self.put(y, 1, "[%s] " % ("x" if on and not bad else ("!" if bad else " ")), (P["err"] if bad else P["bold"]) | base)
+                self.put(y, 5, self.short(d["label"] or d["file"], 20), P["bold"] | base)
+                self.put(y, 26, ("%s · %s · %.1f MB · min SDK %s" % (d["package"], d["version"] or "?", d["size"] / 2**20, d.get("min_sdk") or "?")) if not bad else bad, (P["err"] if bad else P["base"]) | base)
+            y += 1
+        if not self.rapks: self.put(y, 5, "no APKs next to the tool: put them in the folder of the .pyz and press [r] on step 1", P["dim"]); y += 1
+        y += 1; kind, d = rows[self.rcur]
+        if kind == "magisk":
+            for l in textwrap.wrap("The boot image of the package is patched with the Magisk of this tool (31.1) and signed with our AVB key; the root vbmeta then names our key for boot. Verity and encryption stay on. Magisk is a root-level change and has never been tried on a K706. Build and flash the plain ROM first, add Magisk only when that runs. Install the Magisk app as one of your own APKs (the file next to the tool or user-apps/Magisk-31.1.apk).", w): self.put(y, 0, l, P["base"]); y += 1
+        else:
+            for l in textwrap.wrap("Preinstalled as a system app in /system/app/<package>/ (arm64 libraries are extracted to lib/arm64 like the apps of the manufacturer). Needs free space in the system image: remove apps in step 2. The apps must run on Android 10 (SDK 29); split APKs are not supported. After the build every file is read back and compared.", w): self.put(y, 0, l, P["base"]); y += 1
+        need, avail = self.rapk_space(); y += 1
+        if self.rsel_apks(): self.kv(y, "Space", "%d app(s) need about %.0f MiB, about %.0f MiB available in the system image (free %d MiB + removed in step 2)" % (len(self.rsel_apks()), need, avail, self.SYS_BASE_FREE_MB), P["err"] if need > avail else P["ok"]); y += 1
         self.kv(y, "always done", "/system/recovery-from-boot.p is removed (the stock system would otherwise restore the factory recovery over ours)", P["base"])
 
     def r_review_lines(self, w):
@@ -274,11 +311,20 @@ class RocoMixin:
         if unrated:
             L.append([("NOT RATED BY UAD", P["accent"] | curses.A_BOLD), ("   vendor-specific apps, check the detail box in step 2", P["dim"])])
             block("?", P["warn"], "%d APP(S)" % len(unrated), P["warn"], ", ".join(i["name"] for i in unrated)); L.append([])
+        sel = self.rsel_apks()
+        if self.rmagisk or sel:
+            L.append([("ADDED", P["accent"] | curses.A_BOLD), ("   Magisk and your own APKs   (step 3)", P["dim"])])
+            if self.rmagisk: block("!", P["warn"], "MAGISK (VERY EXPERIMENTAL)", P["warn"], "Boot image patched with Magisk 31.1, signed with our AVB key, root vbmeta chain for boot points at our key; verity and encryption stay on. Never tried on a K706: build and flash without it first.")
+            if sel:
+                need, avail = self.rapk_space()
+                block("!" if need > avail else "✓", P["err"] if need > avail else P["ok"], "OWN APPS (%d)" % len(sel), P["err"] if need > avail else P["base"], ", ".join(d["label"] or d["file"] for d in sel) + ". Preinstalled in /system/app; about %.0f MiB needed, about %.0f MiB available%s. Read back from the image and from the finished package after the build." % (need, avail, " - NOT ENOUGH: remove more apps in step 2" if need > avail else ""))
+            L.append([])
         L.append([("ALWAYS DONE", P["accent"] | curses.A_BOLD)])
         block("✓", P["ok"], "RECOVERY STAYS OURS", P["base"], "/system/recovery-from-boot.p is removed, otherwise the stock system restores the factory recovery over ours at a normal boot.")
         block("✓", P["ok"], "OUR KEYS", P["base"], "vbmeta of every changed partition and the root vbmeta (recovery chain) are signed with our AVB key; the package with our OTA key. Keep the key vault: %s" % self.short(keys.vault(), 50)); L.append([])
         L.append([("NOT INCLUDED", P["accent"] | curses.A_BOLD)])
-        block("·", P["dim"], "PATCHES, MAGISK, EXTRA APPS", P["bold"], "Off for the K706. Magisk is very experimental here: build and flash WITHOUT root first.")
+        block("·", P["dim"], "PATCHES", P["bold"], "Off for the K706 (made for Android 13 / QCM6125 APKs).")
+        if not self.rmagisk: block("·", P["dim"], "MAGISK", P["bold"], "Off. Very experimental on the K706: build and flash the plain ROM first.")
         L.append([("SCOPE", P["accent"] | curses.A_BOLD), ("   what the package writes to raw partitions besides system/product/vendor   [s] change", P["dim"])])
         if self.rscope == "full": block("!", P["err"], "FULL: WRITES THE BOOTLOADER", P["err"], "The package also rewrites u-boot, sml, trustos, teecfg (the only writes that can hard-brick a unit: power loss in them leaves it dead) and the device tree (dtbo; the one in the package is NOT the one of the unit it was dumped from). Use it only if you know why.")
         else: block("✓", P["ok"], "SAFE: %s" % ("socko + wifi/bt/gps firmware, boot, vbmeta" if self.rscope == "safe" else "boot and vbmeta only (no socko, no firmware)"), P["base"], "Not written: u-boot, sml, trustos, teecfg and the device tree (dtbo). The unit keeps its own." + ("" if self.rscope == "safe" else " Only for a unit that already runs this exact firmware."))
@@ -300,11 +346,12 @@ class RocoMixin:
                 ("Remove", "%d apps  (%s)  ·  saves ~%.0f MB" % (n_apps, " · ".join("%s %.0f MB" % (k, v) for k, v in per.items()), mb), P["base"]),
                 ("Scope", "%s - %s" % (self.rscope, assemble.SCOPES[self.rscope]), P["warn"] if self.rscope == "full" else P["base"]),
                 ("Patches", "0 enabled (off for the K706)", P["base"]),
-                ("Magisk", "not available yet - very experimental, try without first", P["warn"]),
+                ("Magisk", "ON - very experimental, never tried on a K706" if self.rmagisk else "off (step 3; very experimental, try the plain ROM first)", P["warn"] if self.rmagisk else P["dim"]),
+                ("Own apps", ("%d APK(s) preinstalled in /system/app: %s" % (len(self.rsel_apks()), self.short(", ".join(d["label"] or d["file"] for d in self.rsel_apks()), 60))) if self.rsel_apks() else "none (step 3)", P["base"] if self.rsel_apks() else P["dim"]),
                 ("Verification", "structure · transfer lists · brotli streams · signature · verified-boot chain · hash trees  (runs automatically after the build)", P["dim"]),
                 ("Estimated time", "build about 1-2 minutes, verification a few more; needs ~6 GB free (about 10 GB with the verified-boot check)", P["dim"]))
         for j, (k, v, a) in enumerate(rows): self.kv(1 + j, k, v, a, 15)
-        ya = 11; self.section(ya, "REVIEW", "  warnings, always-done steps, what is not included")
+        ya = 12; self.section(ya, "REVIEW", "  warnings, always-done steps, what is not included")
         avail = max(2, h - 4 - ya); room = avail if len(L) <= avail else avail - 1; self.roff = off = max(0, min(getattr(self, "roff", 0), max(0, len(L) - room)))
         for j, segs in enumerate(L[off: off + room]):
             x = 0
@@ -444,14 +491,24 @@ class RocoMixin:
         if self.step in (0, 1, 2) and k in (10, 13, curses.KEY_ENTER): k = ord("n")        # Enter = next on Inputs, Debloat and Patches (as in the QCM6125 steps)
         if k in (ord("n"), curses.KEY_RIGHT) and self.step < n - 1: self.step += 1; self.rcur = 0; self.msg = ""; return False
         if k in (ord("p"), curses.KEY_LEFT, 27) and self.step > 0: self.step -= 1; self.rcur = 0; self.msg = ""; return False
-        if self.step == 2: return False
-        [self.rk_inputs, self.rk_debloat, None, self.rk_build, self.rk_bootstrap, self.rk_install][self.step](k); return getattr(self, "want_quit", False)
+        [self.rk_inputs, self.rk_debloat, self.rk_patches, self.rk_build, self.rk_bootstrap, self.rk_install][self.step](k); return getattr(self, "want_quit", False)
+
+    def rk_patches(self, k):
+        rows = [("magisk", None)] + [("apk", d) for d in self.rapks]
+        if k == curses.KEY_DOWN: self.rcur = min(len(rows) - 1, self.rcur + 1)
+        elif k == curses.KEY_UP: self.rcur = max(0, self.rcur - 1)
+        elif k == ord(" "):
+            kind, d = rows[max(0, min(self.rcur, len(rows) - 1))]
+            if kind == "magisk":
+                if self.rmagisk or self.confirm("Magisk on the K706 is very experimental and has never been tried on a unit. Switch it on anyway?", self.P["warn"] | curses.A_BOLD): self.rmagisk = not self.rmagisk
+            elif d["problem"]: self.flash("not usable: " + d["problem"], self.P["err"])
+            else: self.rapk_on ^= {d["path"]}
 
     def rk_inputs(self, k):
         if k == ord("c"): self.clean_dialog()
         elif k == ord("l"): self.licenses_view()
         elif k == ord("z") and len(self.zips) > 1: self.zip_i = (self.zip_i + 1) % len(self.zips); self.recheck = "light"
-        elif k == ord("r"): self.recheck = True; self.flash("")
+        elif k == ord("r"): self.recheck = True; self.rscan_apks(); self.flash("")
         elif k == ord("k"):
             if self.confirm("Create the key vault now if it does not exist (writes only %s)?" % keys.vault()): kp = keys.ensure(lambda s: None); self.flash("keys ready: OTA cert " + keys.fingerprint(kp["ota_cert"])[:23] + "...", self.P["ok"])
         elif k == ord("v"):
@@ -492,24 +549,26 @@ class RocoMixin:
             if (out / "update.zip").exists() and not self.confirm("%s exists and will be overwritten - continue?" % (out / "update.zip")): return
             if not self.confirm("Start the build and the verification (a few minutes, writes only to %s)?" % self.short(out, 40)): return
             rm, n_apps, mb = debloat.select_items(self.rrm, self.ritems); zipf = self.zip
-            scope = self.rscope; self.start_job("build update.zip", lambda stage: self.build_job(stage, zipf, out, {p: list(v) for p, v in rm.items()}, scope), stages=self.STAGE_NAMES, logname="build.log")
+            scope = self.rscope; mg = self.rmagisk; own = self.rsel_apks()
+            stages = ["images"] + (["magisk"] if mg else []) + ["pack", "sign", "verify", "chain"]
+            self.start_job("build update.zip", lambda stage: self.build_job(stage, zipf, out, {p: list(v) for p, v in rm.items()}, scope, mg, own), stages=stages, logname="build.log")
 
-    def build_job(self, stage, zipf, out, rm, scope="safe"):
+    def build_job(self, stage, zipf, out, rm, scope="safe", magisk=False, apks=None):
         """Build, then verify automatically: structure + streams + signature, then the verified-boot chain (needs ~5 GB; skipped with a note when there is less)."""
         for n in ("update.zip", "verify.json"): (out / n).unlink(missing_ok=True)          # build.log is the log of this very job
-        r = assemble.build(zipf, out / "update.zip", out / "work", rm, progress=stage, scope=scope)
+        r = assemble.build(zipf, out / "update.zip", out / "work", rm, progress=stage, scope=scope, magisk=magisk, apks=apks)
         for l in r["lines"]: print(l)
         print("built %s (%d MiB, %.0f s)" % (r["zip"], r["size"] >> 20, r["seconds"]))
         stage("verify"); ok, res = check.verify(str(r["zip"]), deep=True)
         for st, t in res: print("[%s] %s" % (st, t))
         allres = [("package", st, t) for st, t in res]; ok2 = None
         if shutil.disk_usage(out).free > 5 * 2**30:
-            stage("chain"); ok2, res2 = check.verify_avb(str(r["zip"]), out / "work-avb")
+            stage("chain"); ok2, res2 = check.verify_avb(str(r["zip"]), out / "work-avb", expect_files=r.get("extras") or None)
             for st, t in res2: print("[%s] %s" % (st, t))
             allres += [("chain", st, t) for st, t in res2]
         else: print("[warn] verified-boot check skipped: it needs about 5 GB of free space")
         good = ok and ok2 is not False
-        (out / "verify.json").write_text(json.dumps({"package_ok": ok, "chain_ok": ok2, "sha256": r["sha256"], "checks": allres}, indent=1), encoding="utf8")
+        (out / "verify.json").write_text(json.dumps({"package_ok": ok, "chain_ok": ok2, "sha256": r["sha256"], "magisk": bool(magisk), "own_apks": [{"file": d["file"], "package": d["package"], "sha256": d["sha256"]} for d in (apks or [])], "checks": allres}, indent=1), encoding="utf8")
         shutil.rmtree(out / "work", ignore_errors=True)
         if not good: raise SystemExit("verification FAILED, see %s" % (out / "verify.json"))
         return ["DONE · verification passed" + ("" if ok2 is not None else " (package checks only)"), "%s  (%d bytes)" % (r["zip"], r["size"]), "SHA256 " + r["sha256"]]

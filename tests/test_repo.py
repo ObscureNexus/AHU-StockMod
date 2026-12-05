@@ -42,6 +42,18 @@ class StatsMath(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-600:])
 
 
+class K706Extras(unittest.TestCase):
+    def test_apk_checks_for_android_10(self):
+        import sys; sys.path.insert(0, str(ROOT))
+        from ahu_stockmod.roco import extras
+        ok = {"problem": "", "min_sdk": 24, "split": False}
+        self.assertEqual(extras.problem(dict(ok)), "")
+        self.assertIn("SDK 30", extras.problem(dict(ok, min_sdk=30)))
+        self.assertEqual(extras.problem(dict(ok, min_sdk=29)), "")
+        self.assertIn("split", extras.problem(dict(ok, split=True)))
+        self.assertEqual(extras.problem(dict(ok, problem="no arm64-v8a")), "no arm64-v8a")
+
+
 class Config(unittest.TestCase):
     def test_json_valid(self):
         bad = []

@@ -16,8 +16,10 @@ def _aapt(apk):
     lab = re.search(r"^application-label:'([^']*)'", t, re.M)
     ver = re.search(r"versionName='([^']*)'", t)
     abis = re.search(r"^native-code: (.*)$", t, re.M)
+    msdk = re.search(r"^minSdkVersion:'(\d+)'", t, re.M)
     return {"package": pkg.group(1) if pkg else None, "label": lab.group(1) if lab else None, "version": ver.group(1) if ver else "",
-            "abis": re.findall(r"'([^']+)'", abis.group(1)) if abis else []}
+            "abis": re.findall(r"'([^']+)'", abis.group(1)) if abis else [], "min_sdk": int(msdk.group(1)) if msdk else None,
+            "split": bool(re.search(r"^package: .*split='", t, re.M))}
 
 
 _MEMO = {}          # (path, mtime_ns, size) -> detected data: aapt2 and the hash only run again when a file changes

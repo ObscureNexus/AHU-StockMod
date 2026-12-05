@@ -87,5 +87,9 @@ def mkboot(img, parts, out, ramdisk=None):
     Path(out).write_bytes(pad(struct.pack("<8s10I16s512s32s1024sIQIIQ", *f)) + body + pad(dtb))
 
 
-def add_footer(img, name, size, key):
-    avb.run("add_hash_footer", "--image", img, "--partition_name", name, "--partition_size", size, "--algorithm", "SHA256_RSA4096", "--key", key)
+def add_footer(img, name, size, key, props=(), salt=None):
+    """AVB hash footer, signed with `key`; props = [(key, value)] copied from the stock footer."""
+    args = ["add_hash_footer", "--image", img, "--partition_name", name, "--partition_size", size, "--algorithm", "SHA256_RSA4096", "--key", key]
+    if salt: args += ["--salt", salt]
+    for k, v in props: args += ["--prop", "%s:%s" % (k, v)]
+    avb.run(*args)

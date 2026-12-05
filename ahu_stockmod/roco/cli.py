@@ -124,15 +124,27 @@ def run(a):
             for l in Path(a.remove_list).read_text().splitlines():
                 l = l.split("#")[0].strip()
                 if l: part, _, path = l.partition(":"); rm.setdefault(part, []).append(path)
-        r = assemble.build(a.zip, Path(a.out) / "update.zip", Path(a.out) / "work", {p: list(v) for p, v in rm.items()}, keep_work=a.keep_work, scope=a.scope)
+        from . import extras
+        from .. import apks as apkmod
+        own = []
+        for f in a.apk:
+            d = apkmod._one(Path(f)); d["problem"] = extras.problem(d)
+            if d["problem"]: raise SystemExit("%s: %s" % (f, d["problem"]))
+            own.append(d)
+        if a.magisk: print("Magisk: very experimental on the K706. Build and flash WITHOUT root first; add Magisk only when the plain ROM runs.")
+        r = assemble.build(a.zip, Path(a.out) / "update.zip", Path(a.out) / "work", {p: list(v) for p, v in rm.items()}, keep_work=a.keep_work, scope=a.scope, magisk=a.magisk, apks=own or None)
         for l in r["lines"]: print("  " + l)
         print("\nbuilt %s (%d MiB, %.0fs)\n  SHA256 %s\n  re-signed vbmeta: %s" % (r["zip"], r["size"] >> 20, r["seconds"], r["sha256"], ", ".join(r["resigned"]) or "none"))
-        print("Not flashed. Next: roco-verify %s" % r["zip"]); return 0
+        print("Not flashed. Next: roco-verify --avb %s%s" % (r["zip"], "".join(" --own-apk " + d["path"] for d in own))); return 0
     if a.cmd == "roco-verify":
         ok, res = check.verify(a.zip, deep=not a.quick)
         for s, t in res: print("  [%s] %s" % (s.upper() if s == "FAIL" else s, t))
         if a.avb:
-            ok2, res2 = check.verify_avb(a.zip, Path(a.avb_work)); ok = ok and ok2
+            exp = []
+            for f in (getattr(a, "own_apk", None) or []):
+                from .. import apks as apkmod
+                d = apkmod._one(Path(f)); exp.append(("/system/app/%s/%s.apk" % (d["package"], d["package"]), d["size"], d["sha256"]))
+            ok2, res2 = check.verify_avb(a.zip, Path(a.avb_work), expect_files=exp or None); ok = ok and ok2
             for s, t in res2: print("  [%s] %s" % (s.upper() if s == "FAIL" else s, t))
         print("\nRESULT:", "valid" if ok else "NOT valid"); return 0 if ok else 1
     if a.cmd == "roco-unpack":

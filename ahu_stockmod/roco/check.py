@@ -95,10 +95,11 @@ def sha256(p):
     return h.hexdigest()
 
 
-def verify_avb(path, work, log=print):
+def verify_avb(path, work, log=print, expect_files=None):
     """Verified-boot consistency of a package (heavy: unpacks system/product/vendor into `work`, ~4 GB, deleted afterwards).
     1. every vbmeta_<x> is signed by the key the root vbmeta's chain for <x> names; 2. its hashtree descriptors (digest, salt, sizes) equal the footers of the images in the package;
-    3. avbtool re-computes each image's hash tree and agrees. -> (ok, [(status, text)])"""
+    3. avbtool re-computes each image's hash tree and agrees; 4. the boot image footer is signed by the key the root chain names for boot and avbtool verifies it;
+    5. expect_files = [(path in the system image, size, sha256)] (own APKs): each one is read back from the system image of the FINISHED package and compared. -> (ok, [(status, text)])"""
     import re, shutil
     from . import avb, rimg
     res = []; add = lambda s, t: res.append((s, t)); work = Path(work); work.mkdir(parents=True, exist_ok=True); z = zipfile.ZipFile(path)
@@ -114,6 +115,12 @@ def verify_avb(path, work, log=print):
         for n in ("vbmeta_system", "vbmeta_vendor"):
             v = avb.info(work / (n + ".img")); ok = v["sha1"] == chains[n]["sha1"]
             add("ok" if ok else "FAIL", "%s signed by %s, root chain expects %s" % (n, v["sha1"][:12], chains[n]["sha1"][:12]))
+        if "boot" in chains:
+            (work / "boot.img").write_bytes(z.read("boot.img"))
+            bi = dict(sha1=next((l.split(":")[1].strip() for l in avb.run("info_image", "--image", work / "boot.img").stdout.splitlines() if l.startswith("Public key (sha1)")), None))      # a boot image is not a vbmeta file
+            ours = "our AVB key" if keys.paths()["avb_pem"].is_file() and bi["sha1"] == avb.avb_key_blob(keys.paths()["avb_pem"])[1] else ("the manufacturer's key" if bi["sha1"] == chains["boot"]["sha1"] else "?")
+            add("ok" if bi["sha1"] == chains["boot"]["sha1"] else "FAIL", "boot.img footer signed by %s (%s), root chain expects %s" % (bi["sha1"][:12], ours, chains["boot"]["sha1"][:12]))
+            r = avb.run("verify_image", "--image", work / "boot.img", check=False); add("ok" if r.returncode == 0 else "FAIL", "boot.img: avbtool verifies the hash footer: %s" % ("ok" if r.returncode == 0 else (r.stderr or r.stdout).strip()[-120:]))
         for n, vm in (("system", "vbmeta_system"), ("product", "vbmeta_system"), ("vendor", "vbmeta_vendor")):
             img = work / (n + ".img"); bo.unpack(path, n, img, ops["sizes"][n])
             t = avb.run("info_image", "--image", work / (vm + ".img")).stdout
@@ -123,6 +130,10 @@ def verify_avb(path, work, log=print):
             same = mine is not None and all(pick(mine, k) == pick(f, k) for k in ("Root Digest", "Salt", "Image Size", "Tree Offset", "FEC offset"))
             add("ok" if same else "FAIL", "%s: hashtree descriptor in %s == footer of the image (root digest %s)" % (n, vm, (pick(f, "Root Digest") or "?")[:12]))
             r = avb.run("verify_image", "--image", img, check=False); add("ok" if r.returncode == 0 else "FAIL", "%s: avbtool recomputes the hash tree: %s" % (n, "ok" if r.returncode == 0 else (r.stderr or r.stdout)[-120:]))
+            if n == "system" and expect_files:
+                for dst, size, sha in expect_files:
+                    data = rimg.cat(img, dst); good = len(data) == size and hashlib.sha256(data).hexdigest() == sha
+                    add("ok" if good else "FAIL", "own file in the finished system image: %s (%d bytes, SHA-256 %s)" % (dst, size, sha[:12]))
             img.unlink()
     finally:
         shutil.rmtree(work, ignore_errors=True)

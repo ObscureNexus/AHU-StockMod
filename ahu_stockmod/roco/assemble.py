@@ -7,7 +7,7 @@
 import json, os, re, shutil, subprocess, tempfile, time, zipfile
 from pathlib import Path
 from ..ctx import R
-from . import avb, blockota as bo, check, keys, rimg
+from . import avb, blockota as bo, check, extras, keys, rimg, rmagisk
 
 RECOVERY_PATCH = "/system/recovery-from-boot.p"
 SIGNAPK = R / "host-tools/linux-x86/framework/signapk.jar"
@@ -46,21 +46,23 @@ def sign(src, dst, k):
     if r.returncode: raise SystemExit("signapk failed: " + r.stderr[:300])
 
 
-def build(stock_zip, out_zip, work, remove=None, log=print, keep_work=False, progress=None, scope="safe"):
-    """remove = {partition: [absolute paths inside the image]} on top of the core edit. -> dict(zip, sha256, size, changed, lines)"""
+def build(stock_zip, out_zip, work, remove=None, log=print, keep_work=False, progress=None, scope="safe", magisk=False, apks=None):
+    """remove = {partition: [absolute paths inside the image]} on top of the core edit; magisk = Magisk-patched boot image; apks = own APKs (dicts from extras.scan()), preinstalled in /system/app.
+    -> dict(zip, sha256, size, changed, lines, extras)"""
     from . import cli
     if scope not in SCOPES: raise SystemExit("unknown scope %r (minimal, safe, full)" % scope)
     i = cli.info(stock_zip)
     if "error" in i or not cli.is_k706(i): raise SystemExit("not a ROCO K706 block OTA package")
     k = keys.ensure(log); work = Path(work); out_zip = Path(out_zip); work.mkdir(parents=True, exist_ok=True); out_zip.parent.mkdir(parents=True, exist_ok=True)
     edits = {p: list(v) for p, v in CORE.items()}
+    if apks and "system" not in edits: edits["system"] = []
     for p, v in (remove or {}).items(): edits.setdefault(p, []).extend(x for x in v if x not in edits.get(p, []))
     ops = i["ops"]; changed = sorted(edits); need = sum(ops["sizes"][p] for p in set(changed) | ({"system", "product"} if set(changed) & {"system", "product"} else set()))
     est = need + (ops["sizes"]["system"] // 2 if "system" in changed else 0) + Path(stock_zip).stat().st_size
     free = shutil.disk_usage(work).free
     if free < est * 1.05: raise SystemExit("not enough free space in %s: about %d MiB needed, %d MiB free" % (work, est >> 20, free >> 20))
     progress = progress or (lambda name: None); progress("images")
-    zin = zipfile.ZipFile(stock_zip); lines = []; t0 = time.time(); stage = work / "stage"; stage.mkdir(exist_ok=True); foot = {}
+    zin = zipfile.ZipFile(stock_zip); lines = []; t0 = time.time(); stage = work / "stage"; stage.mkdir(exist_ok=True); foot = {}; extra_files = []
     vb_parts = {"vbmeta_system": ["system", "product"], "vbmeta_vendor": ["vendor"]}
     redo = [v for v, ps in vb_parts.items() if set(ps) & set(changed)]
     for p in sorted(set(changed) | {x for v in redo for x in vb_parts[v]}):          # footed images are needed for every partition a re-signed vbmeta covers
@@ -69,6 +71,10 @@ def build(stock_zip, out_zip, work, remove=None, log=print, keep_work=False, pro
             rimg.strip(img, foot[p]); done = rimg.remove(img, edits[p], log); ok, msg = rimg.fsck(img)
             if not ok: raise SystemExit("[%s] e2fsck found problems after the edit: %s" % (p, msg))
             lines.append("%s: removed %d path(s), %.1f MiB freed" % (p, len(done), rimg.remove.freed / 2**20))
+            if p == "system" and apks:
+                placed = extras.install(img, apks, log); extra_files += placed; ok, msg = rimg.fsck(img)
+                if not ok: raise SystemExit("[%s] e2fsck found problems after adding your APKs: %s" % (p, msg))
+                lines.append("system: %d own app(s) preinstalled in %s (%d files read back and compared)" % (len(apks), extras.APP_DIR, len(placed)))
             z = rimg.zero_free(img); ok, msg = rimg.fsck(img)
             if not ok: raise SystemExit("[%s] e2fsck found problems after zeroing free blocks: %s" % (p, msg))
             rimg.refoot(img, p, foot[p]); log("[%s] edited, %d free blocks zeroed, re-footed" % (p, z))
@@ -76,6 +82,9 @@ def build(stock_zip, out_zip, work, remove=None, log=print, keep_work=False, pro
     for v in redo:
         o = stage / (v + ".img"); rimg.make_vbmeta(o, [stage / (p + ".img") for p in vb_parts[v]], k["avb_pem"]); outs[v] = o.read_bytes()
     blob, _ = avb.avb_key_blob(k["avb_pem"]); replace = {"recovery": blob}
+    if magisk:
+        progress("magisk"); bootp, mlines = rmagisk.build_boot(stock_zip, stage / "mg", k["avb_pem"], log); outs["boot"] = bootp.read_bytes(); replace["boot"] = blob
+        lines += ["boot: Magisk-patched, footer signed with our AVB key, root vbmeta chain for boot points at our key"] + ["  " + l for l in mlines]
     for v in redo: replace[v] = blob
     root = stage / "vbmeta.img"; avb.build_root(stage and cli_stock_vbmeta(zin, stage), root, replace=replace); outs["vbmeta"] = root.read_bytes()
     new = {}; progress("pack")
@@ -96,7 +105,7 @@ def build(stock_zip, out_zip, work, remove=None, log=print, keep_work=False, pro
             with zin.open(zi) as src, zo.open(ni, "w", force_zip64=zi.file_size > (1 << 31)) as dst: shutil.copyfileobj(src, dst, 1 << 22)
     progress("sign"); log("signing ..."); sign(unsigned, out_zip, k); unsigned.unlink()
     shutil.rmtree(stage, ignore_errors=True) if not keep_work else None
-    return dict(zip=out_zip, sha256=check.sha256(out_zip), size=out_zip.stat().st_size, changed=changed, lines=lines, seconds=time.time() - t0, resigned=redo)
+    return dict(zip=out_zip, sha256=check.sha256(out_zip), size=out_zip.stat().st_size, changed=changed, lines=lines, seconds=time.time() - t0, resigned=redo, extras=extra_files, magisk=bool(magisk))
 
 
 def cli_stock_vbmeta(zin, stage):

@@ -48,6 +48,11 @@ def debugfs(img, cmds, write=False):
     return r.stdout + r.stderr
 
 
+def cat(img, path):
+    """Content of a file in the image (debugfs cat). No temporary file, so no path problems: debugfs splits its commands at spaces."""
+    return subprocess.run(["debugfs", "-R", "cat " + path, str(img)], capture_output=True).stdout
+
+
 def exists(img, path):
     out = debugfs(img, ["stat " + path])
     return "Inode:" in out and "File not found" not in out

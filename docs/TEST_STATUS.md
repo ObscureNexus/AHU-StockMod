@@ -31,5 +31,7 @@ Reference package: QF001 Jitu2 version 16.10.2026 (build 55446, OTA timestamp 20
 |---|---|---|
 | Package unpack/pack, verifier, AVB layer, bootstrap build, build with 48 checks | offline | verified against the stock package (byte-identical round trips) |
 | Read the unit over ADB | simulated unit | works in simulation |
+| Own APKs preinstalled in `/system/app` (F-Droid, Magisk app, Shizuku in the test build) | offline: read back from the image and from the finished package, hash trees and chain verified | not on a unit |
+| Magisk boot image (boot footer signed with our AVB key, root chain for `boot` on our key) | offline: 15 checks against the stock boot image, chain verified | not on a unit; Magisk with `androidboot.selinux=disabled` is unknown |
 | Install step (backup, push, bootstrap flash, `reboot recovery`) | simulated unit | works in simulation; not run on a real unit |
 | Open points on hardware | - | `reboot recovery` boots our recovery; the stock recovery takes `/data/QF/update.zip`; `/data` readable in recovery; u-boot accepts a vbmeta with our recovery key |

@@ -5,6 +5,9 @@
 ### Added
 - **System readout** (`stats`, part of the status-bar extras): CPU load (from `/proc/stat`), used RAM (`/proc/meminfo`) and, when readable, the temperature (thermal zones) right of the clock, e.g. `C 23%  R 61%  48°C`; values the system does not let SystemUI read are shown as `--`. New variants `stats`, `netspeed_stats`, `day_time_stats`, `date_time_stats`, `day_time_netspeed_stats`, `date_time_netspeed_stats`, for the XTRONS V2 20260717 SystemUI only. Built and checked offline; not tried on a device.
 
+- **ROCO K706: own APKs and Magisk.** Own APKs next to the tool are preinstalled in `/system/app` (checks: Android 10 / SDK 29, no split APKs, arm64, free space in the system image); Magisk as a boot image patched from the package's own `boot.img` and signed with your AVB key (root vbmeta chain for `boot` named after your key). Both are off by default, in the Patches step and as `roco-build --apk FILE --magisk`. Checked like the QCM6125 builds: every written file read back from the image and again from the finished package, the boot image against the stock one, the verified-boot chain. Built and verified offline; never tried on a unit.
+- The K706 TUI shows the usable own APKs on step 1, switches for Magisk and each APK on step 3, and the result in the review; `roco-verify --avb --own-apk FILE` checks that a file is in the system image of a finished package.
+
 ### Notes
 - Everything under v1.2 below is closed; new work goes here.
 

@@ -10,7 +10,7 @@ Remove unwanted apps, add your own APKs and choose optional interface tweaks thr
 
 - **Choose what stays in your firmware.** Review app descriptions, sizes and risk ratings, select individual apps or whole groups, and see estimated space savings before building.
 - **Customise the QCM6125 interface.** Change the Recents layout, navigation buttons, Quick Settings and status-bar clock; add network-speed information or a replacement launcher.
-- **Bring your own apps and root options.** Include APKs for installation through HCT Tools and choose Magisk root on QCM6125.
+- **Bring your own apps and root options.** QCM6125: APKs offered through HCT Tools and Magisk root. K706: APKs preinstalled as system apps and, very experimentally, a Magisk boot image.
 - **Build from your own stock package.** Firmware-profile checks, partition size limits and offline verification are part of the workflow. Android helper tools are bundled.
 - **Use one interface for two platforms.** QCM6125 builds run on your PC; K706 also offers an experimental backup and installation workflow.
 
@@ -53,7 +53,7 @@ The build enforces the dynamic-partition group limit from the stock package, ver
 
 The K706 workflow supports app removal with Universal Android Debloater hints and protection rules, signing packages with your own keys, and offline verification. It can read the stock recovery and vbmeta over ADB, create a modified recovery, back up the unit's partitions, transfer the update and start installation. Device writes require separate confirmations; the signing-key vault supports backup and optional encryption.
 
-Package building and bootstrap creation have been checked offline. Device operations have only been simulated. K706 does not currently support the QCM6125 interface patches, Magisk integration or adding your own APKs. See the [K706 guide](docs/K706.md) for its workflow and installation requirements.
+Package building and bootstrap creation have been checked offline. Device operations have only been simulated. The QCM6125 interface patches are not available for K706. **Your own APKs** next to the tool are preinstalled in `/system/app` (Android 10 / SDK 29 required, no split APKs, free space in the system image needed), and **Magisk** can be added as a patched boot image signed with your key (very experimental, never tried on a unit: build and flash the plain ROM first). Both are read back and verified like the QCM6125 builds: every written file is compared with its source in the image and again in the finished package, and the boot image and the verified-boot chain are checked. See the [K706 guide](docs/K706.md) for the workflow and installation requirements.
 
 ## A guided interface
 
@@ -145,7 +145,7 @@ For QCM6125, the existing v1.1 features are enabled by default: Recents grid, ov
 
 The v1.2 additions are disabled by default, including the split-screen gate, SystemUI size, navigation bar size, Recents spacing and status-bar extras. Review the selected patches before building. APK patches are applied only when the original APK matches the version they were prepared for.
 
-K706 patches are disabled; adding your own apps to K706 firmware is not implemented.
+K706: the QCM6125 patches are disabled; own APKs and Magisk are optional and off until you switch them on in the Patches step (or `roco-build --apk FILE --magisk`).
 
 </details>
 

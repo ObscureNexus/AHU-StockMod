@@ -38,14 +38,16 @@ def parse_props(avb, img):
     return re.findall(r"^\s*Prop: (\S+) -> '(.*)'$", out, re.M)
 
 
-def patch_boot(apk, boot_in, boot_out, preinit, work):
-    """Stock boot.img -> Magisk patched image (without AVB footer). Raises SystemExit on any problem."""
+def patch_boot(apk, boot_in, boot_out, preinit, work, keep=False):
+    """Stock boot.img -> Magisk patched image (without AVB footer). Raises SystemExit on any problem.
+    keep=True sets KEEPVERITY and KEEPFORCEENCRYPT (the ramdisk fstabs keep avb= and encryption; used for the K706, whose verified-boot chain stays valid with our key)."""
     t = tools(apk); w = Path(work); shutil.rmtree(w, ignore_errors=True); w.mkdir(parents=True)
     for n in ("magiskboot", "magisk", "magiskinit", "init-ld"): shutil.copy2(t / n, w / n)
     shutil.copyfile(boot_in, w / "boot.img"); mb = w / "magiskboot"
     # The tested LF2 build ran the ramdisk "patch" step with KEEPVERITY/KEEPFORCEENCRYPT unset (= false): it removes avb=/avb_keys= and fileencryption= from the
     # ramdisk fstabs (backups in .backup/), while the Magisk config file records true/true. This reproduces exactly that state.
     env = {k: v for k, v in os.environ.items() if k not in ("KEEPVERITY", "KEEPFORCEENCRYPT", "PATCHVBMETAFLAG")}
+    if keep: env["KEEPVERITY"] = "true"; env["KEEPFORCEENCRYPT"] = "true"
     r = _run(mb, "unpack", "boot.img", cwd=w, ok=(0, 3))
     if r.returncode == 3: raise SystemExit("vendor_boot style images are not supported")
     if not (w / "ramdisk.cpio").is_file(): raise SystemExit("boot image has no ramdisk.cpio - unsupported layout")
