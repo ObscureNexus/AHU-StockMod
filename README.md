@@ -4,8 +4,6 @@
 
 Remove unwanted apps, add your own APKs and choose optional interface tweaks through a guided terminal interface. AHU-StockMod builds a signed `update.zip` from your manufacturer's stock firmware and checks the result offline. It runs locally on Linux.
 
-**v1.2 has been flashed successfully on the XTRONS LF2 reference unit**, following the earlier v1.1 test. The complete OTA has now been tested on hardware, in addition to the individual patch tests. Other firmware profiles remain experimental; K706 installation has only been simulated. See the [test status](docs/TEST_STATUS.md) for coverage and remaining limitations.
-
 [Download](https://github.com/ObscureNexus/AHU-StockMod/releases) · [Quick start](#quick-start) · [Compatibility](#compatibility) · [Documentation](#documentation)
 
 ## Highlights
