@@ -13,6 +13,7 @@ Reference unit: XTRONS LF2 SC138, firmware `S10A_123` (20260717), Android 13, Ma
 | Recents spacing (`roomy`) | static overlay as Magisk module | works: page spacing 16 -> 32 dp |
 | Status-bar extras (`day_time_netspeed`) | patched HCT SystemUI as Magisk module | works: weekday and traffic readout |
 | Split-screen gate | overlay installed | no effect on this unit: the flag is already true |
+| System readout in the status bar (`stats`: CPU, RAM, temperature) | built offline; the calculation was run on ART (Android 13 emulator) against that system's `/proc/stat` and `/proc/meminfo` | not tried on the unit; whether the SystemUI domain may read `/proc/stat` there is unknown (the readout then shows `--`) |
 | Other variants (`clock`, `qs_large`, `tight`, `date_time`, `netspeed`, ...) | offline | built and checked, not tried |
 | Status-bar extras for XTRONS V1, Dasaita, M.I.C. | offline | built and signature-checked, not tried |
 | Complete v1.2 OTA image | offline | built and verified, not flashed |

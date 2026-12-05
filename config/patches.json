@@ -85,7 +85,13 @@
    "date_time": "mod/SystemUI-statusbar-date_time.zip",
    "netspeed": "mod/SystemUI-statusbar-netspeed.zip",
    "day_time_netspeed": "mod/SystemUI-statusbar-day_time_netspeed.zip",
-   "date_time_netspeed": "mod/SystemUI-statusbar-date_time_netspeed.zip"
+   "date_time_netspeed": "mod/SystemUI-statusbar-date_time_netspeed.zip",
+   "stats": "mod/SystemUI-statusbar-stats.zip",
+   "netspeed_stats": "mod/SystemUI-statusbar-netspeed_stats.zip",
+   "day_time_stats": "mod/SystemUI-statusbar-day_time_stats.zip",
+   "date_time_stats": "mod/SystemUI-statusbar-date_time_stats.zip",
+   "day_time_netspeed_stats": "mod/SystemUI-statusbar-day_time_netspeed_stats.zip",
+   "date_time_netspeed_stats": "mod/SystemUI-statusbar-date_time_netspeed_stats.zip"
   },
   "_note": "Status-bar additions in the HCT SystemUI (class Clock): the clock with the weekday ('day_time', e.g. Sat 14:05) or weekday and date ('date_time', e.g. Sat, Nov 29, 14:05), and/or a network-traffic readout (down/up per second, e.g. v123K ^4.0K) right of the clock ('netspeed'). The variant files hold the patched dex files (classes2.dex, and classes3.dex with the traffic view); at build time they are put into the stock SystemUI APK of the image (all other entries stay byte-identical) and the APK is signed with the platform key. Off by default. Tested on an XTRONS unit (S10A_123, 20260717) for 'day_time_netspeed' only: works. The other variants and other brands' APKs are not tried. A SystemUI crash with translationZ = NaN (stock notification code) was seen in about one of four boots, also without this patch; SystemUI restarts by itself.",
   "by_sha": {

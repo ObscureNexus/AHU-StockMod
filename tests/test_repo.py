@@ -30,6 +30,18 @@ class Imports(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class StatsMath(unittest.TestCase):
+    def test_cpu_ram_temperature_math(self):
+        import shutil, subprocess, tempfile
+        if not (shutil.which("javac") and shutil.which("java")): self.skipTest("no JDK")
+        src = ROOT / "mod/netspeed"
+        if not (src / "StatsMath.java").is_file(): self.skipTest("mod/netspeed not in this tree")
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["javac", "-d", d, str(src / "StatsMath.java"), str(src / "StatsMathTest.java")], check=True, capture_output=True)
+            r = subprocess.run(["java", "-cp", d, "com.hct.mod.StatsMathTest"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-600:])
+
+
 class Config(unittest.TestCase):
     def test_json_valid(self):
         bad = []

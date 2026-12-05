@@ -148,5 +148,7 @@ class Ctx:
                         got = self._GATE[key] = hashlib.sha256(dst.read_bytes()).hexdigest() if dst.is_file() else ""
                 ok = got == spec["sha256"]
                 alt = self.pat[k].get("by_sha", {}).get(got)         # patched files for other firmware families, chosen by the stock APK they were made from
-                if not ok and alt: self.pat[k]["variants"] = {n: p for n, p in alt.items() if not n.startswith("_")}; ok = True
+                if not ok and alt:
+                    self.pat[k]["variants"] = {n: p for n, p in alt.items() if not n.startswith("_")}; ok = True
+                    if self.pat[k].get("choice") not in self.pat[k]["variants"]: self.pat[k]["choice"] = next(iter(self.pat[k]["variants"]))
             if not ok: self.pat[k]["enabled"] = False; self.pat[k]["_na"] = "the stock APK of this firmware differs from the one the patch was made for"
