@@ -149,7 +149,7 @@ From a source checkout, use `./ahu-stockmod` instead of `python3 ahu-stockmod-v1
 
 Additional resources:
 
-- [Development journal](CHANGES_V1.2.md) — chronological notes in German and English.
+- Development journals: [CHANGES_V1.2.md](CHANGES_V1.2.md) (v1.2, closed) and [CHANGES_V1.3.md](CHANGES_V1.3.md) (v1.3, in work) — chronological notes in German and English.
 - [QCM6125 device test guide](TEST_V1.2_GERAET.md) and [K706 device test guide](TEST_K706_GERAET.md) — German.
 - [HCT firmware analysis](docs/hct-analysis/) — German.
 - Additional platforms can be implemented as backends; see `ahu_stockmod/roco/` for an example.
