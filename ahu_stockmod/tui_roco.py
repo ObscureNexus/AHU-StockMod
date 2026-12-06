@@ -5,7 +5,7 @@ Offline except the unit survey and the partition read in the Bootstrap step, whi
 import contextlib, curses, json, shutil, threading, time, traceback, zipfile
 from pathlib import Path
 from .tui_base import *
-from .roco import adb, assemble, bootstrap, check, cli as rcli, debloat, extras, flash, keys
+from .roco import adb, addons, assemble, bootstrap, check, cli as rcli, debloat, extras, flash, keys
 
 NAMES = ["Inputs", "Debloat", "Patches", "Review & Build", "Bootstrap", "Install"]
 
@@ -157,7 +157,7 @@ class RocoMixin:
         y += 1
         self.section(y, "EXTRA APKS", "  optional"); y += 1
         bad = [d for d in self.rapks if d["problem"]]; tot = sum(d["size"] for d in self.rapks if not d["problem"]) / 2**20
-        self.kv(y, "Found", "%d APK(s) usable · %.1f MB%s" % (len(self.rapks) - len(bad), tot, ("   ·   %d not usable on the K706 (step 3 shows why)" % len(bad)) if bad else ""), P["base"] if self.rapks else P["dim"]); y += 1
+        self.kv(y, "Found", "%d APK(s) usable · %.1f MB%s" % (len(self.rapks) - len(bad), tot, ("   ·   %d not usable on the K706 (step 3 shows why)" % len(bad)) if bad else "") + ("   ·   known: " + ", ".join(sorted({addons.known_apk(d)[0]["name"] for d in self.rapks if not d["problem"] and addons.known_apk(d)[0]})) if any(addons.known_apk(d)[0] for d in self.rapks if not d["problem"]) else ""), P["base"] if self.rapks else P["dim"]); y += 1
         self.kv(y, "Where", "put APKs next to this file, then press [r]  ·  preinstalled in /system/app, switch them on or off in step 3", P["dim"]); y += 2
         self.section(y, "SYSTEM CHECKS"); y += 1
         kp = keys.paths(); have = kp["ota_pem"].is_file() and kp["avb_pem"].is_file()
@@ -285,6 +285,8 @@ class RocoMixin:
                 self.put(y, 0, " " * w, base); self.put(y, 1, "[%s] " % ("x" if on and not bad else ("!" if bad else " ")), (P["err"] if bad else P["bold"]) | base)
                 self.put(y, 5, self.short(d["label"] or d["file"], 20), P["bold"] | base)
                 self.put(y, 26, ("%s · %s · %.1f MB · min SDK %s" % (d["package"], d["version"] or "?", d["size"] / 2**20, d.get("min_sdk") or "?")) if not bad else bad, (P["err"] if bad else P["base"]) | base)
+                kt = addons.tag(d)
+                if kt and not bad and w > 100: self.put(y, w - len(kt) - 1, kt, P["info"] | base)
             y += 1
         if not self.rapks: self.put(y, 5, "no APKs next to the tool: put them in the folder of the .pyz and press [r] on step 1", P["dim"]); y += 1
         y += 1; kind, d = rows[self.rcur]
@@ -292,6 +294,9 @@ class RocoMixin:
             for l in textwrap.wrap("The boot image of the package is patched with the Magisk of this tool (31.1) and signed with our AVB key; the root vbmeta then names our key for boot. Verity and encryption stay on. Magisk is a root-level change and has never been tried on a K706. Build and flash the plain ROM first, add Magisk only when that runs. Install the Magisk app as one of your own APKs (the file next to the tool or user-apps/Magisk-31.1.apk).", w): self.put(y, 0, l, P["base"]); y += 1
         else:
             for l in textwrap.wrap("Preinstalled as a system app in /system/app/<package>/ (arm64 libraries are extracted to lib/arm64 like the apps of the manufacturer). Needs free space in the system image: remove apps in step 2. The apps must run on Android 10 (SDK 29); split APKs are not supported. After the build every file is read back and compared.", w): self.put(y, 0, l, P["base"]); y += 1
+            e, exact = addons.known_apk(d)
+            if e:
+                for l in textwrap.wrap("%s%s: %s" % (e["name"], "" if exact else " (the catalogue knows version %s)" % e["version"], e["note"]), w): self.put(y, 0, l, P["info"]); y += 1
         need, avail = self.rapk_space(); y += 1
         if self.rsel_apks(): self.kv(y, "Space", "%d app(s) need about %.0f MiB, about %.0f MiB available in the system image (free %d MiB + removed in step 2)" % (len(self.rsel_apks()), need, avail, self.SYS_BASE_FREE_MB), P["err"] if need > avail else P["ok"]); y += 1
         self.kv(y, "always done", "/system/recovery-from-boot.p is removed (the stock system would otherwise restore the factory recovery over ours)", P["base"])
@@ -568,7 +573,7 @@ class RocoMixin:
             allres += [("chain", st, t) for st, t in res2]
         else: print("[warn] verified-boot check skipped: it needs about 5 GB of free space")
         good = ok and ok2 is not False
-        (out / "verify.json").write_text(json.dumps({"package_ok": ok, "chain_ok": ok2, "sha256": r["sha256"], "magisk": bool(magisk), "own_apks": [{"file": d["file"], "package": d["package"], "sha256": d["sha256"]} for d in (apks or [])], "checks": allres}, indent=1), encoding="utf8")
+        (out / "verify.json").write_text(json.dumps({"package_ok": ok, "chain_ok": ok2, "sha256": r["sha256"], "magisk": bool(magisk), "own_apks": [{"file": d["file"], "package": d["package"], "sha256": d["sha256"], **({"addon": addons.known_apk(d)[0]["id"]} if addons.known_apk(d)[0] else {})} for d in (apks or [])], "checks": allres}, indent=1), encoding="utf8")
         shutil.rmtree(out / "work", ignore_errors=True)
         if not good: raise SystemExit("verification FAILED, see %s" % (out / "verify.json"))
         return ["DONE · verification passed" + ("" if ok2 is not None else " (package checks only)"), "%s  (%d bytes)" % (r["zip"], r["size"]), "SHA256 " + r["sha256"]]

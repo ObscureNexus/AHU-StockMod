@@ -53,6 +53,19 @@ class K706Extras(unittest.TestCase):
         self.assertIn("split", extras.problem(dict(ok, split=True)))
         self.assertEqual(extras.problem(dict(ok, problem="no arm64-v8a")), "no arm64-v8a")
 
+    def test_addon_catalogue(self):
+        import sys, re; sys.path.insert(0, str(ROOT))
+        from ahu_stockmod.roco import addons
+        ids = [e["id"] for e in addons.load()]
+        self.assertEqual(len(ids), len(set(ids)))
+        for e in addons.load():
+            self.assertTrue(e["source"].startswith("https://"), e["id"])
+            self.assertIn(e["kind"], ("apk", "magisk-module", "other"))
+            if e["kind"] == "apk": self.assertTrue(re.fullmatch(r"[0-9a-f]{64}", e["sha256"]) and e["package"], e["id"])
+        d = {"package": "com.radiorubka.wdsp", "sha256": addons.load()[0]["sha256"]}
+        self.assertEqual(addons.known_apk(d)[0]["id"], "wdsp"); self.assertTrue(addons.known_apk(d)[1])
+        self.assertFalse(addons.known_apk(dict(d, sha256="0" * 64))[1]); self.assertEqual(addons.known_apk({"package": "x.y", "sha256": ""})[0], None)
+
 
 class Config(unittest.TestCase):
     def test_json_valid(self):

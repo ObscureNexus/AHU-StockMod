@@ -1,0 +1,17 @@
+{
+ "_note": "Known community add-ons for QF / ROCO K706 units. The tool does not ship, download or modify any of them. An APK is recognised when you put it next to the tool (package and SHA-256); Magisk modules are installed by you in Magisk after the first boot.",
+ "addons": [
+  {"id": "wdsp", "kind": "apk", "name": "wDSP (Bulldozer mod)", "package": "com.radiorubka.wdsp", "version": "1.1.1", "file": "wDSP_mod_by_kostyamat_Bulldozer.1.1.1.apk",
+   "sha256": "1e09c7ac0a208e107bb93b7aef413226be5ad8fc09f41022a8880d309e4c0b3e", "author": "kostyamat (modification of wDSP by khiivl)",
+   "source": "https://github.com/khiivl/wDSP",
+   "note": "Equaliser and cabin measurement. The mod is signed with a different key than the original wDSP: save your presets with the app's backup and uninstall the original first. About 28 MiB in /system/app, so remove apps in step 2 to make room."},
+  {"id": "bitperfect", "kind": "magisk-module", "name": "BitPerfect Audio", "author": "kostyamat",
+   "source": "https://github.com/kostyamat/BitPerfec-Audio-Qf-module-Magisk/releases",
+   "note": "Audio engine for QF UIS7862 / UIS8581 only (the installer refuses other platforms). Needs Magisk and a reboot; the module saves the factory audio state to /sdcard/QF_audio_survey/ first."},
+  {"id": "network_burst", "kind": "magisk-module", "name": "QF Network Burst", "module_id": "qf_network_burst.module", "version": "1.8.5", "author": "kostyamat",
+   "source": "https://github.com/kostyamat/qf-magisk-modules",
+   "note": "Network recovery after sleep (Wi-Fi, Bluetooth, LTE). Needs Magisk."},
+  {"id": "wright", "kind": "other", "name": "wRight", "author": "khiivl", "source": "https://github.com/khiivl/wRight",
+   "note": "Listed by the community together with wDSP; no description was available when this list was made."}
+ ]
+}
