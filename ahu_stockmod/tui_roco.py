@@ -284,9 +284,10 @@ class RocoMixin:
                 on = d["path"] in self.rapk_on; bad = d["problem"]
                 self.put(y, 0, " " * w, base); self.put(y, 1, "[%s] " % ("x" if on and not bad else ("!" if bad else " ")), (P["err"] if bad else P["bold"]) | base)
                 self.put(y, 5, self.short(d["label"] or d["file"], 20), P["bold"] | base)
-                self.put(y, 26, ("%s · %s · %.1f MB · min SDK %s" % (d["package"], d["version"] or "?", d["size"] / 2**20, d.get("min_sdk") or "?")) if not bad else bad, (P["err"] if bad else P["base"]) | base)
-                kt = addons.tag(d)
-                if kt and not bad and w > 100: self.put(y, w - len(kt) - 1, kt, P["info"] | base)
+                meta = ("%s · %s · %.1f MB · min SDK %s" % (d["package"], d["version"] or "?", d["size"] / 2**20, d.get("min_sdk") or "?")) if not bad else bad
+                self.put(y, 26, meta, (P["err"] if bad else P["base"]) | base)
+                kt = addons.tag(d); room = w - 26 - len(meta) - 3          # the tag only gets what the metadata leaves free; the detail below always tells the rest
+                if kt and not bad and room >= 14: self.put(y, 26 + len(meta) + 3, kt[:room], P["info"] | base)
             y += 1
         if not self.rapks: self.put(y, 5, "no APKs next to the tool: put them in the folder of the .pyz and press [r] on step 1", P["dim"]); y += 1
         y += 1; kind, d = rows[self.rcur]
@@ -296,7 +297,8 @@ class RocoMixin:
             for l in textwrap.wrap("Preinstalled as a system app in /system/app/<package>/ (arm64 libraries are extracted to lib/arm64 like the apps of the manufacturer). Needs free space in the system image: remove apps in step 2. The apps must run on Android 10 (SDK 29); split APKs are not supported. After the build every file is read back and compared.", w): self.put(y, 0, l, P["base"]); y += 1
             e, exact = addons.known_apk(d)
             if e:
-                for l in textwrap.wrap("%s%s: %s" % (e["name"], "" if exact else " (the catalogue knows version %s)" % e["version"], e["note"]), w): self.put(y, 0, l, P["info"]); y += 1
+                txt = ("%s: %s" % (e["name"], e["note"])) if exact else ("This file has the package name of %s but is not the catalogued file (version %s): it may be the original app or another build, so the note below is not verified for it. %s" % (e["name"], e["version"], e["note"]))
+                for l in textwrap.wrap(txt, w): self.put(y, 0, l, P["info"]); y += 1
         need, avail = self.rapk_space(); y += 1
         if self.rsel_apks(): self.kv(y, "Space", "%d app(s) need about %.0f MiB, about %.0f MiB available in the system image (free %d MiB + removed in step 2)" % (len(self.rsel_apks()), need, avail, self.SYS_BASE_FREE_MB), P["err"] if need > avail else P["ok"]); y += 1
         self.kv(y, "always done", "/system/recovery-from-boot.p is removed (the stock system would otherwise restore the factory recovery over ours)", P["base"])
@@ -573,7 +575,7 @@ class RocoMixin:
             allres += [("chain", st, t) for st, t in res2]
         else: print("[warn] verified-boot check skipped: it needs about 5 GB of free space")
         good = ok and ok2 is not False
-        (out / "verify.json").write_text(json.dumps({"package_ok": ok, "chain_ok": ok2, "sha256": r["sha256"], "magisk": bool(magisk), "own_apks": [{"file": d["file"], "package": d["package"], "sha256": d["sha256"], **({"addon": addons.known_apk(d)[0]["id"]} if addons.known_apk(d)[0] else {})} for d in (apks or [])], "checks": allres}, indent=1), encoding="utf8")
+        (out / "verify.json").write_text(json.dumps({"package_ok": ok, "chain_ok": ok2, "sha256": r["sha256"], "magisk": bool(magisk), "own_apks": [{"file": d["file"], "package": d["package"], "sha256": d["sha256"], **({"addon": addons.identified(d)["id"]} if addons.identified(d) else {})} for d in (apks or [])], "checks": allres}, indent=1), encoding="utf8")
         shutil.rmtree(out / "work", ignore_errors=True)
         if not good: raise SystemExit("verification FAILED, see %s" % (out / "verify.json"))
         return ["DONE · verification passed" + ("" if ok2 is not None else " (package checks only)"), "%s  (%d bytes)" % (r["zip"], r["size"]), "SHA256 " + r["sha256"]]

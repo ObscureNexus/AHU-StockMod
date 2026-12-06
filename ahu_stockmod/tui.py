@@ -89,9 +89,8 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
         elif sticky is not None: self.msg_sticky = sticky
         self.msg = text; self.msg_attr = attr
     def msg_kind(self):
-        """'ok' / 'err' / 'warn' / '' (info) of the current message, from its colour attribute (None = warning)."""
-        P = self.P; a = P["warn"] if self.msg_attr is None else self.msg_attr
-        return "err" if a == P["err"] else "ok" if a == P["ok"] else "warn" if a == P["warn"] else ""
+        """'ok' / 'err' / 'warn' / '' (info) of the current message: the kind travels with the attribute object (theme.Attr), None = warning."""
+        return "warn" if self.msg_attr is None else {"ok": "ok", "err": "err", "warn": "warn"}.get(getattr(self.msg_attr, "kind", ""), "")
     def msg_expire(self):
         """Idle tick: OK / info messages leave after MSG_TTL seconds. -> True when the line changed."""
         if self.msg and not self.msg_sticky and self.msg_kind() in ("ok", "") and time.monotonic() - self.msg_t > self.MSG_TTL:
@@ -165,20 +164,33 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
         try: return self.scr.getch() in (ord("y"), ord("Y"))
         finally: self.scr.timeout(300)
     def help_view(self):
-        """[?]: every key of the current page in a box (the key bar drops entries when the terminal is narrow). Any key closes."""
+        """[?]: the keys of the current page as the key bar lists them, in a box that scrolls when it does not fit (the bar drops entries when narrow).
+        Up/Down/PgUp/PgDn scroll, any other key closes."""
         g = self.g; P = self.P; items = [(k, l.strip()) for k, l in re.findall(r"\[([^\]]+)\]\s*([^\[]*)", self.hints_full)]
         rows = items or [("", "No keys are active right now.")]
-        kw = max(len(k) for k, _ in rows); wd = min(g.avail - 4, max(36, kw + 8 + max(len(l) for _, l in rows))); ht = min(len(rows) + 4, g.bottom - g.top)
-        x0 = g.left + (g.avail - wd) // 2; y0 = g.top + 1; B_ = P["border"]; shown = rows[: max(0, ht - 4)]
-        for y in range(ht): self.rput(y0 + y, x0, " " * wd, P["base"], x0 + wd)
-        self.rput(y0, x0, "╭" + "─" * (wd - 2) + "╮", B_, x0 + wd); self.rput(y0 + ht - 1, x0, "╰" + "─" * (wd - 2) + "╯", B_, x0 + wd)
-        for y in range(1, ht - 1): self.rput(y0 + y, x0, "│", B_, x0 + wd); self.rput(y0 + y, x0 + wd - 1, "│", B_, x0 + wd)
-        self.rput(y0, x0 + 2, " Keys on this page ", P["accent"] | curses.A_BOLD, x0 + wd)
-        for i, (k, l) in enumerate(shown):
-            if k: self.rput(y0 + 1 + i, x0 + 2, " " + k + " ", P["key"], x0 + wd - 2)
-            self.rput(y0 + 1 + i, x0 + 4 + kw + 2, l, P["base"], x0 + wd - 2)
-        self.rput(y0 + ht - 2, x0 + 2, "any key closes", P["dim"], x0 + wd - 2); self.scr.refresh(); self.scr.timeout(-1)
-        try: self.scr.getch()
+        kw = max(len(k) for k, _ in rows); wd = min(g.avail - 4, max(36, kw + 8 + max(len(l) for _, l in rows))); tw = max(8, wd - 6 - kw)          # text width of a label
+        lines = []
+        for k, l in rows:
+            parts = textwrap.wrap(l, tw) or [""]
+            lines += [(k if j == 0 else "", t) for j, t in enumerate(parts)]
+        ht = max(5, min(len(lines) + 3, g.bottom - g.top)); cap = ht - 3; off = 0
+        x0 = g.left + (g.avail - wd) // 2; y0 = g.top + 1; B_ = P["border"]; self.scr.timeout(-1)
+        try:
+            while True:
+                more = len(lines) > cap; off = max(0, min(off, len(lines) - cap))
+                for y in range(ht): self.rput(y0 + y, x0, " " * wd, P["base"], x0 + wd)
+                self.rput(y0, x0, "╭" + "─" * (wd - 2) + "╮", B_, x0 + wd); self.rput(y0 + ht - 1, x0, "╰" + "─" * (wd - 2) + "╯", B_, x0 + wd)
+                for y in range(1, ht - 1): self.rput(y0 + y, x0, "│", B_, x0 + wd); self.rput(y0 + y, x0 + wd - 1, "│", B_, x0 + wd)
+                self.rput(y0, x0 + 2, " Keys on this page ", P["accent"] | curses.A_BOLD, x0 + wd)
+                for i, (k, l) in enumerate(lines[off: off + cap]):
+                    if k: self.rput(y0 + 1 + i, x0 + 2, " " + k + " ", P["key"], x0 + wd - 2)
+                    self.rput(y0 + 1 + i, x0 + 4 + kw + 2, l, P["base"], x0 + wd - 2)
+                foot = ("%d-%d/%d  ↑↓ more" % (off + 1, min(off + cap, len(lines)), len(lines))) if more else "any key closes"
+                self.rput(y0 + ht - 2, x0 + 2, foot, P["dim"], x0 + wd - 2); self.scr.refresh()
+                k = self.scr.getch()
+                if more and k in (curses.KEY_DOWN, curses.KEY_UP, curses.KEY_NPAGE, curses.KEY_PPAGE):
+                    off += {curses.KEY_DOWN: 1, curses.KEY_UP: -1, curses.KEY_NPAGE: cap, curses.KEY_PPAGE: -cap}[k]; continue
+                return
         finally: self.scr.timeout(300)
     def licenses_line(self):
         from . import licenses
@@ -269,7 +281,8 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
             if dirty: self.draw(); self.scr.refresh()
             k = self.scr.getch()
             busy = lambda: bool(self.run and not self.run["done"]) or bool(getattr(self, "rrun", None) and not self.rrun["done"])
-            if k == -1: dirty = busy() or getattr(self, "_was_running", False) or self.msg_expire(); self._was_running = busy(); continue       # idle tick: redraw only while a build runs (and once after it ends)
+            if k == -1:
+                expired = self.msg_expire(); dirty = busy() or getattr(self, "_was_running", False) or expired; self._was_running = busy(); continue       # idle tick: redraw only while a build runs (and once after it ends)
             dirty = True
             if getattr(self, "want_quit", False): return
             if k == curses.KEY_RESIZE: continue

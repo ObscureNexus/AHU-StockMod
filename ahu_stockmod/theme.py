@@ -25,6 +25,17 @@ ROLES = {
 SEL_FG = {"dim": "fg", "err": "strong", "border": "lavender", "base": "strong"}     # foregrounds that need a lighter twin on the selection background
 
 
+class Attr(int):
+    """A curses attribute that remembers which message role it is for (ok / err / warn / info): on monochrome terminals several roles share one value."""
+    kind = ""
+    def __new__(cls, v, kind): o = int.__new__(cls, v); o.kind = kind; return o
+
+
+def _tag_kinds(P):
+    for k in ("ok", "err", "warn", "info"): P[k] = Attr(P[k], k)
+    return P
+
+
 def _rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
@@ -50,7 +61,7 @@ def build():
         for k in ROLES: P[k] = 0
         for k in ("title", "tab", "key", "cta", "hdr", "gA", "gB", "gC", "gD", "gE", "bcrit", "bimp"): P[k] = curses.A_REVERSE
         P["dim"] = curses.A_DIM; P["err"] = P["bold"] = curses.A_BOLD; P["warn"] = curses.A_UNDERLINE          # warn != ok != err stays readable
-        return P, {}, {}
+        return _tag_kinds(P), {}, {}
     curses.start_color(); ids = {}
     direct = curses.COLORS >= 1 << 24            # TERM=xterm-direct: a colour number is the packed 0xRRGGBB value
     for tok, hexv in PALETTE.items():
@@ -65,4 +76,4 @@ def build():
         if b == "bg":
             sn = pair(SEL_FG.get(role, f), "selection"); selpair[role] = curses.color_pair(sn)
     for role in ("title", "tab", "key", "err", "bcrit", "cta"): P[role] |= curses.A_BOLD
-    return P, selpair, pname
+    return _tag_kinds(P), selpair, pname

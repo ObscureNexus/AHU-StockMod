@@ -10,7 +10,7 @@
    "note": "Audio engine for QF UIS7862 / UIS8581 only (the installer refuses other platforms). Needs Magisk and a reboot; the module saves the factory audio state to /sdcard/QF_audio_survey/ first."},
   {"id": "network_burst", "kind": "magisk-module", "name": "QF Network Burst", "module_id": "qf_network_burst.module", "version": "1.8.5", "author": "kostyamat",
    "source": "https://github.com/kostyamat/qf-magisk-modules",
-   "note": "Network recovery after sleep (Wi-Fi, Bluetooth, LTE). Needs Magisk."},
+   "note": "Reduces network delay after sleep (Wi-Fi, Bluetooth, LTE), per the author's description. Needs Magisk."},
   {"id": "wright", "kind": "other", "name": "wRight", "author": "khiivl", "source": "https://github.com/khiivl/wRight",
    "note": "Listed by the community together with wDSP; no description was available when this list was made."}
  ]

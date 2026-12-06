@@ -7,21 +7,31 @@ from ..ctx import B
 
 
 def load():
-    return json.loads((B / "config/k706_addons.json").read_text(encoding="utf8"))["addons"]
+    """The catalogue entries; a missing or broken file gives an empty catalogue (the screens then simply show no add-on notes)."""
+    try: data = json.loads((B / "config/k706_addons.json").read_text(encoding="utf8"))["addons"]
+    except (OSError, ValueError, KeyError, TypeError): return []
+    return [e for e in data if isinstance(e, dict) and e.get("id") and e.get("kind")]
 
 
 def known_apk(d):
-    """-> (entry, exact) for a scanned APK dict (package match; exact = same SHA-256 as the catalogued file), or (None, False)."""
+    """-> (entry, exact) for a scanned APK dict. entry: same package name as a catalogued APK (a candidate only: it can be the original app or another build);
+    exact: the SHA-256 is non-empty and equals the catalogued file's. Only an exact match identifies the add-on. (None, False) when the package is not catalogued."""
     for e in load():
         if e.get("kind") == "apk" and e.get("package") and e["package"] == d.get("package"):
-            return e, e.get("sha256") == d.get("sha256")
+            return e, bool(e.get("sha256")) and e.get("sha256") == d.get("sha256")
     return None, False
+
+
+def identified(d):
+    """The catalogue entry of an APK that is exactly the catalogued file, else None."""
+    e, exact = known_apk(d)
+    return e if exact else None
 
 
 def tag(d):
     """Short text for the list row, '' when the APK is not catalogued."""
     e, exact = known_apk(d)
-    return "" if not e else ("known add-on: " + e["name"] + ("" if exact else " (another version than %s)" % e["version"]))
+    return "" if not e else (("known add-on: " + e["name"]) if exact else ("package of %s, file not verified" % e["name"]))
 
 
 def modules():

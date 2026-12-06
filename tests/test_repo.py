@@ -65,6 +65,9 @@ class K706Extras(unittest.TestCase):
         d = {"package": "com.radiorubka.wdsp", "sha256": addons.load()[0]["sha256"]}
         self.assertEqual(addons.known_apk(d)[0]["id"], "wdsp"); self.assertTrue(addons.known_apk(d)[1])
         self.assertFalse(addons.known_apk(dict(d, sha256="0" * 64))[1]); self.assertEqual(addons.known_apk({"package": "x.y", "sha256": ""})[0], None)
+        self.assertFalse(addons.known_apk({"package": "com.radiorubka.wdsp"})[1])          # no hash on the scanned side: never exact
+        self.assertIsNone(addons.identified(dict(d, sha256="0" * 64))); self.assertEqual(addons.identified(d)["id"], "wdsp")
+        self.assertIn("not verified", addons.tag(dict(d, sha256="0" * 64)))
 
 
 class Config(unittest.TestCase):
