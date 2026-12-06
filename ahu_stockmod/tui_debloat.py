@@ -97,7 +97,7 @@ class DebloatMixin:
             if show_desc: self.put(y, cd, self.info.get(it["name"], "")[: max(0, avail - cd)], P["base"] | base)
         self.scrollbar(top0, nrows, len(rows), top, nrows, lw - 1)
         cnt = "%d/%d" % (cur + 1, len(items)); self.put(top0 - 1, lw - len(cnt), cnt, P["hdr"])
-        if not items: return
+        if not items: self.put(top0, 1, "No app matches this filter - [Tab] changes the stage, [f] the risk.", P["dim"]); return          # empty state: say what to do
         it = items[cur]
         if wide:
             self.draw_box(lw + 1, top0 - 1, dw, nrows + 1, it["name"])

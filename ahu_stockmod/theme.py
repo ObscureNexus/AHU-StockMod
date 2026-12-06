@@ -3,7 +3,7 @@
 """Central colour theme: "Mutagen Ooze" (Obscure Nexus). Every colour of the TUI comes from here.
 Terminals with direct colour (TERM=xterm-direct, selected by tui.run when COLORTERM says truecolor) get the exact hex values; otherwise the nearest
 xterm-256 colour is used, and on 8-colour terminals the nearest basic colour. (init_color is not used: Konsole and others ignore palette changes.)"""
-import curses
+import curses, os
 
 PALETTE = {                      # semantic token -> hex
     "bg": "#1d0038", "shell": "#240047", "surface": "#2a0841", "menu": "#350a58", "deep": "#160326",
@@ -46,10 +46,10 @@ def _near8(rgb):
 def build():
     """-> (P, selpair, pname). P: role -> attr; selpair: role -> attr for the selected-row variant; pname: pair number -> role."""
     P, selpair, pname = {}, {}, {}
-    if not curses.has_colors():
+    if not curses.has_colors() or os.environ.get("NO_COLOR"):          # monochrome terminal or NO_COLOR: attributes only
         for k in ROLES: P[k] = 0
         for k in ("title", "tab", "key", "cta", "hdr", "gA", "gB", "gC", "gD", "gE", "bcrit", "bimp"): P[k] = curses.A_REVERSE
-        P["dim"] = curses.A_DIM; P["err"] = P["bold"] = curses.A_BOLD
+        P["dim"] = curses.A_DIM; P["err"] = P["bold"] = curses.A_BOLD; P["warn"] = curses.A_UNDERLINE          # warn != ok != err stays readable
         return P, {}, {}
     curses.start_color(); ids = {}
     direct = curses.COLORS >= 1 << 24            # TERM=xterm-direct: a colour number is the packed 0xRRGGBB value

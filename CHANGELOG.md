@@ -7,6 +7,7 @@
 
 - **ROCO K706: own APKs and Magisk.** Own APKs next to the tool are preinstalled in `/system/app` (checks: Android 10 / SDK 29, no split APKs, arm64, free space in the system image); Magisk as a boot image patched from the package's own `boot.img` and signed with your AVB key (root vbmeta chain for `boot` named after your key). Both are off by default, in the Patches step and as `roco-build --apk FILE --magisk`. Checked like the QCM6125 builds: every written file read back from the image and again from the finished package, the boot image against the stock one, the verified-boot chain. Built and verified offline; never tried on a unit.
 - The K706 TUI shows the usable own APKs on step 1, switches for Magisk and each APK on step 3, and the result in the review; `roco-verify --avb --own-apk FILE` checks that a file is in the system image of a finished package.
+- TUI: message line with a symbol per kind (✓ / ✗ / !), OK and info messages leave after 5 s, warnings and errors stay until the next key; `?` shows every key of the current page; empty lists say what to do; selected rows stay visible on monochrome terminals and with `NO_COLOR`. Colours are unchanged.
 
 ### Notes
 - Everything under v1.2 below is closed; new work goes here.

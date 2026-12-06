@@ -178,7 +178,7 @@ class InputsMixin:
         if ex and fwok and not bad and stt in ("analysis", "blocked"): self.flash("This firmware cannot be built for your unit (%s)." % stt, P["warn"])
         elif ex and fwok and not bad and stt == "hybrid" and missing: self.flash("Hybrid build: extract the stock firmware of your own unit first (%s)." % self.short(missing, 60), P["warn"])
         elif ex and fwok and not bad and need_ack and not (self.exp_ack and (stt != "hybrid" or self.ovr_ack)): self.flash("Experimental: confirm with [x]%s to continue." % (" and [o]" if stt == "hybrid" else ""), P["warn"])
-        self.flash("Ready - press Enter." if self.ok_inputs and not self.msg else self.msg, P["ok"] if self.ok_inputs and not self.msg else self.msg_attr)
+        self.flash("Ready - press Enter." if self.ok_inputs and not self.msg else self.msg, P["ok"] if self.ok_inputs and not self.msg else self.msg_attr, sticky=True if (self.ok_inputs and not self.msg) else None)
     def input_keys(self, k):
         if k == ord("c"): self.clean_dialog()
         elif k == ord("l"): self.licenses_view()

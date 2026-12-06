@@ -172,7 +172,7 @@ class RocoMixin:
         self.put(h - 1, 0, " " * w); self.put(h - 1, 0, "●", P["focus"]); self.put(h - 1, 2, "Building and reading the unit over ADB write nothing to the unit · only the Install step writes, every action confirmed", P["base"])
         ready = ok_pkg and not self.tools
         if not ready and ok_pkg: self.flash("Install the missing tools first.", P["warn"])
-        self.flash("Ready - press Enter." if ready and not self.msg else self.msg, P["ok"] if ready and not self.msg else self.msg_attr)
+        self.flash("Ready - press Enter." if ready and not self.msg else self.msg, P["ok"] if ready and not self.msg else self.msg_attr, sticky=True if (ready and not self.msg) else None)
 
     def msg_lines(self):
         return "Flow: Inputs -> Debloat -> Patches (off for the K706) -> Review & Build (offline update.zip, signed with our key) -> Bootstrap (read the stock pair from the unit over ADB, build our recovery + vbmeta) -> Install (backup, push, flash the bootstrap, start the update; every write confirmed)."
@@ -261,7 +261,7 @@ class RocoMixin:
             if show_desc: self.put(y, cd, (it["info"]["description"] or "")[: max(0, avail - cd)], P["base"] | base)
         self.scrollbar(top0, nrows, len(rows), top, nrows, lw - 1)
         cnt = "%d/%d" % (cur + 1, len(items)); self.put(top0 - 1, lw - len(cnt), cnt, P["hdr"])
-        if not items: return
+        if not items: self.put(top0, 1, "No app matches this filter - [Tab] changes the stage, [f] the risk.", P["dim"]); return          # empty state: say what to do
         it = items[cur]
         if wide:
             self.draw_box(lw + 1, top0 - 1, dw, nrows + 1, it["name"])

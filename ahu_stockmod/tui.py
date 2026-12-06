@@ -54,6 +54,7 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
     def selmap(self, attr):
         pn = curses.pair_number(attr & curses.A_COLOR); role = self.pname.get(pn, "base")
         alt = self.selpair.get(role)
+        if not self.selpair: return attr | curses.A_REVERSE          # monochrome / NO_COLOR: the selected row is drawn inverted
         return (attr & ~curses.A_COLOR) | alt if alt else attr
     def put(self, y, x, s, attr=0):
         """Content write in content coordinates, clipped hard to the content rectangle: nothing can reach padding, frame or footer. attr may carry SEL."""
@@ -80,7 +81,25 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
         col = self.dims()[1] - 1 if x is None else x
         thumb = max(1, n * shown // total); pos = (n - thumb) * top // max(1, total - shown)
         for i in range(n): self.put(y0 + i, col, "█" if pos <= i < pos + thumb else "│", self.P["border"] if not pos <= i < pos + thumb else self.P["accent"])
-    def flash(self, text, attr=None): self.msg = text; self.msg_attr = attr
+    MSG_TTL = 5.0          # seconds an OK / info message stays; warnings and errors stay until the next key
+    msg_t = 0.0; msg_sticky = False; hints_full = ""
+    def flash(self, text, attr=None, sticky=None):
+        """Message line. A repeated identical message keeps its age; sticky=True: a standing status (e.g. 'Ready'), never timed out."""
+        if text != self.msg or attr != self.msg_attr: self.msg_t = time.monotonic(); self.msg_sticky = bool(sticky)
+        elif sticky is not None: self.msg_sticky = sticky
+        self.msg = text; self.msg_attr = attr
+    def msg_kind(self):
+        """'ok' / 'err' / 'warn' / '' (info) of the current message, from its colour attribute (None = warning)."""
+        P = self.P; a = P["warn"] if self.msg_attr is None else self.msg_attr
+        return "err" if a == P["err"] else "ok" if a == P["ok"] else "warn" if a == P["warn"] else ""
+    def msg_expire(self):
+        """Idle tick: OK / info messages leave after MSG_TTL seconds. -> True when the line changed."""
+        if self.msg and not self.msg_sticky and self.msg_kind() in ("ok", "") and time.monotonic() - self.msg_t > self.MSG_TTL:
+            self.msg = ""; self.msg_attr = None; return True
+        return False
+    def msg_on_key(self):
+        """A key press acknowledges a warning or an error."""
+        if self.msg and not self.msg_sticky and self.msg_kind() in ("err", "warn"): self.msg = ""; self.msg_attr = None
     def frame(self, hints):
         """Product line, wizard navigation, panel frame, message line and footer, all from Geo."""
         g = self.g; self.scr.erase(); P = self.P; L, R = g.left, g.right
@@ -105,14 +124,16 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
             for y in range(g.top + 1, g.bottom): self.rput(y, L, "│", B_, R); self.rput(y, R, "│", B_, R)
             self.rput(g.bottom, L, "╰" + "─" * (g.avail - 2) + "╯", B_, R)
         # footer: message line, key bar
-        self.rput(g.msg_y, L, self.msg[: g.avail], self.msg_attr if self.msg_attr is not None else P["warn"], R)
-        self.key_bar(hints)
-    KEEP_KEYS = ("Enter", "p", "q", "Esc")          # primary action, back, quit: never dropped when the key bar is too narrow
-    def key_bar(self, hints):
+        glyph = {"ok": OK + " ", "err": ERR + " ", "warn": WARN + " "}.get(self.msg_kind(), "") if self.msg else ""          # not colour alone: the kind is also a symbol
+        self.rput(g.msg_y, L, (glyph + self.msg)[: g.avail], self.msg_attr if self.msg_attr is not None else P["warn"], R)
+        self.hints_full = hints; self.key_bar(hints)
+    KEEP_KEYS = ("Enter", "p", "q", "Esc", "?")          # primary action, back, quit: never dropped when the key bar is too narrow
+    def key_bar(self, hints, help=True):
         """Footer key bar. Too narrow: whole entries are dropped from the right (never inside a label); Enter / p / q / Esc stay."""
         g = self.g; P = self.P; items = [(k, l.strip()) for k, l in re.findall(r"\[([^\]]+)\]\s*([^\[]*)", hints)]
         self.rput(g.key_y, g.left, " " * g.avail, P["bar"], g.right)
         if not items: self.rput(g.key_y, g.left, " " + hints[: g.avail - 1], P["bar"], g.right); return           # plain status text, e.g. while a build runs
+        if help: items.append(("?", "help"))
         width = lambda it: len(it[0]) + 2 + len(it[1]) + 3
         while sum(width(it) for it in items) > g.avail:
             drop = next((i for i in range(len(items) - 1, -1, -1) if items[i][0] not in self.KEEP_KEYS), None)
@@ -139,9 +160,25 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
         finally: self.scr.timeout(300)
     def confirm(self, text, attr=None):
         g = self.g; self.rput(g.msg_y, g.left, " " * g.avail, self.P["base"], g.right); self.rput(g.msg_y, g.left, (text + "  [y/N]")[: g.avail], attr or self.P["warn"] | curses.A_BOLD, g.right)
-        self.key_bar("[y] yes, go ahead  [n] cancel  [Esc] cancel"); self.scr.refresh()          # the normal key bar is replaced while a question is open
+        self.key_bar("[y] yes, go ahead  [n] cancel  [Esc] cancel", help=False); self.scr.refresh()          # the normal key bar is replaced while a question is open
         self.scr.timeout(-1)
         try: return self.scr.getch() in (ord("y"), ord("Y"))
+        finally: self.scr.timeout(300)
+    def help_view(self):
+        """[?]: every key of the current page in a box (the key bar drops entries when the terminal is narrow). Any key closes."""
+        g = self.g; P = self.P; items = [(k, l.strip()) for k, l in re.findall(r"\[([^\]]+)\]\s*([^\[]*)", self.hints_full)]
+        rows = items or [("", "No keys are active right now.")]
+        kw = max(len(k) for k, _ in rows); wd = min(g.avail - 4, max(36, kw + 8 + max(len(l) for _, l in rows))); ht = min(len(rows) + 4, g.bottom - g.top)
+        x0 = g.left + (g.avail - wd) // 2; y0 = g.top + 1; B_ = P["border"]; shown = rows[: max(0, ht - 4)]
+        for y in range(ht): self.rput(y0 + y, x0, " " * wd, P["base"], x0 + wd)
+        self.rput(y0, x0, "╭" + "─" * (wd - 2) + "╮", B_, x0 + wd); self.rput(y0 + ht - 1, x0, "╰" + "─" * (wd - 2) + "╯", B_, x0 + wd)
+        for y in range(1, ht - 1): self.rput(y0 + y, x0, "│", B_, x0 + wd); self.rput(y0 + y, x0 + wd - 1, "│", B_, x0 + wd)
+        self.rput(y0, x0 + 2, " Keys on this page ", P["accent"] | curses.A_BOLD, x0 + wd)
+        for i, (k, l) in enumerate(shown):
+            if k: self.rput(y0 + 1 + i, x0 + 2, " " + k + " ", P["key"], x0 + wd - 2)
+            self.rput(y0 + 1 + i, x0 + 4 + kw + 2, l, P["base"], x0 + wd - 2)
+        self.rput(y0 + ht - 2, x0 + 2, "any key closes", P["dim"], x0 + wd - 2); self.scr.refresh(); self.scr.timeout(-1)
+        try: self.scr.getch()
         finally: self.scr.timeout(300)
     def licenses_line(self):
         from . import licenses
@@ -232,11 +269,13 @@ class App(InputsMixin, DebloatMixin, PatchesMixin, BuildMixin, RocoMixin):
             if dirty: self.draw(); self.scr.refresh()
             k = self.scr.getch()
             busy = lambda: bool(self.run and not self.run["done"]) or bool(getattr(self, "rrun", None) and not self.rrun["done"])
-            if k == -1: dirty = busy() or getattr(self, "_was_running", False); self._was_running = busy(); continue       # idle tick: redraw only while a build runs (and once after it ends)
+            if k == -1: dirty = busy() or getattr(self, "_was_running", False) or self.msg_expire(); self._was_running = busy(); continue       # idle tick: redraw only while a build runs (and once after it ends)
             dirty = True
             if getattr(self, "want_quit", False): return
             if k == curses.KEY_RESIZE: continue
             if not self.g.ok and k != ord("q"): continue          # terminal too small: only q works
+            self.msg_on_key()
+            if k == ord("?"): self.help_view(); continue
             if self.plat == "roco":
                 if self.roco_key(k) or getattr(self, "want_quit", False): return
                 continue
