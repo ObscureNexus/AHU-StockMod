@@ -91,6 +91,6 @@ The tool starts only if the checksum reports `OK`. It recognises the platform fr
 
 ## About
 
-GPL-3.0-or-later ([LICENSE](LICENSE)); the release bundle also contains third-party parts under their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)). Maintained by [ObscureNexus](https://github.com/ObscureNexus), written with the help of Claude (Anthropic) and Codex (OpenAI), see [AUTHORS.md](AUTHORS.md). The project was formerly named QCM6125-BUILDER. Questions and bug reports: GitHub issues, or info@obscurenexus.com. Security: [SECURITY.md](../SECURITY.md).
+GPL-3.0-or-later ([LICENSE](LICENSE)); the release bundle also contains third-party parts under their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)). Maintained by [ObscureNexus](https://github.com/ObscureNexus), written with the help of Claude (Anthropic) and Codex (OpenAI), see [AUTHORS.md](AUTHORS.md). The project was formerly named QCM6125-BUILDER. Questions and bug reports: GitHub issues, or info@obscurenexus.com. Security: [SECURITY.md](./SECURITY.md).
 
 *Android is a trademark of Google LLC. This project is not affiliated with Google or with any head-unit manufacturer.*
