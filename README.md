@@ -2,7 +2,7 @@
 
 **Customize your Android head unit's stock firmware on a Linux PC, without a full Android build environment.**
 
-Remove apps you don't need, add your own, pick supported interface tweaks, and build a signed `update.zip` from your manufacturer's stock package. A guided terminal interface walks you through it and the result is checked offline. The project was formerly named QCM6125-BUILDER.
+Remove apps you don't need, add your own, pick supported interface tweaks, and build a signed `update.zip` from your manufacturer's stock package. A guided terminal interface walks you through it and the result is checked offline.
 
 [Download](https://github.com/ObscureNexus/AHU-StockMod/releases) · [Platforms](#platforms) · [Quick start](#quick-start) · [Documentation](#documentation)
 
@@ -29,24 +29,24 @@ ROCO K706 (reference firmware QF001 Jitu2 16.10.2026; the install step has only 
 
 ## What you can change
 
-- **Which apps stay.** Every app comes with a description, its size and a risk class (**SAFE**, **FEATURE**, **RISK**, **REQUIRED**; `(?)` marks an educated guess). Select single apps or whole groups such as Google services, telephony, NFC or cameras and see the estimated space saving. Core components (SystemUI, Settings, launcher, Bluetooth, radio, CAN, DSP, file picker) are protected and need an explicit confirmation.
-- **The interface (QCM6125).** Recents grid and card spacing, larger navigation keys, a larger clock and Quick Settings, weekday or date next to the clock, and network speed.
-- **Apps.** Your own APKs, the Vulcan launcher and HCT Tools (QCM6125); your own APKs preinstalled as system apps (K706).
-- **Root.** Magisk with a patched boot image and root visible to apps (QCM6125); a very experimental Magisk boot image (K706).
+- **Which apps stay.** Browse app sizes, available descriptions and risk ratings (**SAFE**, **FEATURE**, **RISK**, **REQUIRED**; `(?)` marks an educated guess), select single apps or whole groups such as Google services, telephony, NFC or cameras, and see the estimated space saving. Protection rules cover critical components (SystemUI, Settings, launcher, Bluetooth, radio, CAN, DSP, file picker); removing them needs an explicit confirmation.
+- **The interface (QCM6125).** Recents grid and card spacing, larger navigation keys, a larger clock and Quick Settings, weekday or date next to the clock and network speed (CPU, RAM and temperature: v1.3, source only), the split-screen switch for displays where stock firmware disables it, and the Developer options tile in Settings.
+- **Apps.** Your own APKs, the Vulcan launcher and HCT Tools (QCM6125); your own APKs preinstalled as system apps (K706, v1.3 source only).
+- **Root.** Magisk with a patched boot image and root visible to apps (QCM6125); a very experimental Magisk boot image (K706, v1.3 source only).
 - **The workflow.** One interface for both platforms: pick the package, choose apps and patches, review every change together, then watch a live build log. The output folder holds `update.zip`, `build.log` and `verify.json`.
 
-Not in the v1.2 download yet, only in the source (v1.3, a normal release in preparation): the K706 own-APK and Magisk options and a CPU/RAM/temperature readout in the status bar. They are built and checked offline, not tried on a unit.
+The items marked *v1.3 source only* are not in the v1.2 download; they are part of the upcoming v1.3, built and checked offline and not tried on a unit.
 
-All patches are off by default unless the platform guide says otherwise. The manufacturer's original file and the MCU firmware are never changed.
+QCM6125 starts with several patches enabled, including Magisk; review the selected options before building (defaults are listed in the [platform guide](docs/QCM6125.md#patch-reference-and-defaults)). The manufacturer's original file and the MCU firmware are never changed.
 
 ## Platforms
 
 | | HCT QCM6125 | ROCO K706 / QF001 |
 |---|---|---|
 | Firmware | Android 13: XTRONS LF2 SC138 V2_13 (20260717) is the reference; XTRONS V1, Dasaita G13 and M.I.C. Android 13 are experimental | Android 10, UNISOC UIS7862S; reference QF001 Jitu2 16.10.2026 |
-| Adjustments | App removal, interface patches, optional HCT Tools and Vulcan | App removal with Universal Android Debloater hints; interface patches are not available |
-| Own APKs | Offered through HCT Tools after the first boot; you choose | Preinstalled in `/system/app` (v1.3) |
-| Root and install | Magisk boot image; you install the package yourself from recovery | Magisk experimental (v1.3); backup, bootstrap and install steps that write to the unit |
+| Adjustments | App removal, interface patches, HCT Tools and Vulcan launcher | App removal with Universal Android Debloater hints; interface patches are not available |
+| Own APKs | Offered through HCT Tools after the first boot; you choose | Preinstalled in `/system/app` (v1.3 source only) |
+| Root and install | Magisk boot image; you install the package yourself from recovery | Magisk experimental (v1.3 source only); backup, bootstrap and install steps that write to the unit |
 | Tested | v1.1 and v1.2 OTAs flashed on the reference unit; other profiles built offline only | Packages and recovery verified offline; installation simulated, not run on a unit |
 
 The processor or the brand alone does not establish compatibility: check the firmware profile and device version for your unit. The exact test results are in the [test status](docs/TEST_STATUS.md).
@@ -62,11 +62,11 @@ You need Linux x86_64, Python 3.9 or newer, about 12 GiB of free disk space (det
 3. Check the download, then start the tool:
 
 ```bash
-sha256sum -c ahu-stockmod-v1.2-dev.pyz.sha256
+sha256sum -c ahu-stockmod-v1.2-dev.pyz.sha256 &&
 python3 ahu-stockmod-v1.2-dev.pyz
 ```
 
-Continue only if the checksum reports `OK`. The tool recognises the platform from your `update.zip`, checks its dependencies, and guides you through the steps. Press `?` on any page for its keys.
+The tool starts only if the checksum reports `OK`. It recognises the platform from your `update.zip`, checks its dependencies, and guides you through the steps. Press `?` on any page for its keys.
 
 ## Documentation
 
@@ -81,6 +81,6 @@ Continue only if the checksum reports `OK`. The tool recognises the platform fro
 
 ## About
 
-GPL-3.0-or-later ([LICENSE](LICENSE)); the release bundle also contains third-party parts under their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)). Maintained by [ObscureNexus](https://github.com/ObscureNexus), written with the help of Claude (Anthropic) and Codex (OpenAI), see [AUTHORS.md](AUTHORS.md). Questions and bug reports: GitHub issues, or info@obscurenexus.com. Security: [SECURITY.md](SECURITY.md).
+GPL-3.0-or-later ([LICENSE](LICENSE)); the release bundle also contains third-party parts under their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)). Maintained by [ObscureNexus](https://github.com/ObscureNexus), written with the help of Claude (Anthropic) and Codex (OpenAI), see [AUTHORS.md](AUTHORS.md). The project was formerly named QCM6125-BUILDER. Questions and bug reports: GitHub issues, or info@obscurenexus.com. Security: [SECURITY.md](SECURITY.md).
 
 *Android is a trademark of Google LLC. This project is not affiliated with Google or with any head-unit manufacturer.*
