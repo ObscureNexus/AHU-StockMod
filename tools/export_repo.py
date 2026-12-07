@@ -14,7 +14,7 @@ W = B.parent                                          # QCM6125/ (mod, werkzeug,
 # (source dir, glob patterns relative to it, destination prefix in the repo). The repo root corresponds to B; W-level material lands next to it.
 ALLOW = [
     (B, ["ahu_stockmod/**/*.py", "ahu-stockmod", "config/*.json", "tools/*.py", "README.md", "CHANGELOG.md", "AUTHORS.md", "SECURITY.md", "CONTRIBUTING.md", "tests/*.py", ".github/workflows/*.yml", "CHANGES_V1.2.md", "CHANGES_V1.3.md", "RESCUE_K706.md", "TEST_K706_GERAET.md", "TEST_V1.2_GERAET.md",
-         "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt", "docs/*.md", "docs/screenshots/*.png"], ""),
+         "THIRD_PARTY.md", "LICENSE", "licenses/GPL-3.0.txt", "licenses/Vulcan-MIT.txt", "docs/*.md", "docs/screenshots/*.png", "docs/icon/*.png"], ""),
     (W / "werkzeug", ["src/**/*.java", "res/**/*.xml", "AndroidManifest.xml", "*.py", "LICENSE", "LICENSE.md", "manual-en/*.md"], "werkzeug/"),
     (W / "mod", ["make_split_overlay.py", "make_systemui_overlay.py", "make_recents_overlay.py", "make_navvol_overlay.py", "patch_statusbar.py", "patch_l3qs.py", "patch_settings.py", "netspeed/*.java"], "mod/"),
     (W / "qcm6125-hctgs-research", ["tools/*.py", "tools/*.sh", "LICENSE", "README.md"], "qcm6125-hctgs-research/"),
@@ -110,7 +110,7 @@ def scan(items, ids):
     for f, rel in items:
         if f.stat().st_size > 5 << 20: problems.append((rel, "larger than 5 MB")); continue
         raw = sanitized(f)
-        if rel.startswith("docs/screenshots/") and rel.endswith(".png"):       # screenshots of the program: PNG without text/EXIF chunks (looked at by a human before they were added)
+        if rel.startswith(("docs/screenshots/", "docs/icon/")) and rel.endswith(".png"):       # screenshots of the program and the project icon: PNG without text/EXIF chunks (looked at by a human before they were added)
             if raw[:8] != b"\x89PNG\r\n\x1a\n" or any(c in raw for c in (b"tEXt", b"iTXt", b"zTXt", b"eXIf")): problems.append((rel, "not a plain PNG or carries metadata"))
             continue
         if b"\0" in raw[:4096]: problems.append((rel, "binary file")); continue

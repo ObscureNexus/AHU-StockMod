@@ -1,10 +1,20 @@
-# AHU-StockMod
+<p align="center">
+  <img src="docs/icon/ahu-stockmod.png" alt="AHU-StockMod icon" width="240">
+</p>
 
-**Customize your Android head unit's stock firmware on a Linux PC, without a full Android build environment.**
+<h1 align="center"><a href="https://github.com/ObscureNexus/AHU-StockMod">AHU-StockMod</a></h1>
 
-Remove apps you don't need, add your own, pick supported interface tweaks, and build a signed `update.zip` from your manufacturer's stock package. A guided terminal interface walks you through it and the result is checked offline.
+<p align="center">Customize your Android head unit's stock firmware on a Linux PC, without a full Android build environment.</p>
 
-[Download](https://github.com/ObscureNexus/AHU-StockMod/releases) · [Platforms](#platforms) · [Quick start](#quick-start) · [Documentation](#documentation)
+<p align="center">
+  <img alt="release v1.2-dev" src="https://img.shields.io/badge/release-v1.2--dev-5b2678">
+  <img alt="licence GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-5b2678">
+  <img alt="platform Linux x86_64" src="https://img.shields.io/badge/platform-Linux%20x86__64-1d7a4d">
+</p>
+
+AHU-StockMod removes apps you don't need, adds your own, applies supported interface tweaks, and builds a signed `update.zip` from your manufacturer's stock package. A guided terminal interface walks you through it and the result is checked offline.
+
+**[Download the latest release](https://github.com/ObscureNexus/AHU-StockMod/releases)** · Linux x86_64, Python 3.9 or newer · [Platforms](#platforms) · [Quick start](#quick-start) · [Documentation](#documentation)
 
 ![Review and Build screen, QCM6125](docs/screenshots/qcm_5_review.png)
 
@@ -81,6 +91,6 @@ The tool starts only if the checksum reports `OK`. It recognises the platform fr
 
 ## About
 
-GPL-3.0-or-later ([LICENSE](LICENSE)); the release bundle also contains third-party parts under their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)). Maintained by [ObscureNexus](https://github.com/ObscureNexus), written with the help of Claude (Anthropic) and Codex (OpenAI), see [AUTHORS.md](AUTHORS.md). The project was formerly named QCM6125-BUILDER. Questions and bug reports: GitHub issues, or info@obscurenexus.com. Security: [SECURITY.md](SECURITY.md).
+GPL-3.0-or-later ([LICENSE](LICENSE)); the release bundle also contains third-party parts under their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)). Maintained by [ObscureNexus](https://github.com/ObscureNexus), written with the help of Claude (Anthropic) and Codex (OpenAI), see [AUTHORS.md](AUTHORS.md). The project was formerly named QCM6125-BUILDER. Questions and bug reports: GitHub issues, or info@obscurenexus.com. Security: [SECURITY.md](../SECURITY.md).
 
 *Android is a trademark of Google LLC. This project is not affiliated with Google or with any head-unit manufacturer.*
