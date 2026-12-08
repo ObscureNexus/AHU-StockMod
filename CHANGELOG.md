@@ -51,7 +51,7 @@ Reference firmware: QF001 Jitu2 version 16.10.2026.
 ### Removed after testing
 - Volume dialog size overlay and media volume steps: no effect on the HCT firmware.
 
-### Resolved
-- SystemUI used to crash once at startup in about one of four boots (`translationZ = NaN`, stock notification code, also without these patches) and restarted by itself. It could not be reproduced again; treated as resolved, cause not identified.
+### Known issue
+- In about one of four boots SystemUI crashes once at startup (`translationZ = NaN`, stock notification code, also without these patches). It restarts by itself.
 
 Test status per platform and feature: [`docs/TEST_STATUS.md`](docs/TEST_STATUS.md). Development journal: [`CHANGES_V1.2.md`](CHANGES_V1.2.md).
