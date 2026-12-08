@@ -20,7 +20,7 @@ Reference unit: XTRONS LF2 SC138, firmware `S10A_123` (20260717), Android 13, Ma
 | Other brands and firmware (Dasaita, M.I.C.) | offline | built and verified, not flashed |
 | Volume dialog overlay, media volume steps | tried on the unit | no effect, removed (HCT volume UI and MCU use their own 0-30 scale) |
 
-Known issue: in roughly one of four boots SystemUI crashes once at startup (`translationZ = NaN` in the notification code, stock code, also seen without any of the modules). SystemUI restarts by itself.
+Resolved: earlier, in roughly one of four boots SystemUI crashed once at startup (`translationZ = NaN` in the stock notification code, also seen without any of the modules) and restarted by itself. It could not be reproduced again and is treated as resolved by the maintainer; the cause was not identified.
 
 Found by the device test: the first status-bar patch carried dex version 035 and crash-looped SystemUI; fixed (version 039), see `CHANGES_V1.2.md`.
 
