@@ -4,7 +4,7 @@ Thanks for looking at AHU-StockMod. Bug reports, firmware profiles and fixes are
 
 ## What helps most
 - **Test reports.** Say which unit, brand and firmware (`getprop ro.build.display.id`), which patch or step, and what happened. A change that works on one unit is not assumed to work on another.
-- **Firmware profiles** for other units: `python3 ahu-stockmod-v1.2-dev.pyz ingest <update.zip> --brand NAME --stock-dir <extracted folder>` prints a profile you can attach.
+- **Firmware profiles** for other units: `python3 ahu-stockmod-v1.3.pyz ingest <update.zip> --brand NAME --stock-dir <extracted folder>` prints a profile you can attach.
 - **Bug fixes and docs.**
 
 ## Do not attach or commit

@@ -1,4 +1,4 @@
-# AHU-StockMod v1.3 - development journal (in work)
+# AHU-StockMod v1.3 - development journal
 
 v1.3 is a normal release, not a development or pre-release version; v1.2 is closed (see CHANGES_V1.2.md). Chronological, newest last.
 

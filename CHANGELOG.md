@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.3 (in work; a normal release, not a development version)
+## v1.3 (released; a normal release)
 
 ### Added
 - **System readout** (`stats`, part of the status-bar extras): CPU load (from `/proc/stat`), used RAM (`/proc/meminfo`) and, when readable, the temperature (thermal zones) right of the clock, e.g. `C 23%  R 61%  48°C`; values the system does not let SystemUI read are shown as `--`. New variants `stats`, `netspeed_stats`, `day_time_stats`, `date_time_stats`, `day_time_netspeed_stats`, `date_time_netspeed_stats`, for the XTRONS V2 20260717 SystemUI only. Tried on an XTRONS V2 unit (`day_time_netspeed_stats`): CPU, RAM, temperature and traffic are shown. The other `*_stats` variants are built and checked offline only. Overlay variants `clock`, `qs_large` and `tight` and the status-bar variant `date_time` were tried on the same unit as well.
